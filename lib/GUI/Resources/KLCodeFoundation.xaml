@@ -352,7 +352,6 @@
                             <Setter TargetName="SwitchThumb" Property="Fill" Value="{StaticResource klcTextColorDisabled}" />
                             <Setter Property="BorderBrush" Value="{StaticResource KlaDisabledFillBrush}" />
                             <Setter TargetName="SwitchTrack" Property="Background" Value="{StaticResource KlaComponentSurfaceBrush}" />
-                            <Setter TargetName="SwitchThumb" Property="HorizontalAlignment" Value="Left" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
