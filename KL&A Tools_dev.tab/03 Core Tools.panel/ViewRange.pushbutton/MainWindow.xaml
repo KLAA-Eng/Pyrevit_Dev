@@ -21,12 +21,19 @@
         </Style>
         <Style
             x:Key="ViewRangeTableCell"
-            BasedOn="{StaticResource xText}"
+            BasedOn="{StaticResource klcTextBlock}"
             TargetType="TextBlock">
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="ViewRangePlaneMarker" TargetType="Rectangle">
+            <Setter Property="Width" Value="5" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="RadiusX" Value="3" />
+            <Setter Property="RadiusY" Value="3" />
         </Style>
     </Window.Resources>
     <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
@@ -105,12 +112,8 @@
 
                         <Rectangle
                             Grid.Row="2"
-                            Width="5"
-                            Height="20"
-                            VerticalAlignment="Center"
-                            Fill="{Binding topplane_brush}"
-                            RadiusX="3"
-                            RadiusY="3" />
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding topplane_brush}" />
                         <TextBlock
                             Grid.Row="2"
                             Grid.Column="1"
@@ -149,12 +152,8 @@
 
                         <Rectangle
                             Grid.Row="4"
-                            Width="5"
-                            Height="20"
-                            VerticalAlignment="Center"
-                            Fill="{Binding cutplane_brush}"
-                            RadiusX="3"
-                            RadiusY="3" />
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding cutplane_brush}" />
                         <TextBlock
                             Grid.Row="4"
                             Grid.Column="1"
@@ -186,12 +185,8 @@
 
                         <Rectangle
                             Grid.Row="6"
-                            Width="5"
-                            Height="20"
-                            VerticalAlignment="Center"
-                            Fill="{Binding bottomplane_brush}"
-                            RadiusX="3"
-                            RadiusY="3" />
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding bottomplane_brush}" />
                         <TextBlock
                             Grid.Row="6"
                             Grid.Column="1"
@@ -230,12 +225,8 @@
 
                         <Rectangle
                             Grid.Row="8"
-                            Width="5"
-                            Height="20"
-                            VerticalAlignment="Center"
-                            Fill="{Binding viewdepth_brush}"
-                            RadiusX="3"
-                            RadiusY="3" />
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding viewdepth_brush}" />
                         <TextBlock
                             Grid.Row="8"
                             Grid.Column="1"

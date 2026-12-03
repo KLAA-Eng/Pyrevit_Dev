@@ -201,7 +201,7 @@ if output_directory:
     if not os.path.isdir(output_directory):
         os.makedirs(output_directory)
     gallery.EntriesGrid.SelectedItem = next(row for row in gallery.EntriesGrid.Items
-                                            if row.Entry['id'] == 'kla-select-from-dict')
+                                            if row.Entry['id'] == 'dialog-selection')
     render_content(gallery, os.path.join(output_directory, 'gallery-1060.png'), 1060, 706)
     render_content(gallery, os.path.join(output_directory, 'gallery-900.png'), 900, 586)
     gallery.FilterBox.Text = 'Shared dialog'

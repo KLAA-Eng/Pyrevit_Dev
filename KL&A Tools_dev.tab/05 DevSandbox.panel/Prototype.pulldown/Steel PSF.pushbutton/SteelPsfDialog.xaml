@@ -3,16 +3,16 @@
         Title="Steel PSF" Width="432" Height="576" MinWidth="432" MinHeight="576" MaxHeight="576"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="True" Style="{StaticResource klcWindow}">
     <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
-        <ItemsControl x:Name="window_body" Style="{StaticResource xFilteredCheckList}">
+        <ItemsControl x:Name="window_body" Style="{StaticResource klcFilteredCheckList}">
             <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="16"/><ColumnDefinition Width="{StaticResource klcBodySpaceNormal}"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <ContentControl x:Name="filter_icon" Content="{StaticResource kliconSearch}" Style="{StaticResource xIcon}" AutomationProperties.Name="Search" VerticalAlignment="Center"/>
                 <TextBox x:Name="textbox_filter" Grid.Column="2" TextChanged="text_filter_updated" Style="{StaticResource klcTextBoxFilter}" AutomationProperties.Name="Search stories"/>
             </Grid>
             <Label x:Name="text_label" Grid.Row="2" Content="Select Stories to Review:" Target="{Binding ElementName=main_ListBox}" Style="{StaticResource klcLabelHeading}"/>
-            <ListBox x:Name="main_ListBox" Grid.Row="4" SelectionMode="Single" Style="{StaticResource KlaList}">
+            <ListBox x:Name="main_ListBox" Grid.Row="4" SelectionMode="Single" Style="{StaticResource klcList}">
                 <ListBox.ItemTemplate><DataTemplate>
-                    <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked, Mode=TwoWay}" Checked="UIe_ItemChecked" Style="{StaticResource KlaCheck}"/>
+                    <CheckBox Content="{Binding Name}" IsChecked="{Binding IsChecked, Mode=TwoWay}" Checked="UIe_ItemChecked" Style="{StaticResource klcCheckBox}"/>
                 </DataTemplate></ListBox.ItemTemplate>
             </ListBox>
             <StackPanel Grid.Row="6">
@@ -20,7 +20,7 @@
                     <Button Content="Select All" Click="button_select_all" Style="{StaticResource klcButtonSec}"/>
                     <Button Content="Select None" Click="button_select_none" Style="{StaticResource klcButtonSec}" Margin="{StaticResource klcStackGapHoriz}"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="{StaticResource klcActionTopGap}">
                     <Button Content="Initialize CSV" Click="button_initialize_csv" Style="{StaticResource klcButtonSec}"/>
                     <Button Content="Append CSV" Click="button_append_csv" Style="{StaticResource klcButtonSec}" Margin="{StaticResource klcStackGapHoriz}"/>
                 </StackPanel>

@@ -6,9 +6,9 @@
         <Grid x:Name="window_body">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="40"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="200"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <TextBlock Text="Review actual window layouts with fictional data; text starting with ** is supplied by the Gallery, everything else comes from the window. Production tool commands are never run. Five compiled previews are deferred; docked panels and overlays are outside this Gallery."
-                       TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{StaticResource klcTextColorMuted}"/>
+                       TextWrapping="Wrap" Margin="{StaticResource klcStackGapBelow}" Foreground="{StaticResource klcTextColorMuted}"/>
             <Grid Grid.Row="1">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="{StaticResource klcBodySpaceLarge}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="{StaticResource klcBodySpaceLarge}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
                 <Label Content="_Search" Target="{Binding ElementName=FilterBox}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
                 <TextBox x:Name="FilterBox" Grid.Column="1" Style="{StaticResource klcTextBoxFilter}" TextChanged="filter_changed" AutomationProperties.Name="Search windows and calling tools"/>
                 <Label Grid.Column="3" Content="_Origin" Target="{Binding ElementName=OriginFilter}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
@@ -17,7 +17,7 @@
                 <ComboBox x:Name="PreviewFilter" Grid.Column="7" Style="{StaticResource klcComboBoxFilter}" SelectionChanged="preview_changed" AutomationProperties.Name="Preview availability"/>
             </Grid>
             <DataGrid x:Name="EntriesGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="selection_changed"
-                      Style="{StaticResource xDataGrid}" ScrollViewer.HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Standalone window catalog">
+                      Style="{StaticResource klcDataGrid}" ScrollViewer.HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Standalone window catalog">
 
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Origin" Binding="{Binding Origin}" Width="150"/>
@@ -45,16 +45,16 @@
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel>
-                            <TextBlock x:Name="DetailTitle" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="DetailTitle" FontSize="{StaticResource klcFontSizeDetails}" FontWeight="SemiBold" TextWrapping="Wrap"/>
                             <TextBlock x:Name="DetailDescription" TextWrapping="Wrap" Margin="0,8"/>
                             <TextBlock x:Name="SourceText" TextWrapping="Wrap" Foreground="{StaticResource klcTextColorMuted}"/>
-                            <TextBlock x:Name="AvailabilityText" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource klcWarningColor}"/>
+                            <TextBlock x:Name="AvailabilityText" TextWrapping="Wrap" Margin="{StaticResource klcStackGapVert}" Foreground="{StaticResource klcWarningColor}"/>
                         </StackPanel>
                     </ScrollViewer>
                     <Grid Grid.Column="2">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                         <TextBlock x:Name="CallerSummary" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                        <ListBox x:Name="CallersList" Grid.Row="1" Style="{StaticResource KlaList}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Tools that call this window">
+                        <ListBox x:Name="CallersList" Grid.Row="1" Style="{StaticResource klcList}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Tools that call this window">
                             <ListBox.ItemTemplate><DataTemplate>
                                 <StackPanel Margin="0,4" ToolTip="{Binding Evidence}">
                                     <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
@@ -65,8 +65,8 @@
                     </Grid>
                 </Grid>
             </Border>
-            <Grid Grid.Row="5" Margin="0,8,0,0">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="140"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Grid Grid.Row="5" Margin="{StaticResource klcActionTopGap}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="{StaticResource klcBodySpaceNormal}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="140"/><ColumnDefinition Width="{StaticResource klcBodySpaceLarge}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <Label Content="_Variant" Target="{Binding ElementName=VariantSelector}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
                 <ComboBox x:Name="VariantSelector" Grid.Column="1" Style="{StaticResource klcComboBoxFilter}" DisplayMemberPath="Label" SelectionChanged="preview_choice_changed" AutomationProperties.Name="Preview variant"/>
                 <Label Grid.Column="3" Content="Preview _state" Target="{Binding ElementName=StateSelector}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>

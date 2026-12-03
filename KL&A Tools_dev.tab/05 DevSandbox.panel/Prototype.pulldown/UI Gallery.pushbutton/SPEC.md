@@ -51,7 +51,7 @@ files are version inputs for this same unreleased v0.5 delivery.
 These adapters use the real opt-in dialog factories and explicit result
 contracts, with simulated footer navigation. No production tool class, query,
 transaction or workflow is invoked. The existing pyRevit previews remain
-available for comparison. The catalog contains 39 entries and 24 Window
+available for comparison. The catalog contains 37 entries and 22 Window
 sources, with five compiled previews still deferred.
 
 The Form reference was removed by the owner. Options and Review now load

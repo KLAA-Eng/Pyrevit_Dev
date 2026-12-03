@@ -48,6 +48,7 @@ def _window_type():
             # The pill styles live in KLCodeComponents.xaml with every other shared style.
             self.Resources.MergedDictionaries.Add(shared_resources())
             wpf.LoadComponent(self, os.path.join(os.path.dirname(__file__), 'CommandSwitchDialog.xaml'))
+            self._pill_right_gap = self.FindResource('klcCommandPillGap').Right
             self.Title = self.metadata.Title
             self.prompt_label.Content = access_text(prompt)
             if owner is not None:
@@ -69,8 +70,11 @@ def _window_type():
                 button.Content = access_text(row.Label)
                 if not row.Description:
                     button.ToolTip = None
+            margin, padding = self.switch_panel.Margin, self.switch_panel.Padding
+            pill_width = (self.Width - margin.Left - margin.Right
+                          - padding.Left - padding.Right - self._pill_right_gap)
             for control in list(self._toggle_buttons.values()) + list(self._command_buttons.values()):
-                control.MaxWidth = self.Width - 64
+                control.MaxWidth = pill_width
             self._ready = True
             self.refresh()
             self.Loaded += self.loaded
@@ -175,7 +179,7 @@ def _window_type():
                 return
             # A pill may wrap its own label when it is longer than the panel.
             # Updating after arrangement also supports narrow offscreen QA renders.
-            maximum = max(1, sender.ActualWidth - 8)
+            maximum = max(1, sender.ActualWidth - self._pill_right_gap)
             controls = self._toggle_buttons if sender == self.toggles_panel else self._command_buttons
             for control in controls.values():
                 control.MaxWidth = maximum

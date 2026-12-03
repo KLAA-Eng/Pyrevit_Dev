@@ -9,6 +9,13 @@
     ResizeMode="CanResizeWithGrip"
     Style="{StaticResource klcWindow}"
     WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="OptionsReadOnlyField" BasedOn="{StaticResource klcFdnTextBoxInput}" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="Foreground" Value="{StaticResource klcTextColorMuted}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </Window.Resources>
     <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
         <Grid x:Name="window_body">
             <Grid.RowDefinitions>
@@ -47,7 +54,7 @@
                                 <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="{StaticResource klcBodySpaceLarge}" />
-                                <RowDefinition Height="{StaticResource xCompactRow}" />
+                                <RowDefinition Height="{StaticResource klcCompactRow}" />
                                 <RowDefinition Height="{StaticResource klcBodySpaceLarge}" />
                                 <RowDefinition Height="{StaticResource klcBodyRowNormal}" />
                             </Grid.RowDefinitions>
@@ -63,7 +70,7 @@
                             <TextBlock
                                 Grid.Row="2"
                                 VerticalAlignment="Center"
-                                Style="{StaticResource xText}"
+                                Style="{StaticResource klcTextBlock}"
                                 Text="Scope" />
                             <RadioButton
                                 x:Name="scope_selected"
@@ -72,14 +79,14 @@
                                 Content="Selected Items"
                                 GroupName="Scope"
                                 IsChecked="True"
-                                Style="{StaticResource xRadioButton}" />
+                                Style="{StaticResource klcRadioButton}" />
                             <RadioButton
                                 x:Name="scope_all"
                                 Grid.Row="4"
                                 Grid.Column="1"
                                 Content="All Available Items"
                                 GroupName="Scope"
-                                Style="{StaticResource xRadioButton}" />
+                                Style="{StaticResource klcRadioButton}" />
                             <CheckBox
                                 x:Name="option_include_existing"
                                 Grid.Row="6"
@@ -87,7 +94,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Content="Include Existing"
-                                Style="{StaticResource KlaCheck}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <Label
                                 Grid.Row="8"
                                 Content="Offset"
@@ -123,11 +130,11 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
-                                <ColumnDefinition Width="{StaticResource KlaActionColumn}" />
+                                <ColumnDefinition Width="{StaticResource klcActionColumn}" />
                             </Grid.ColumnDefinitions>
                             <TextBox
                                 x:Name="option_path"
-                                Style="{StaticResource xCompactReadOnlyField}" />
+                                Style="{StaticResource OptionsReadOnlyField}" />
                             <Button
                                 Grid.Column="2"
                                 AutomationProperties.Name="Choose a fictional sample location"
@@ -136,7 +143,7 @@
                                 Style="{StaticResource klcButtonSec}" />
                         </Grid>
                     </Border>
-                    <Border Grid.Row="8" Style="{StaticResource xBorderMessage}">
+                    <Border Grid.Row="8" Style="{StaticResource klcBorderMessage}">
                         <TextBlock
                             x:Name="options_feedback"
                             AutomationProperties.LiveSetting="Polite"

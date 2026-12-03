@@ -14,7 +14,7 @@
         <Style x:Key="DuplicateSectionHeading" BasedOn="{StaticResource klcTextBlockHeading}" TargetType="TextBlock">
             <Setter Property="Margin" Value="{StaticResource klcStackGapBelow}" />
         </Style>
-        <Style x:Key="DuplicateViewOption" BasedOn="{StaticResource xRadioButton}" TargetType="RadioButton">
+        <Style x:Key="DuplicateViewOption" BasedOn="{StaticResource klcRadioButton}" TargetType="RadioButton">
             <Setter Property="MinHeight" Value="{StaticResource klcCheckBoxSize}" />
         </Style>
     </Window.Resources>

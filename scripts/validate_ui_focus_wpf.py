@@ -15,10 +15,10 @@ def validate_keyboard_focus_resources():
     host.Resources.MergedDictionaries.Add(shared_resources())
     roles = [(Button, name) for name in ('klcButton', 'klcButtonDouble',
              'klcButtonSec', 'xLinkButton', 'xGhostButton',
-             'xxIconButton', 'xxIconTextButton', 'xxxButtonClose', 'KlaCommandButton')]
-    roles += [(CheckBox, 'KlaCheck'), (CheckBox, 'KlaDialogCheck'),
-              (RadioButton, 'xRadioButton'), (RadioButton, 'xSegmentButton'),
-              (ToggleButton, 'xxToggle'), (ToggleButton, 'KlaCommandToggle')]
+             'klcIconButton', 'klcIconTextButton', 'klcButtonClose', 'klcButtonCommand')]
+    roles += [(CheckBox, 'klcCheckBox'), (CheckBox, 'klcCheckBoxSelection'),
+              (RadioButton, 'klcRadioButton'), (RadioButton, 'xSegmentButton'),
+              (ToggleButton, 'klcToggle'), (ToggleButton, 'klcToggleCommand')]
     for control_type, role in roles:
         control = control_type()
         control.Style = host.FindResource(role)

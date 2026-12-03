@@ -86,7 +86,7 @@ def _window_type():
                 self.instruction_text.Foreground = self.FindResource(brush)
             for row in state.choices:
                 button = Button()
-                button.Style = self.FindResource('KlaCommandLink')
+                button.Style = self.FindResource('klcCommandLink')
                 button.Content = row
                 button.IsEnabled = row.CanSelect
                 button.Tag = ('command', row.Key)
@@ -99,13 +99,13 @@ def _window_type():
             # Fit whole standard buttons within the current body width.
             inset = self._kla_chrome.body.Margin
             available = max(1, self.Width - inset.Left - inset.Right)
-            action_width = self.FindResource('KlaActionColumn').Value
+            action_width = self.FindResource('klcActionColumn').Value
             action_gap = self.FindResource('klcBodySpaceNormal').Value
             capacity = max(1, int((available + action_gap) // (action_width + action_gap)))
             columns = min(4, len(state.buttons), capacity)
             for index in range(columns):
                 column = ColumnDefinition()
-                column.Width = self.FindResource('KlaActionColumn')
+                column.Width = self.FindResource('klcActionColumn')
                 self.buttons_panel.ColumnDefinitions.Add(column)
                 if index < columns - 1:
                     gap = ColumnDefinition()

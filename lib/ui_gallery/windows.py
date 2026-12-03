@@ -25,12 +25,10 @@ DEFERRED_IDS = frozenset((
 
 SOURCES = {
     'kla-create-from-rooms': 'lib/GUI/_future/KLC-CreateFromRooms.xaml',
-    'kla-custom-alert': 'lib/GUI/_superseded/CustomAlert.xaml',
     'kla-duplicate-sheets': 'lib/GUI/DuplicateSheets.xaml',
     'kla-find-replace-views': 'lib/GUI/dialogs/RenameDialog.xaml',
     'kla-find-replace-sheets': 'lib/GUI/dialogs/RenameDialog.xaml',
     'kla-match-properties-recall': 'lib/GUI/_future/match/clipboard_window.xaml',
-    'kla-select-from-dict': 'lib/GUI/_superseded/SelectFromDict.xaml',
     'kla-steel-psf': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
     'kla-view-range': 'KL&A Tools.tab/03 Core Tools.panel/ViewRange.pushbutton/MainWindow.xaml',
     'ui-gallery-preview-fixture': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml',
@@ -271,14 +269,12 @@ def _window_type():
                 self.Title = title
             else:
                 load_window(self, path, title, launcher.get('tool_version'), self._preview_navigation)
-                if self.preview_id == 'kla-custom-alert':
-                    self._kla_chrome.hide_footer()
             if hasattr(self, 'main_title'):
                 self.main_title.Text = launcher.get('title', 'Preview')
             if hasattr(self, 'footer_version'):
                 self.footer_version.Text = 'Gallery - {}'.format(state)
             self._initialize()
-            if self.preview_id in ('kla-custom-alert', 'kla-view-range'):
+            if self.preview_id == 'kla-view-range':
                 fit_window_height(self)
             self._ready = True
             if hasattr(self, 'main_ListBox'):
@@ -298,13 +294,7 @@ def _window_type():
                     name = group + suffix
                     if hasattr(self, name):
                         getattr(self, name).Text = values[suffix]
-            if self.preview_id == 'kla-custom-alert':
-                self.alert_heading.Text = 'Warning' if self.preview_state == 'Error' else 'Information'
-                severity = 'Warning' if self.preview_state == 'Error' else 'Information'
-                self.alert_icon.Content = self.Resources['kliconWarnAlert' if severity == 'Warning' else 'kliconInfoAlert']
-                self.alert_banner.BorderBrush = self.Resources['klcWarningColor' if severity == 'Warning' else 'klcInfo']
-                self.message_text.Text = alert_message(self.preview_state)
-            elif self.preview_id == 'kla-match-properties-recall':
+            if self.preview_id == 'kla-match-properties-recall':
                 self.content_host.Content = PreviewRecallContent(self)
             elif self.preview_id == 'kla-view-range':
                 self.DataContext = ViewRangeData(self.preview_state)

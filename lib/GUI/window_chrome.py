@@ -100,6 +100,7 @@ class WindowChrome(object):
         self.header = template.FindName('klcShell_Header', self.shell)
         self.title = template.FindName('klcHeader_title', self.shell)
         self.close_button = template.FindName('klcHeader_close', self.shell)
+        self.close_button.ContentTemplate = window.FindResource('klcCloseCaption')
         self.body = template.FindName('klcShell_Body', self.shell)
         self.footer = template.FindName('klcShell_Footer', self.shell)
         self.version = template.FindName('klcFooter_version', self.shell)

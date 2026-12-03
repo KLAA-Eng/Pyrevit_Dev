@@ -47,7 +47,7 @@ GENERATED_COMMENT = (
 # a role, as the icon README's status column does.
 ROLES = {
     # Shared dialogs: Selection (Search, Group), Message and Action Choice severity icons,
-    # and the shared Details toggle. InfoAlert and WarnAlert also serve CustomAlert and the compiled alert.
+    # and the shared Details toggle. InfoAlert and WarnAlert also serve the compiled alert.
     'Search': 'search', 'Group': 'layers-2',
     'InfoAlert': 'info', 'WarnAlert': 'triangle-alert',
     # ErrorAlert also serves the compiled alert and Startup Importer blocking issues (circle-x retired 2026-10-31);

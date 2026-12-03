@@ -79,9 +79,7 @@ def _draw_preview(launcher, window_path, xaml_title, output_path):
 
 def _profile_for(launcher, window_path):
     launcher_id = launcher['id']
-    if launcher_id == 'kla-custom-alert':
-        return _profile((520, 260), PALETTE['surface'], _draw_alert)
-    if launcher_id in ('kla-select-from-dict', 'kla-steel-psf'):
+    if launcher_id == 'kla-steel-psf':
         return _profile((440, 520), PALETTE['background'], _draw_selection)
     if launcher_id == 'kla-create-from-rooms':
         return _profile((440, 520), PALETTE['background'], _draw_create_from_rooms)
@@ -121,16 +119,6 @@ def _draw_footer(draw, width, height, launcher, fonts):
         text = '...' + text[-max_chars + 3:]
     tw = _text_size(draw, text, fonts['small'])[0]
     draw.text((width - tw - 12, height - 21), text, fill=PALETTE['muted'], font=fonts['small'])
-
-
-def _draw_alert(draw, fonts, width, height, launcher, window_path):
-    draw.rectangle((24, 54, width - 24, height - 58), fill=(255, 255, 255), outline=PALETTE['line'])
-    draw.ellipse((46, 86, 92, 132), fill=PALETTE['accent'])
-    draw.text((64, 95), 'i', fill=(255, 255, 255), font=fonts['title'])
-    draw.text((112, 82), 'Information', fill=PALETTE['text'], font=fonts['title'])
-    draw.text((112, 116), 'Preview data is fictional and cannot modify this model.',
-              fill=PALETTE['text'], font=fonts['regular'])
-    _button(draw, width // 2 - 55, height - 104, 110, 28, 'OK', fonts['regular'])
 
 
 def _draw_selection(draw, fonts, width, height, launcher, window_path):

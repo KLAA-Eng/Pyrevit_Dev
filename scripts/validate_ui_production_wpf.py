@@ -10,7 +10,7 @@ from __future__ import print_function
 import math
 
 from System import Uri
-from System.Windows import Window, Size, Rect, Point, ResourceDictionary, ResizeMode, TextWrapping, Visibility
+from System.Windows import Window, Size, Rect, Point, ResourceDictionary, ResizeMode, TextWrapping
 from System.Windows.Automation import AutomationProperties
 from System.Windows.Controls import (Border, Button, ContentControl, Grid, Image, Label,
                                      ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock,
@@ -21,7 +21,7 @@ from System.Windows.Shapes import Path
 
 
 PRODUCTION_IDS = (
-    'kla-select-from-dict', 'kla-create-from-rooms', 'kla-custom-alert',
+    'kla-create-from-rooms',
     'kla-duplicate-sheets', 'kla-find-replace-views', 'kla-find-replace-sheets',
     'kla-match-properties-recall', 'kla-steel-psf', 'kla-view-range')
 ICON_ROLES = ('Search', 'Group', 'InfoAlert', 'WarnAlert', 'ErrorAlert', 'SuccessAlert',
@@ -29,7 +29,6 @@ ICON_ROLES = ('Search', 'Group', 'InfoAlert', 'WarnAlert', 'ErrorAlert', 'Succes
               'FutureFilterList', 'FutureRegex', 'FutureClearSearch', 'FutureTags',
               'FutureRead', 'FutureFilterFunnel', 'FuturePointer', 'FutureRectSelect')
 FOOTER_ACTIONS = {
-    'kla-select-from-dict': 'button_main',
     'kla-create-from-rooms': 'button_main',
     'kla-duplicate-sheets': 'primary_action',
     'kla-steel-psf': 'button_main',
@@ -69,7 +68,7 @@ def assert_recall_captions(window, locale):
         assert button.Content.DesiredSize.Width <= available + 0.1, (locale, button.Name, 'icon/text clipped', button.Content.DesiredSize.Width, available)
         position = button.TranslatePoint(Point(0, 0), window.window_body)
         assert position.X >= -0.1 and position.X + button.ActualWidth <= window.window_body.ActualWidth + 0.1, (locale, button.Name, 'button exceeds body')
-        assert button.ActualWidth == window.FindResource('xxIconTextButtonWidth') and button.ActualHeight == window.FindResource('klcButtonHeight'), (locale, button.Name, 'icon/text role')
+        assert button.ActualWidth == window.FindResource('klcIconTextButtonWidth') and button.ActualHeight == window.FindResource('klcButtonHeight'), (locale, button.Name, 'icon/text role')
         count += 1
     assert count == 4, (locale, count)
     last = recall.pasteSelBtn.TranslatePoint(Point(0, recall.pasteSelBtn.ActualHeight), window.window_shell).Y
@@ -90,11 +89,7 @@ def validate_production_windows():
                 token = window.FindResource
                 chrome_row, inset = token('klcChromeHeight').Value, token('klcBodyMargin')
                 assert chrome.header.ActualHeight == chrome_row, (identity, state)
-                assert chrome.footer.ActualHeight == (0 if identity == 'kla-custom-alert' else chrome_row), (identity, state)
-                if identity == 'kla-custom-alert':
-                    assert chrome.footer.Visibility == Visibility.Collapsed
-                    # The 2026-10-31 shell names no row; the footer's own row must be zero high, not just collapsed.
-                    assert chrome.footer.Parent.RowDefinitions[Grid.GetRow(chrome.footer)].Height.Value == 0
+                assert chrome.footer.ActualHeight == chrome_row, (identity, state)
                 origin = window.window_body.TranslatePoint(Point(0, 0), shell)
                 assert abs(origin.X - inset.Left) < 0.1 and abs(origin.Y - (chrome_row + inset.Top)) < 0.1, (identity, state, origin)
                 assert abs(window.window_body.ActualWidth - (width - inset.Left - inset.Right)) < 1, (identity, state)
@@ -177,13 +172,6 @@ def validate_production_windows():
                             render_content(window, os.path.join(output_directory, 'production-recall-' + locale + '.png'), width, height)
                     print('Standalone Recall: English/German/Korean visible icon/text captions fit128x28; three-paste row stays within448-wide shell and8-unit footer gap.')
 
-                if identity == 'kla-custom-alert' and state == 'Long content':
-                    # Force a real overflow even if the ordinary long fixture fits at this font/DPI.
-                    window.message_text.Text = '\n'.join('Stress message line {:03d}: this must remain reachable.'.format(i) for i in range(120))
-                    width, height = production_layout(window, width, 400)
-                    assert_scrolls(window.alert_scroll, shell, 'Alert bounded long message')
-                    if output_directory:
-                        render_content(window, os.path.join(output_directory, 'production-alert-stress-end.png'), width, height)
                 if state == 'Normal' and window.ResizeMode != ResizeMode.NoResize and window.MinWidth > 0 and window.MinHeight > 0:
                     min_width, min_height = production_layout(window, window.MinWidth, window.MinHeight)
                     assert window.window_body.ActualHeight > 0
@@ -193,7 +181,7 @@ def validate_production_windows():
                 count += 1
             finally:
                 window.Close()
-    print('Production Python: {} real-XAML state layouts; shared chrome, body/field geometry, caller version, vector icons, empty/long bounds and alert stress scrolling passed.'.format(count))
+    print('Production Python: {} real-XAML state layouts; shared chrome, body/field geometry, caller version, vector icons, empty/long bounds and scrolling passed.'.format(count))
 
 
 def validate_gui_icons():

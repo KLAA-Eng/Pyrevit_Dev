@@ -161,8 +161,8 @@ Prepared-row factories are host-independent; optional modal convenience helpers
 invoke collectors in a valid Revit API context before showing UI. Callers own
 document lifetime and any subsequent operations. These APIs are not drop-in
 replacements for pyRevit return types. Multi-button confirmations use Action
-Choice; Message is OK-only. Legacy CustomAlert retains its reference API.
+Choice; Message is OK-only.
 
 Native file/folder/color pickers, progress and selection overlays, and packaged
 compiled assemblies are out of scope. The presentation change removes the footer
-from both shared Message variants and legacy CustomAlert.
+from both shared Message variants.

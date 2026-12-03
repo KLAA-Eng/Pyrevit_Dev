@@ -41,7 +41,7 @@
                 <!--  Label: [EnterNotes]  -->
                 <Label
                     x:Name="prompt_label"
-                    Padding="{StaticResource KlaOpticalTextInset}"
+                    Padding="{StaticResource klcOpticalTextInset}"
                     VerticalAlignment="Center"
                     VerticalContentAlignment="Center"
                     Style="{StaticResource klcLabelHeading}"

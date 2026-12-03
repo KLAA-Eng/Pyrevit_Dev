@@ -7,11 +7,7 @@
     <!--
         Every shared design value: palette, typography, shape, rhythm, sizes, insets, columns and the window chrome data.
         Styles live in KLCodeFoundation.xaml and KLCodeComponents.xaml. Within each group the values run small to large.
-        Prefix convention, by reach:
-        Kla / klc / kla - reached by a shared dialog (lib/GUI/dialogs), directly or through a style
-        x               - only non-dialog windows (tool windows, templates, the Gallery, compiled C#)
-        xx              - only lib/GUI/_future
-        xxx             - no consumer; a deletion candidate
+        Use klc for new keys. Existing compiled dependencies retain their names.
     -->
 
     <!--  ======================================================================  -->
@@ -22,7 +18,6 @@
     <SolidColorBrush x:Key="klcBackgroundColor" Color="#1A252B" />
     <!--  KLWhite: body text, labels, icons  -->
     <SolidColorBrush x:Key="klcTextColor" Color="#E5E4E2" />
-
     <!--  KLGreen: input and dropdown borders, wordmark slash, scrollbar thumb  -->
     <SolidColorBrush x:Key="klcColorGreen" Color="#33714F" />
     <!--  KLGreen-dark: sections, lists, grid lines  -->
@@ -84,10 +79,10 @@
     <CornerRadius x:Key="klcRadCheck">4</CornerRadius>
     <CornerRadius x:Key="klcScrollThumbRadius">4</CornerRadius>
     <CornerRadius x:Key="klcRadTextBox">8</CornerRadius>
-    <CornerRadius x:Key="KlaSwitchTrackRadius">6</CornerRadius>
+    <CornerRadius x:Key="klcSwitchTrackRadius">6</CornerRadius>
     <CornerRadius x:Key="klcRadButton">8</CornerRadius>
     <CornerRadius x:Key="KlaScrollBarRadius">10</CornerRadius>
-    <CornerRadius x:Key="KlaCommandPillRadius">12</CornerRadius>
+    <CornerRadius x:Key="klcCommandPillRadius">12</CornerRadius>
     <CornerRadius x:Key="klcRadFloating">16</CornerRadius>
 
     <!--  ======================================================================  -->
@@ -104,20 +99,20 @@
     <Thickness x:Key="klcBodyMargin">16,16,16,8</Thickness>
     <Thickness x:Key="klcHeadFootMargin">4,0,4,0</Thickness>
     <!--  Note to self: Consider merging with klcBodyMargin, would reduce footer to 20, and make the klcBodyMargin 16  -->
-    <Thickness x:Key="KlaMarginFloatingWindow">16</Thickness>
+    <Thickness x:Key="klcMarginFloatingWindow">16</Thickness>
 
     <!--  Gaps between parts: Margins for collapsible or code-stacked parts  -->
     <Thickness x:Key="klcStackGapVertSmall">0,4,0,0</Thickness>
     <Thickness x:Key="klcStackGapVert">0,8,0,0</Thickness>
-    <Thickness x:Key="KlaIconTextGap">0,0,4,0</Thickness>
+    <Thickness x:Key="klcIconTextGap">0,0,4,0</Thickness>
     <Thickness x:Key="klcStackGapHoriz">8,0,0,0</Thickness>
-    <Thickness x:Key="KlaActionTopGap">0,8,0,0</Thickness>
+    <Thickness x:Key="klcActionTopGap">0,8,0,0</Thickness>
     <Thickness x:Key="klcStackGapBelow">0,0,0,8</Thickness>
-    <Thickness x:Key="KlaCommandPillGap">0,0,8,8</Thickness>
+    <Thickness x:Key="klcCommandPillGap">0,0,8,8</Thickness>
     <!--  Cancel the trailing item gap at the wrapping panel boundary.  -->
     <Thickness x:Key="klcCommandPillPanelInset">0,0,-8,-8</Thickness>
     <!--  Deliberate 2-unit optical lift for large single-line text beside an input.  -->
-    <Thickness x:Key="KlaOpticalTextInset">0,0,0,2</Thickness>
+    <Thickness x:Key="klcOpticalTextInset">0,0,0,2</Thickness>
     <!--  Optical lift for the caption beside a switch track.  -->
     <Thickness x:Key="klcSwitchCaptionInset">0,0,0,3</Thickness>
     <Thickness x:Key="KlaScrollThumbMargin">2</Thickness>
@@ -132,10 +127,10 @@
     <sys:Double x:Key="KlaControlHeight">32</sys:Double>
     <sys:Double x:Key="klcDoubleButtonHeight">36</sys:Double>
     <sys:Double x:Key="klcTextBoxPromptHeight">36</sys:Double>
-    <sys:Double x:Key="KlaCommandLinkMinHeight">40</sys:Double>
-    <sys:Double x:Key="KlaReadoutMinHeight">64</sys:Double>
-    <sys:Double x:Key="KlaOptionMaxHeight">80</sys:Double>
-    <sys:Double x:Key="KlaDetailsHeight">128</sys:Double>
+    <sys:Double x:Key="klcCommandLinkMinHeight">40</sys:Double>
+    <sys:Double x:Key="klcReadoutMinHeight">64</sys:Double>
+    <sys:Double x:Key="klcOptionMaxHeight">80</sys:Double>
+    <sys:Double x:Key="klcDetailsHeight">128</sys:Double>
     <sys:Double x:Key="KlaDropDownMaxHeight">240</sys:Double>
     <sys:Double x:Key="klcButtonWidth">104</sys:Double>
     <sys:Double x:Key="klcDoubleButtonWidth">216</sys:Double>
@@ -159,31 +154,30 @@
         Native TextBoxView adds two units and the border one: five yields
         the same eight-unit rendered text inset as ComboBox selection text.
     -->
-    <Thickness x:Key="KlaTextBoxPadding">8,0,0,4</Thickness>
     <Thickness x:Key="klcPadTextBoxInput">8,0,0,4</Thickness>
     <!--  The native TextBoxView's two units, so the input watermark starts where typed text does.  -->
-    <Thickness x:Key="klaWatermarkInset">4,0,0,4</Thickness>
+    <Thickness x:Key="klcWatermarkInset">4,0,0,4</Thickness>
     <Thickness x:Key="KlaListPadding">1</Thickness>
     <Thickness x:Key="KlaItemPadding">4,1</Thickness>
     <Thickness x:Key="KlaCompactInset">8,4</Thickness>
-    <Thickness x:Key="KlaReadoutPadding">12</Thickness>
+    <Thickness x:Key="klcReadoutPadding">12</Thickness>
     <!--  Ten plus the TextBoxView's two-unit inset and the hairline aligns readout text with the body at 13.  -->
-    <Thickness x:Key="KlaDetailsReadoutPadding">10,8</Thickness>
+    <Thickness x:Key="klcDetailsReadoutPadding">10,8</Thickness>
     <Thickness x:Key="klcPadFloating">12</Thickness>
     <Thickness x:Key="klcSectionPadding">12</Thickness>
     <Thickness x:Key="KlaComboTextInset">8,0,28,0</Thickness>
     <Thickness x:Key="KlaComboArrowInset">0,0,8,0</Thickness>
-    <Thickness x:Key="KlaCommandLinkPadding">8</Thickness>
-    <Thickness x:Key="KlaCommandArrowInset">0,4,8,0</Thickness>
+    <Thickness x:Key="klcCommandLinkPadding">8</Thickness>
+    <Thickness x:Key="klcCommandArrowInset">0,4,8,0</Thickness>
     <Thickness x:Key="klcCommandPillInset">8,0,8,0</Thickness>
 
     <!--  ======================================================================  -->
     <!--  Column widths: Shared layout columns.  -->
     <!--  ======================================================================  -->
-    <GridLength x:Key="KlaCommandLinkIconColumn">24</GridLength>
-    <GridLength x:Key="KlaSwitchToggleColumn">28</GridLength>
+    <GridLength x:Key="klcCommandLinkIconColumn">24</GridLength>
+    <GridLength x:Key="klcSwitchToggleColumn">28</GridLength>
     <GridLength x:Key="klcRenameLabelColumn">48</GridLength>
-    <GridLength x:Key="KlaActionColumn">104</GridLength>
+    <GridLength x:Key="klcActionColumn">104</GridLength>
     <GridLength x:Key="klcRenameInputColumn">200</GridLength>
 
     <!--  ======================================================================  -->
@@ -204,35 +198,22 @@
     <system:Uri x:Key="klcOutreachUri">https://forms.microsoft.com/Pages/ResponsePage.aspx?id=Bfmd9K3MFkqVWdMqprbPvvfxx29Ur-NGhLTDKxuFAqVUMU1OMUpRWDRKUDBMNEFEMlQ2SEJJNFdCUi4u</system:Uri>
 
     <!--  ======================================================================  -->
-    <!--  x   TIER: used by tool, template, & C# windows  -->
+    <!--  Tool and template dimensions, including compiled compatibility keys  -->
     <!--  ======================================================================  -->
     <!--  Family Studio's preview surface  -->
     <SolidColorBrush x:Key="xPreviewSurfaceBrush" Color="#10171B" />
     <CornerRadius x:Key="xRadiusChip">4</CornerRadius>
     <CornerRadius x:Key="xRadiusRadio">8</CornerRadius>
-    <GridLength x:Key="xCompactRow">28</GridLength>
+    <GridLength x:Key="klcCompactRow">28</GridLength>
     <!--  Data grid header padding  -->
-    <Thickness x:Key="xHeaderCellInset">8,6</Thickness>
-    <sys:Double x:Key="xSplitterSize">4</sys:Double>
+    <Thickness x:Key="klcHeaderCellInset">8,6</Thickness>
+    <sys:Double x:Key="klcSplitterSize">4</sys:Double>
     <sys:Double x:Key="xRadioDotSize">6</sys:Double>
 
     <!--  ======================================================================  -->
-    <!--  xx   TIER: used by lib/GUI/_future windows  -->
+    <!--  Icon action widths for dormant Clipboard previews  -->
     <!--  ======================================================================  -->
-    <sys:Double x:Key="xxIconButtonWidth">28</sys:Double>
-    <sys:Double x:Key="xxIconTextButtonWidth">128</sys:Double>
+    <sys:Double x:Key="klcIconButtonWidth">28</sys:Double>
+    <sys:Double x:Key="klcIconTextButtonWidth">128</sys:Double>
 
-    <!--  ======================================================================  -->
-    <!--  xxx  TIER: no consumer  -->
-    <!--  ======================================================================  -->
-    <CornerRadius x:Key="xxxCloseRadius">8</CornerRadius>
-    <CornerRadius x:Key="xxxWindowRad">8</CornerRadius>
-    <GridLength x:Key="xxxBodyRowSmall">16</GridLength>
-    <GridLength x:Key="xxxBodyRowLarge">32</GridLength>
-    <GridLength x:Key="xxxFooterSideColumn">100</GridLength>
-    <GridLength x:Key="xxxFieldLabelColumn">112</GridLength>
-    <!--  8 brand inset + the 128-wide logo; both side columns match so the title stays centred.  -->
-    <GridLength x:Key="xxxHeaderSideColumn">136</GridLength>
-    <Thickness x:Key="xxxCloseGlyphLift">0,0,0,0</Thickness>
-    <sys:Double x:Key="xxxSwitchPromptMaxWidth">180</sys:Double>
 </ResourceDictionary>

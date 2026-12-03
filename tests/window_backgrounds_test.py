@@ -10,8 +10,6 @@ from xml.etree import ElementTree
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 WINDOW_XAML_PATHS = (
-    'lib/GUI/_superseded/SelectFromDict.xaml',
-    'lib/GUI/_superseded/CustomAlert.xaml',
     'lib/GUI/_future/KLC-CreateFromRooms.xaml',
     'lib/GUI/_future/match/clipboard_window.xaml',
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
@@ -19,9 +17,8 @@ WINDOW_XAML_PATHS = (
 
 ALL_WINDOW_XAML_PATHS = WINDOW_XAML_PATHS + (
     'lib/GUI/DuplicateSheets.xaml',
+    'lib/GUI/dialogs/RenameDialog.xaml',
     TAB_NAME + '/03 Core Tools.panel/ViewRange.pushbutton/MainWindow.xaml',
-    TAB_NAME + '/03 Core Tools.panel/Rename.pulldown/FindReplace - Views.pushbutton/Script.xaml',
-    TAB_NAME + '/03 Core Tools.panel/Rename.pulldown/FindReplace_Sheets.pushbutton/Script.xaml',
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml',
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml',
 )
@@ -29,14 +26,11 @@ ALL_WINDOW_XAML_PATHS = WINDOW_XAML_PATHS + (
 # The static preview fixture deliberately retains its standalone test chrome.
 KL_A_TEMPLATE_WINDOW_XAML_PATHS = (
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml',
-    'lib/GUI/_superseded/SelectFromDict.xaml',
-    'lib/GUI/_superseded/CustomAlert.xaml',
     'lib/GUI/DuplicateSheets.xaml',
+    'lib/GUI/dialogs/RenameDialog.xaml',
     'lib/GUI/_future/KLC-CreateFromRooms.xaml',
     'lib/GUI/_future/match/clipboard_window.xaml',
     TAB_NAME + '/03 Core Tools.panel/ViewRange.pushbutton/MainWindow.xaml',
-    TAB_NAME + '/03 Core Tools.panel/Rename.pulldown/FindReplace - Views.pushbutton/Script.xaml',
-    TAB_NAME + '/03 Core Tools.panel/Rename.pulldown/FindReplace_Sheets.pushbutton/Script.xaml',
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
 )
 
@@ -104,7 +98,7 @@ class WindowBackgroundTests(unittest.TestCase):
         with open(os.path.join(PROJECT_ROOT, 'lib/GUI/Resources/KLCodeComponents.xaml'), encoding='utf-8') as stream:
             shared = stream.read()
         self.assertIn('x:Key="klcComboBoxFilter"', shared)
-        # The filter combo bases directly on the Foundation combo template, as KlaComboBox does.
+        # The filter combo bases directly on the Foundation combo template, as klcComboBox does.
         self.assertIn('BasedOn="{StaticResource klaFoundationComboBox}"', shared)
         with open(os.path.join(PROJECT_ROOT, 'lib/GUI/Resources/KLCodeFoundation.xaml'), encoding='utf-8') as stream:
             shared = stream.read()
@@ -130,7 +124,7 @@ class WindowBackgroundTests(unittest.TestCase):
         self.assertIn('Height="{StaticResource klcLogoHeight}"', shell)
         self.assertIn('ContentTemplate="{StaticResource klcLogo}"', shell)
         self.assertIn('Height="{StaticResource klcChromeHeight}"', shell)
-        self.assertIn('Style="{StaticResource klcCloseButton}"', shell)
+        self.assertIn('Style="{StaticResource klcButtonClose}"', shell)
 
     def test_view_range_loads_the_shared_wordmark_at_runtime(self):
         script_path = os.path.join(
@@ -148,7 +142,6 @@ class WindowBackgroundTests(unittest.TestCase):
 
     def test_search_windows_use_the_template_icon_and_filter_shell(self):
         search_windows = (
-            'lib/GUI/_superseded/SelectFromDict.xaml',
             'lib/GUI/_future/KLC-CreateFromRooms.xaml',
             TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
         )

@@ -48,7 +48,7 @@
                     x:Name="review_grid"
                     AutomationProperties.Name="Sample review items"
                     SelectionChanged="review_selection_changed"
-                    Style="{StaticResource xDataGrid}">
+                    Style="{StaticResource klcDataGrid}">
                     <DataGrid.Columns>
                         <DataGridTemplateColumn Width="40" Header="Use">
                             <DataGridTemplateColumn.CellTemplate>
@@ -58,7 +58,7 @@
                                         Checked="review_checked_changed"
                                         IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         IsEnabled="{Binding CanUse}"
-                                        Style="{StaticResource KlaCheck}"
+                                        Style="{StaticResource klcCheckBox}"
                                         Unchecked="review_checked_changed" />
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -67,17 +67,17 @@
                             Width="2*"
                             MinWidth="140"
                             Binding="{Binding Name}"
-                            ElementStyle="{StaticResource xDataGridText}"
+                            ElementStyle="{StaticResource klcDataGridText}"
                             Header="Name"
                             IsReadOnly="True" />
                         <DataGridTemplateColumn
                             Width="100"
-                            CellStyle="{StaticResource xDataGridStatusCell}"
+                            CellStyle="{StaticResource klcDataGridStatusCell}"
                             Header="Status">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Border Style="{StaticResource xStatusTagChip}" Tag="{Binding Status}">
-                                        <TextBlock Style="{StaticResource xStatusText}" Text="{Binding Status}" />
+                                    <Border Style="{StaticResource klcStatusTagChip}" Tag="{Binding Status}">
+                                        <TextBlock Style="{StaticResource klcStatusText}" Text="{Binding Status}" />
                                     </Border>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -86,7 +86,7 @@
                             Width="3*"
                             MinWidth="180"
                             Binding="{Binding Detail}"
-                            ElementStyle="{StaticResource xDataGridText}"
+                            ElementStyle="{StaticResource klcDataGridText}"
                             Header="Detail"
                             IsReadOnly="True" />
                     </DataGrid.Columns>
@@ -95,7 +95,7 @@
                     Grid.Column="1"
                     HorizontalAlignment="Center"
                     ResizeDirection="Columns"
-                    Style="{StaticResource xSplitter}" />
+                    Style="{StaticResource klcSplitter}" />
                 <Border Grid.Column="2" Style="{StaticResource klcBorder}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -114,7 +114,7 @@
                     </Grid>
                 </Border>
             </Grid>
-            <Border Grid.Row="4" Style="{StaticResource xBorderMessage}">
+            <Border Grid.Row="4" Style="{StaticResource klcBorderMessage}">
                 <TextBlock
                     x:Name="review_summary"
                     AutomationProperties.LiveSetting="Polite"

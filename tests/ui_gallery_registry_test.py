@@ -54,7 +54,7 @@ class GalleryRegistryTests(unittest.TestCase):
 
     def test_origins_distinguish_pyrevit_wrappers_from_native_dialogs(self):
         rows = dict((row['id'], row) for row in gallery_entries(ROOT, {}))
-        self.assertEqual('Repository custom', rows['kla-select-from-dict']['origin'])
+        self.assertEqual('Repository custom', rows['dialog-selection']['origin'])
         self.assertEqual('pyRevit built-in', rows['pyrevit-select-list']['origin'])
         self.assertEqual('Revit/Windows native', rows['pyrevit-alert']['origin'])
         self.assertEqual('Revit/Windows native', rows['pyrevit-pick-file']['origin'])

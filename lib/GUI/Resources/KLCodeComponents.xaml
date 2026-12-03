@@ -33,14 +33,18 @@
     <!--  ======================================================================  -->
     <!--  Floating palette surface; shadow values belong to this component.  -->
     <Style x:Key="klcBorderFloating" TargetType="Border">
-        <Setter Property="Margin" Value="{StaticResource KlaMarginFloatingWindow}" />
+        <Setter Property="Margin" Value="{StaticResource klcMarginFloatingWindow}" />
         <Setter Property="Padding" Value="{StaticResource klcPadFloating}" />
         <Setter Property="Background" Value="{StaticResource klcBackgroundColor}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="{StaticResource klcRadFloating}" />
         <Setter Property="Effect">
             <Setter.Value>
-                <DropShadowEffect BlurRadius="20" Opacity="0.12" ShadowDepth="0" Color="Black" />
+                <DropShadowEffect
+                    BlurRadius="20"
+                    Opacity="0.12"
+                    ShadowDepth="0"
+                    Color="Black" />
             </Setter.Value>
         </Setter>
     </Style>
@@ -53,7 +57,7 @@
     <Style
         x:Key="klcTextBlockHeading"
         BasedOn="{StaticResource klcFdnTextBlock}"
-        TargetType="TextBlock" >
+        TargetType="TextBlock">
         <Setter Property="FontSize" Value="{StaticResource klcFontSizeHeading}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="TextWrapping" Value="NoWrap" />
@@ -159,7 +163,7 @@
         BasedOn="{StaticResource klcFdnTextBoxInput}"
         TargetType="TextBox">
         <Setter Property="Height" Value="Auto" />
-        <Setter Property="MinHeight" Value="{StaticResource KlaReadoutMinHeight}" />
+        <Setter Property="MinHeight" Value="{StaticResource klcReadoutMinHeight}" />
         <Setter Property="IsReadOnly" Value="True" />
         <Setter Property="AcceptsReturn" Value="True" />
         <Setter Property="TextWrapping" Value="Wrap" />
@@ -203,7 +207,7 @@
     <Style
         x:Key="klcLink"
         BasedOn="{StaticResource klcFdnLink}"
-        TargetType="Hyperlink" >
+        TargetType="Hyperlink">
         <Setter Property="Foreground" Value="{StaticResource klcFooterLinkColor}" />
     </Style>
     <!--  klcLinkFooter: Good  -->
@@ -311,10 +315,13 @@
         <Setter Property="BorderThickness" Value="1" />
     </Style>
     <!--  Repo-native command arrow geometry, shared by the action link template below.  -->
-    <PathGeometry x:Key="KlaCommandArrowGeometry" Figures="M4,12 L20,12 M14,6 L20,12 L14,18" />
-    <!--  KlaCommandLink: Full-width action with an arrow, wrapping label and optional description.  -->
+    <PathGeometry x:Key="klcCommandArrowGeometry" Figures="M4,12 L20,12 M14,6 L20,12 L14,18" />
+    <!--  klcCommandLink: Full-width action with an arrow, wrapping label and optional description.  -->
     <!--  Only used in ActionChoiceDialog; shares the standard button template and state tokens.  -->
-    <Style x:Key="KlaCommandLink" BasedOn="{StaticResource klcFdnButton}" TargetType="Button">
+    <Style
+        x:Key="klcCommandLink"
+        BasedOn="{StaticResource klcFdnButton}"
+        TargetType="Button">
         <Style.Resources>
             <SolidColorBrush x:Key="klcButtonHoverBrush" Color="{Binding Color, Source={StaticResource KlaComponentSurfaceBrush}}" />
             <SolidColorBrush x:Key="klcButtonDisabledBrush" Color="Transparent" />
@@ -324,7 +331,7 @@
         </Style.Resources>
         <Setter Property="Width" Value="Auto" />
         <Setter Property="Height" Value="Auto" />
-        <Setter Property="MinHeight" Value="{StaticResource KlaCommandLinkMinHeight}" />
+        <Setter Property="MinHeight" Value="{StaticResource klcCommandLinkMinHeight}" />
         <Setter Property="Margin" Value="{StaticResource klcStackGapVertSmall}" />
         <Setter Property="BorderBrush" Value="{StaticResource klcTextColorMuted}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -333,7 +340,7 @@
         <Setter Property="Foreground" Value="{StaticResource klcTextColor}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="{StaticResource klcBorderHairline}" />
-        <Setter Property="Padding" Value="{StaticResource KlaCommandLinkPadding}" />
+        <Setter Property="Padding" Value="{StaticResource klcCommandLinkPadding}" />
         <Setter Property="AutomationProperties.Name" Value="{Binding Content.Label, RelativeSource={RelativeSource Self}}" />
         <Setter Property="AutomationProperties.HelpText" Value="{Binding Content.Description, RelativeSource={RelativeSource Self}}" />
         <Setter Property="ContentTemplate">
@@ -341,15 +348,20 @@
                 <DataTemplate>
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="{StaticResource KlaCommandLinkIconColumn}" />
+                            <ColumnDefinition Width="{StaticResource klcCommandLinkIconColumn}" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <ContentControl Margin="{StaticResource KlaCommandArrowInset}"
-                            VerticalAlignment="Top" Content="{StaticResource KlaCommandArrowGeometry}"
+                        <ContentControl
+                            Margin="{StaticResource klcCommandArrowInset}"
+                            VerticalAlignment="Top"
+                            Content="{StaticResource klcCommandArrowGeometry}"
                             Style="{StaticResource klcIcon16}" />
                         <StackPanel Grid.Column="1">
-                            <TextBlock FontSize="{StaticResource klcFontSizeHeading}" FontWeight="SemiBold"
-                                Text="{Binding Label}" TextWrapping="Wrap" />
+                            <TextBlock
+                                FontSize="{StaticResource klcFontSizeHeading}"
+                                FontWeight="SemiBold"
+                                Text="{Binding Label}"
+                                TextWrapping="Wrap" />
                             <TextBlock Text="{Binding Description}">
                                 <TextBlock.Style>
                                     <Style BasedOn="{StaticResource klcTextBlockMutedDisabled}" TargetType="TextBlock">
@@ -394,6 +406,14 @@
         <!--  The default caption; a window or tool that sets Content itself replaces it.  -->
         <Setter Property="Content" Value="{DynamicResource CloseLabel}" />
     </Style>
+    <!--  Python chrome lifts only the Close letters to center their visible bounds.  -->
+    <DataTemplate x:Key="klcCloseCaption">
+        <AccessText Text="{Binding}">
+            <AccessText.RenderTransform>
+                <TranslateTransform Y="-1.5" />
+            </AccessText.RenderTransform>
+        </AccessText>
+    </DataTemplate>
     <!--  klcButtonCommand: Good  -->
     <!--  Only used in CommandSwitchDialog  -->
     <Style
@@ -402,7 +422,7 @@
         TargetType="Button">
         <Style.Resources>
             <Style x:Key="klcButtonBorderShape" TargetType="Border">
-                <Setter Property="CornerRadius" Value="{StaticResource KlaCommandPillRadius}" />
+                <Setter Property="CornerRadius" Value="{StaticResource klcCommandPillRadius}" />
             </Style>
         </Style.Resources>
         <Setter Property="Width" Value="Auto" />
@@ -423,16 +443,18 @@
 
 
     <!--  ======================================================================  -->
-    <!--  ToggleButton: Good -->
+    <!--  ToggleButton: Good  -->
     <!--  ======================================================================  -->
 
-    <!--  Item containers own spacing; compensate once at the panel edge so
-          wrapped rows have a gap without adding trailing group whitespace.  -->
+    <!--
+        Item containers own spacing; compensate once at the panel edge so
+        wrapped rows have a gap without adding trailing group whitespace.
+    -->
     <Style x:Key="klcCommandPillItems" TargetType="ItemsControl">
         <Setter Property="ItemContainerStyle">
             <Setter.Value>
                 <Style TargetType="ContentPresenter">
-                    <Setter Property="Margin" Value="{StaticResource KlaCommandPillGap}" />
+                    <Setter Property="Margin" Value="{StaticResource klcCommandPillGap}" />
                 </Style>
             </Setter.Value>
         </Setter>
@@ -458,9 +480,9 @@
     <!--  ======================================================================  -->
     <!--  ComboBox: the alias of the Foundation base, then the compact variant  -->
 
-    <!--  KlaComboBox: Foundation combo box alias.  -->
+    <!--  klcComboBox: Foundation combo box alias.  -->
     <Style
-        x:Key="KlaComboBox"
+        x:Key="klcComboBox"
         BasedOn="{StaticResource klaFoundationComboBox}"
         TargetType="ComboBox" />
     <!--  klcComboBoxFilter: Compact combo box sized for filter controls.  -->
@@ -481,11 +503,6 @@
     <Style
         x:Key="klcCheckBox"
         BasedOn="{StaticResource klcFdnCheckBox}"
-        TargetType="CheckBox" />
-    <!--  KlaCheck: Compatibility alias for klcCheckBox.  -->
-    <Style
-        x:Key="KlaCheck"
-        BasedOn="{StaticResource klcCheckBox}"
         TargetType="CheckBox" />
     <!--  klcCheckBoxSelection: SelectionDialog check box with a label and optional description.  -->
     <!--  Only used in SelectionDialog  -->
@@ -522,18 +539,18 @@
     <!--  ======================================================================  -->
     <!--  ListBoxItem & ListBox: the plain aliases, with the dialog row that disables itself when CanSelect is false  -->
 
-    <!--  KlaListItem: Foundation list item alias.  -->
-    <!--  Only used in SelectionDialog (through KlaDialogListItem)  -->
+    <!--  klcListItem: Foundation list item alias.  -->
+    <!--  Only used in SelectionDialog (through klcDialogListItem)  -->
     <Style
-        x:Key="KlaListItem"
+        x:Key="klcListItem"
         BasedOn="{StaticResource KlaFoundationListItem}"
         TargetType="ListBoxItem" />
-    <!--  KlaDialogListItem: Dialog list row disabled when CanSelect is false.  -->
+    <!--  klcDialogListItem: Dialog list row disabled when CanSelect is false.  -->
     <!--  Only used in SelectionDialog  -->
     <!--  Opt-in rows for the reusable dialogs; existing tool lists are unaffected.  -->
     <Style
-        x:Key="KlaDialogListItem"
-        BasedOn="{StaticResource KlaListItem}"
+        x:Key="klcDialogListItem"
+        BasedOn="{StaticResource klcListItem}"
         TargetType="ListBoxItem">
         <!--  A row whose item has CanSelect false is disabled and greyed.  -->
         <Setter Property="IsEnabled" Value="{Binding CanSelect}" />
@@ -543,9 +560,9 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <!--  KlaList: Foundation list box alias.  -->
+    <!--  klcList: Foundation list box alias.  -->
     <Style
-        x:Key="KlaList"
+        x:Key="klcList"
         BasedOn="{StaticResource KlaFoundationList}"
         TargetType="ListBox" />
 
@@ -739,9 +756,9 @@
     <!--  ======================================================================  -->
     <!--  Tool window message border.  -->
     <!--  ======================================================================  -->
-    <!--  xBorderMessage: Message border with the component border colour.  -->
+    <!--  klcBorderMessage: Message border with the component border colour.  -->
     <Style
-        x:Key="xBorderMessage"
+        x:Key="klcBorderMessage"
         BasedOn="{StaticResource klcFdnBorder}"
         TargetType="Border">
         <Setter Property="BorderBrush" Value="{StaticResource KlaComponentBorderBrush}" />
@@ -750,18 +767,18 @@
     <!--  ======================================================================  -->
     <!--  Tool window text.  -->
     <!--  ======================================================================  -->
-    <!--  x: text  -->
+    <!--  Text  -->
 
-    <!--  xText: Foundation text style alias for tool windows.  -->
+    <!--  klcTextBlock: Foundation text style alias for tool windows.  -->
     <Style
-        x:Key="xText"
+        x:Key="klcTextBlock"
         BasedOn="{StaticResource klcFdnTextBlock}"
         TargetType="TextBlock" />
 
     <!--  ======================================================================  -->
     <!--  Tool window icons.  -->
     <!--  ======================================================================  -->
-    <!--  x: icons. The unsized alias of klcFdnIcon (16 by default); the shared dialogs name a size instead.  -->
+    <!--  Icons. The unsized alias of klcFdnIcon (16 by default); the shared dialogs name a size instead.  -->
 
     <!--  xIcon: Unsized foundation icon presenter for tool windows.  -->
     <!--  Only used in SteelPsfDialog  -->
@@ -773,7 +790,7 @@
     <!--  ======================================================================  -->
     <!--  Tool window status chips.  -->
     <!--  ======================================================================  -->
-    <!--  x: status chips  -->
+    <!--  Status chips  -->
 
     <!--  xStatusChip: Base bordered status chip.  -->
     <!--  Only used in KLC-ReviewTemp (through derived styles)  -->
@@ -788,7 +805,7 @@
         <Setter Property="HorizontalAlignment" Value="Left" />
     </Style>
     <!--  xTableStatusChip: Status chip centred in a table cell.  -->
-    <!--  Only used in KLC-ReviewTemp (through xStatusTagChip)  -->
+    <!--  Only used in KLC-ReviewTemp (through klcStatusTagChip)  -->
     <Style
         x:Key="xTableStatusChip"
         BasedOn="{StaticResource xStatusChip}"
@@ -810,11 +827,11 @@
         TargetType="Border">
         <Setter Property="BorderBrush" Value="{StaticResource klcErrorColor}" />
     </Style>
-    <!--  xStatusTagChip: Table chip whose border colour follows its status Tag.  -->
+    <!--  klcStatusTagChip: Table chip whose border colour follows its status Tag.  -->
     <!--  Only used in KLC-ReviewTemp  -->
     <!--  A chip whose colour follows its Tag (Ready, Warning or Blocked), for a table cell that binds a status value.  -->
     <Style
-        x:Key="xStatusTagChip"
+        x:Key="klcStatusTagChip"
         BasedOn="{StaticResource xTableStatusChip}"
         TargetType="Border">
         <Style.Triggers>
@@ -829,18 +846,18 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <!--  xStatusText: Text inside a status chip.  -->
+    <!--  klcStatusText: Text inside a status chip.  -->
     <!--  Only used in KLC-ReviewTemp  -->
     <!--  The caption inside a status chip.  -->
     <Style
-        x:Key="xStatusText"
+        x:Key="klcStatusText"
         BasedOn="{StaticResource klcFdnTextBlock}"
         TargetType="TextBlock" />
 
     <!--  ======================================================================  -->
     <!--  Tool window surface buttons.  -->
     <!--  ======================================================================  -->
-    <!--  x: surface buttons  -->
+    <!--  Surface buttons  -->
     <!--
         Link: a text action on the surface (Clear filters, Favorites, Recent) — transparent at rest, surface on hover, the same
         role width and keyboard-only focus adorner as every button. Ghost: the same with a hairline border (Cancel beside a main action).
@@ -870,35 +887,13 @@
     <!--  ======================================================================  -->
     <!--  Tool window read-only fields.  -->
     <!--  ======================================================================  -->
-    <!--  x: read-only fields  -->
-
-    <!--  xReadOnlyField: Muted read-only text field.  -->
-    <!--  Only used in KLC-OptionsTemp (through xCompactReadOnlyField)  -->
-    <Style
-        x:Key="xReadOnlyField"
-        BasedOn="{StaticResource klcFdnTextBoxInput}"
-        TargetType="TextBox">
-        <Setter Property="IsReadOnly" Value="True" />
-        <Setter Property="Foreground" Value="{StaticResource klcTextColorMuted}" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-    </Style>
-    <!--  xCompactReadOnlyField: Read-only field at the compact field height.  -->
-    <!--  Only used in KLC-OptionsTemp  -->
-    <Style
-        x:Key="xCompactReadOnlyField"
-        BasedOn="{StaticResource xReadOnlyField}"
-        TargetType="TextBox">
-        <Setter Property="Height" Value="{StaticResource klcFieldHeightNormal}" />
-    </Style>
-
-    <!--  ======================================================================  -->
     <!--  Tool window exclusive choices.  -->
     <!--  ======================================================================  -->
-    <!--  x: exclusive choices  -->
+    <!--  Exclusive choices  -->
 
-    <!--  xRadioButton: Foundation radio button alias.  -->
+    <!--  klcRadioButton: Foundation radio button alias.  -->
     <Style
-        x:Key="xRadioButton"
+        x:Key="klcRadioButton"
         BasedOn="{StaticResource klaFoundationRadioButton}"
         TargetType="RadioButton" />
     <!--  xSegmentButton: Exclusive choice displayed as a pill segment.  -->
@@ -945,11 +940,11 @@
     <!--  ======================================================================  -->
     <!--  Tool window field layouts.  -->
     <!--  ======================================================================  -->
-    <!--  x: field layouts  -->
+    <!--  Field layouts  -->
 
-    <!--  xFilteredCheckList: Fixed layout for a filter and check list.  -->
+    <!--  klcFilteredCheckList: Fixed layout for a filter and check list.  -->
     <!--  Only used in SteelPsfDialog  -->
-    <Style x:Key="xFilteredCheckList" TargetType="ItemsControl">
+    <Style x:Key="klcFilteredCheckList" TargetType="ItemsControl">
         <Setter Property="ItemsPanel">
             <Setter.Value>
                 <ItemsPanelTemplate>
@@ -974,57 +969,57 @@
     <!--  ======================================================================  -->
     <!--  Tool window data grid.  -->
     <!--  ======================================================================  -->
-    <!--  x: data grid  -->
+    <!--  Data grid  -->
     <!--  Cell text follows the cell's foreground, so selected and disabled rows recolour it.  -->
 
-    <!--  xDataGridText: Cell text that inherits its cell's foreground and trims overflow.  -->
+    <!--  klcDataGridText: Cell text that inherits its cell's foreground and trims overflow.  -->
     <!--  Only used in KLC-ReviewTemp  -->
-    <Style x:Key="xDataGridText" TargetType="TextBlock">
+    <Style x:Key="klcDataGridText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=DataGridCell}}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-    <!--  xDataGridCell: Foundation data grid cell alias.  -->
-    <!--  Only used in KLC-ReviewTemp (through xDataGridStatusCell)  -->
+    <!--  klcDataGridCell: Foundation data grid cell alias.  -->
+    <!--  Only used in KLC-ReviewTemp (through klcDataGridStatusCell)  -->
     <Style
-        x:Key="xDataGridCell"
-        BasedOn="{StaticResource klaFoundationDataGridCell}"
+        x:Key="klcDataGridCell"
+        BasedOn="{StaticResource klcFoundationDataGridCell}"
         TargetType="DataGridCell" />
-    <!--  xDataGridStatusCell: Data grid cell with centred content.  -->
+    <!--  klcDataGridStatusCell: Data grid cell with centred content.  -->
     <!--  Only used in KLC-ReviewTemp  -->
     <Style
-        x:Key="xDataGridStatusCell"
-        BasedOn="{StaticResource xDataGridCell}"
+        x:Key="klcDataGridStatusCell"
+        BasedOn="{StaticResource klcDataGridCell}"
         TargetType="DataGridCell">
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <!--  xDataGrid: Foundation data grid alias.  -->
+    <!--  klcDataGrid: Foundation data grid alias.  -->
     <Style
-        x:Key="xDataGrid"
-        BasedOn="{StaticResource klaFoundationDataGrid}"
+        x:Key="klcDataGrid"
+        BasedOn="{StaticResource klcFoundationDataGrid}"
         TargetType="DataGrid" />
 
     <!--  ======================================================================  -->
     <!--  Tool window splitter.  -->
     <!--  ======================================================================  -->
-    <!--  x: splitter  -->
+    <!--  Splitter  -->
 
-    <!--  xSplitter: Foundation grid splitter alias.  -->
+    <!--  klcSplitter: Foundation grid splitter alias.  -->
     <!--  Only used in KLC-ReviewTemp  -->
     <Style
-        x:Key="xSplitter"
-        BasedOn="{StaticResource klaFoundationGridSplitter}"
+        x:Key="klcSplitter"
+        BasedOn="{StaticResource klcFoundationGridSplitter}"
         TargetType="GridSplitter" />
 
     <!--  ======================================================================  -->
-    <!--  xx tier: used only by lib/GUI/_future windows, which no tool opens yet.  -->
+    <!--  Controls for dormant Clipboard previews  -->
     <!--  ======================================================================  -->
 
-    <!--  xxToggle: Toggle button with an accent background when checked.  -->
+    <!--  klcToggle: Toggle button with an accent background when checked.  -->
     <!--  Checked fills the button's own Background, so the template's hover, pressed and disabled fills still take precedence over it.  -->
     <Style
-        x:Key="xxToggle"
+        x:Key="klcToggle"
         BasedOn="{StaticResource klcFdnButton}"
         TargetType="ToggleButton">
         <Setter Property="FontSize" Value="{StaticResource klcFontSizeBody}" />
@@ -1036,58 +1031,21 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <!--  xxIconTextButton: Foundation button sized for an icon and text.  -->
+    <!--  klcIconTextButton: Foundation button sized for an icon and text.  -->
     <Style
-        x:Key="xxIconTextButton"
+        x:Key="klcIconTextButton"
         BasedOn="{StaticResource klcFdnButton}"
         TargetType="Button">
-        <Setter Property="Width" Value="{StaticResource xxIconTextButtonWidth}" />
+        <Setter Property="Width" Value="{StaticResource klcIconTextButtonWidth}" />
     </Style>
-    <!--  xxIconButton: Compact button sized for an icon.  -->
+    <!--  klcIconButton: Compact button sized for an icon.  -->
     <Style
-        x:Key="xxIconButton"
+        x:Key="klcIconButton"
         BasedOn="{StaticResource klcFdnButton}"
         TargetType="Button">
-        <Setter Property="Width" Value="{StaticResource xxIconButtonWidth}" />
+        <Setter Property="Width" Value="{StaticResource klcIconButtonWidth}" />
         <Setter Property="Height" Value="{StaticResource klcButtonHeight}" />
         <Setter Property="Padding" Value="0" />
     </Style>
 
-    <!--  ======================================================================  -->
-    <!--  xxx tier: no consumer anywhere (Python, compiled C#, Gallery, future). Candidates for deletion, except the plain aliases  -->
-    <!--  xxxLabel, xxxComboBoxItem, xxxDataGridHeader and xxxDataGridRow, which give their Foundation base its Components alias.  -->
-    <!--  ======================================================================  -->
-
-    <!--  xxxStatusReady: Status chip with a success-coloured border.  -->
-    <Style
-        x:Key="xxxStatusReady"
-        BasedOn="{StaticResource xStatusChip}"
-        TargetType="Border">
-        <Setter Property="BorderBrush" Value="{StaticResource klcSuccessColor}" />
-    </Style>
-    <!--  xxxLabel: Foundation label alias.  -->
-    <Style
-        x:Key="xxxLabel"
-        BasedOn="{StaticResource klcFdnLabel}"
-        TargetType="Label" />
-    <!--  xxxButtonClose: Close button alias.  -->
-    <Style
-        x:Key="xxxButtonClose"
-        BasedOn="{StaticResource klcButtonClose}"
-        TargetType="Button" />
-    <!--  xxxComboBoxItem: Foundation combo box item alias.  -->
-    <Style
-        x:Key="xxxComboBoxItem"
-        BasedOn="{StaticResource klaFoundationComboBoxItem}"
-        TargetType="ComboBoxItem" />
-    <!--  xxxDataGridHeader: Foundation data grid header alias.  -->
-    <Style
-        x:Key="xxxDataGridHeader"
-        BasedOn="{StaticResource klaFoundationDataGridHeader}"
-        TargetType="DataGridColumnHeader" />
-    <!--  xxxDataGridRow: Foundation data grid row alias.  -->
-    <Style
-        x:Key="xxxDataGridRow"
-        BasedOn="{StaticResource klaFoundationDataGridRow}"
-        TargetType="DataGridRow" />
 </ResourceDictionary>

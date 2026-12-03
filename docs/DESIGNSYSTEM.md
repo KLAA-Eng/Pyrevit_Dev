@@ -47,7 +47,6 @@ retain their host presentation.
 | [GUI.selection_compat](../lib/GUI/selection_compat.py) | Implementation behind `GUI.forms.select_from_dict`; retains its legacy defaults and list result |
 | [GUI/_templates](../lib/GUI/_templates/README.md) | Options and Review compositions for more complex windows |
 | Tool XAML | Bespoke workflows such as Duplicate Sheets, View Range and Steel PSF; use shared roles with local layout/styles |
-| [GUI/_superseded](../lib/GUI/_superseded/) | Legacy CustomAlert and SelectFromDict surfaces retained for reference/Gallery/tests; active compatibility calls now use shared Selection |
 | [GUI/_future](../lib/GUI/_future/README.md) | Dormant Create From Rooms and Match/Recall surfaces; Gallery previews do not imply production adoption |
 | [src](../src/) | Compiled alert, Family Studio and Startup Importer windows using the same linked resources |
 
@@ -96,22 +95,13 @@ owner decision recorded in the [plan](plans/custom-window-consolidation.md).
 Reuse existing roles and keep new styles local unless that shared change has
 been authorized.
 
-### Key prefixes mark reach
+### Resource key names
 
-The dictionaries organize keys by consumption, not by alternate themes:
-
-| Prefix | Intended reach |
-| --- | --- |
-| `klc`, `kla`, `Kla` | Shared-dialog resources or their dependencies |
-| `x` | Other windows: tools, templates, Gallery or compiled hosts |
-| `xx` | Dormant `_future` consumers |
-| `xxx` | No consumer; deletion candidates |
-
-These are maintenance conventions, not a guarantee that every key has already
-been renamed to match its current reach. For example, all five sized icon
-presenters currently use `klcIcon<size>`, including unused sizes. Generated
-geometry keeps `klicon<Role>` names; dormant artwork uses `kliconFuture<Role>`.
-Use the actual key in source rather than deriving one from the convention.
+Use the `klc` prefix for new shared keys. Existing keys that compiled
+consumers depend on keep their names, including those with `Kla`, `kla` and
+`x` prefixes. The generated icon dictionary uses `klicon<Role>` and
+`kliconFuture<Role>`. Keys within local window resources may use names
+specific to that window.
 
 ## Master design colors
 
@@ -169,8 +159,8 @@ Pair severity colors with words. Message colors its heading, symbol and border;
 its body remains ordinary text. Review chips keep Ready/Warning/Blocked labels:
 
 ```xml
-<Border Style="{StaticResource xStatusTagChip}" Tag="{Binding Status}">
-    <TextBlock Style="{StaticResource xStatusText}" Text="{Binding Status}"/>
+<Border Style="{StaticResource klcStatusTagChip}" Tag="{Binding Status}">
+    <TextBlock Style="{StaticResource klcStatusText}" Text="{Binding Status}"/>
 </Border>
 ```
 
@@ -234,15 +224,15 @@ to the target property; a GridLength is not a Thickness or Double.
 | `klcRenameLabelColumn`, `klcRenameInputColumn` | GridLength | 48 / 200 naming columns |
 | `klcStackGapVertSmall`, `klcStackGapVert` | Thickness | `0,4,0,0` / `0,8,0,0` above stacked or collapsible content |
 | `klcStackGapBelow`, `klcStackGapHoriz` | Thickness | `0,0,0,8` / `8,0,0,0` |
-| `KlaActionTopGap` | Thickness | `0,8,0,0` above a stacked action |
-| `KlaIconTextGap` | Thickness | `0,0,4,0` after a small icon |
+| `klcActionTopGap` | Thickness | `0,8,0,0` above a stacked action |
+| `klcIconTextGap` | Thickness | `0,0,4,0` after a small icon |
 | `klcSectionPadding` | Thickness | 12 inside a field group |
 | `KlaCompactInset` | Thickness | `8,4` component/cell inset |
 | `klcPadTextBoxInput` | Thickness | `8,0,0,4` input text padding; native TextBoxView applies it |
-| `KlaCommandLinkPadding`, `KlaCommandArrowInset` | Thickness | 8 / `0,4,8,0` inside command links |
-| `KlaCommandPillGap`, `klcCommandPillPanelInset` | Thickness | `0,0,8,8` item gap / `0,0,-8,-8` trailing-gap compensation |
-| `KlaOpticalTextInset`, `klcSwitchCaptionInset` | Thickness | `0,0,0,2` / `0,0,0,3` optical text adjustments |
-| `xHeaderCellInset` | Thickness | `8,6` grid header inset |
+| `klcCommandLinkPadding`, `klcCommandArrowInset` | Thickness | 8 / `0,4,8,0` inside command links |
+| `klcCommandPillGap`, `klcCommandPillPanelInset` | Thickness | `0,0,8,8` item gap / `0,0,-8,-8` trailing-gap compensation |
+| `klcOpticalTextInset`, `klcSwitchCaptionInset` | Thickness | `0,0,0,2` / `0,0,0,3` optical text adjustments |
+| `klcHeaderCellInset` | Thickness | `8,6` grid header inset |
 
 Use `Auto` for rows holding actions or collapsible validation. A 36-high main
 action must not sit in a fixed 24- or 32-high row. Keep long content bounded
@@ -259,13 +249,13 @@ optical insets do not justify inventing arbitrary per-window spacing.
 | `klcButtonDouble` | Button | 216 x 36, font 16; primary action |
 | `klcButtonSec` | Button | 104 x 28; component fill and hairline component border |
 | `klcButtonClose` | Button | Compact shell Close |
-| `KlaCommandLink` | Button | Full width, minimum height 40; arrow, wrapping label and optional description |
+| `klcCommandLink` | Button | Full width, minimum height 40; arrow, wrapping label and optional description |
 | `klcButtonCommand` | Button | Auto width, height 28, font 12; immediate Command Switch pill |
 | `klcToggleCommand` | ToggleButton | Height 28, font 12; track/thumb plus caption, no hover fill change |
 | `xLinkButton`, `xGhostButton` | Button | 104 x 28; transparent text action / outlined variant |
-| `xRadioButton`, `xSegmentButton` | RadioButton | Exclusive circular choices / 28-high segments |
-| `xxToggle` | ToggleButton | 104 x 28 option for dormant windows |
-| `xxIconButton`, `xxIconTextButton` | Button | 28 x 28 / 128 x 28 dormant icon actions |
+| `klcRadioButton`, `xSegmentButton` | RadioButton | Exclusive circular choices / 28-high segments |
+| `klcToggle` | ToggleButton | 104 x 28 option for dormant windows |
+| `klcIconButton`, `klcIconTextButton` | Button | 28 x 28 / 128 x 28 dormant icon actions |
 
 Button variants reuse the Foundation button template. Its local resource hooks
 are `klcButtonHoverBrush`, `klcButtonDisabledBrush` and
@@ -297,18 +287,17 @@ The primary visual style does not imply `IsDefault=True`.
 | `klcTextBlockFeedback` | TextBlock | Error-colored validation, polite live announcement, collapsed when Text is empty |
 | `klcTextBlockMuted`, `klcTextBlockMutedDisabled` | TextBlock | Secondary information / disabled-aware variant |
 | `klcLabelCentered`, `klcLabelHeading` | Label | Centered field caption / 16 SemiBold input heading |
-| `KlaComboBox`, `klcComboBoxFilter` | ComboBox | 32-high base alias / 24-high filter, popup maximum 240 |
-| `klcCheckBox`, `KlaCheck` | CheckBox | Shared check style / compatibility alias |
+| `klcComboBox`, `klcComboBoxFilter` | ComboBox | 32-high base alias / 24-high filter, popup maximum 240 |
+| `klcCheckBox` | CheckBox | Shared check style |
 | `klcCheckBoxSelection` | CheckBox | Selection row label and optional description |
-| `KlaList`, `KlaDialogListItem` | ListBox / ListBoxItem | Checked-list host / row disabled when `CanSelect=False` |
-| `klcBorder`, `xBorderMessage` | Border | Shared field-group surface / component-border variant |
+| `klcList`, `klcDialogListItem` | ListBox / ListBoxItem | Checked-list host / row disabled when `CanSelect=False` |
+| `klcBorder`, `klcBorderMessage` | Border | Shared field-group surface / component-border variant |
 | `klcExpanderDetails` | Expander | Muted 14-unit Details heading with right/down chevron |
 | `klcLink`, `klcLinkFooter` | Hyperlink | Green help link / bold footer link |
-| `xReadOnlyField`, `xCompactReadOnlyField` | TextBox | Muted read-only field; both currently use 24-high input geometry |
-| `xDataGrid`, `xDataGridStatusCell`, `xDataGridText` | Table parts | Read-only review grid, centered status cell, foreground-aware text |
-| `xStatusChip`, `xStatusWarning`, `xStatusError` | Border | Neutral/warning/error chips; `xStatusText` supplies caption style |
-| `xTableStatusChip`, `xStatusTagChip` | Border | Centered table chip / color selected by Ready, Warning or Blocked Tag |
-| `xSplitter` | GridSplitter | Review divider, minimum size and keyboard increment 4 |
+| `klcDataGrid`, `klcDataGridStatusCell`, `klcDataGridText` | Table parts | Read-only review grid, centered status cell, foreground-aware text |
+| `xStatusChip`, `xStatusWarning`, `xStatusError` | Border | Neutral/warning/error chips; `klcStatusText` supplies caption style |
+| `xTableStatusChip`, `klcStatusTagChip` | Border | Centered table chip / color selected by Ready, Warning or Blocked Tag |
+| `klcSplitter` | GridSplitter | Review divider, minimum size and keyboard increment 4 |
 
 Bare TextBox, ComboBox and CheckBox controls take the shared implicit styles.
 Other controls require explicit styles. Prefer explicit keys in new bodies so
@@ -347,7 +336,7 @@ native Ctrl+C for selected rows.
 ### Shared body compositions
 
 `klcRenameRows` places direct named items in 48/200 columns, with 24-high rows
-at indices 0/2/4/6 and 8-unit gaps. `xFilteredCheckList` provides filter,
+at indices 0/2/4/6 and 8-unit gaps. `klcFilteredCheckList` provides filter,
 prompt, expanding list, secondary content and main action at rows 0/2/4/6/8.
 Its action row is Auto. These ItemsControl layouts preserve direct controls in
 the window's namescope; they do not own workflow validation or selection logic.
@@ -669,7 +658,7 @@ shell. Keep named controls/events in the body and deterministic logic in `lib/`.
                    Style="{StaticResource klcLabelCentered}"/>
             <TextBox x:Name="name_input" Style="{StaticResource klcTextBox}"/>
             <Button Content="Apply" Click="apply_example" IsDefault="True"
-                    Margin="{StaticResource KlaActionTopGap}"
+                    Margin="{StaticResource klcActionTopGap}"
                     Style="{StaticResource klcButtonDouble}"/>
         </StackPanel>
     </ContentControl>

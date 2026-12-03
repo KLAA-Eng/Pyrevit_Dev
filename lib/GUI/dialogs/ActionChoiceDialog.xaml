@@ -88,7 +88,7 @@
             <ScrollViewer
                 x:Name="option_scroll"
                 Grid.Row="1"
-                MaxHeight="{StaticResource KlaOptionMaxHeight}"
+                MaxHeight="{StaticResource klcOptionMaxHeight}"
                 Margin="{StaticResource klcStackGapVert}"
                 HorizontalScrollBarVisibility="Disabled"
                 VerticalScrollBarVisibility="Auto"
@@ -117,13 +117,13 @@
             <Grid
                 x:Name="buttons_panel"
                 Grid.Row="3"
-                Margin="{StaticResource KlaActionTopGap}"
+                Margin="{StaticResource klcActionTopGap}"
                 HorizontalAlignment="Right" />
             <!--  ScrollViewer: [Enter Notes]  -->
             <ScrollViewer
                 x:Name="help_panel"
                 Grid.Row="4"
-                MaxHeight="{StaticResource KlaOptionMaxHeight}"
+                MaxHeight="{StaticResource klcOptionMaxHeight}"
                 Margin="{StaticResource klcStackGapVert}"
                 HorizontalScrollBarVisibility="Disabled"
                 VerticalScrollBarVisibility="Auto"

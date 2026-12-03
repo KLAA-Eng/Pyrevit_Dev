@@ -59,6 +59,7 @@ class Window:
     def __init__(self):
         self.Resources = Resources()
         self.DataContext = object()
+        self.close_caption = object()
         self.window_shell = Shell()
         self.PreviewKeyDown = Event()
         self.closed = False
@@ -69,6 +70,9 @@ class Window:
 
     def DragMove(self):
         self.drags += 1
+
+    def FindResource(self, key):
+        return {'klcCloseCaption': self.close_caption}[key]
 
 
 def module(**attributes):
@@ -106,6 +110,7 @@ class WindowChromeTests(unittest.TestCase):
         self.assertEqual([(self.window, 'body.xaml')], self.loads)
         self.assertEqual('v1.3', chrome.shell.Tag.VersionText)
         self.assertIs(chrome, self.window._kla_chrome)
+        self.assertIs(self.window.close_caption, chrome.close_button.ContentTemplate)
         self.assertFalse(self.window.closed)
 
     def test_close_is_owned_by_the_shell_without_exiting_the_host(self):

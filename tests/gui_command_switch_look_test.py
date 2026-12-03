@@ -34,8 +34,8 @@ class CommandSwitchLookTests(unittest.TestCase):
                 base = re.match(r'\{StaticResource (\S+)\}$', style.attrib.get('BasedOn', ''))
                 style = styles[base.group(1)] if base else None
             return found
-        self.assertEqual([], hover(styles['KlaCommandToggle']))
-        self.assertEqual(1, len(hover(styles['KlaCommandButton'])))
+        self.assertEqual([], hover(styles['klcToggleCommand']))
+        self.assertEqual(1, len(hover(styles['klcButtonCommand'])))
 
 
 if __name__ == '__main__':

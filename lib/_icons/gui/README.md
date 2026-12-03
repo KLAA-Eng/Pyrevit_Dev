@@ -39,8 +39,8 @@ for icon-only and icon/text actions, fixed-color images and accessible naming.
 | --- | --- | --- |
 | Search | kliconSearch | Shared dialogs and live windows |
 | Group / sheet set | kliconGroup | Shared dialogs |
-| Information | kliconInfoAlert | Shared dialogs, CustomAlert, compiled alert |
-| Warning | kliconWarnAlert | Shared dialogs, CustomAlert, compiled alert |
+| Information | kliconInfoAlert | Shared dialogs and compiled alert |
+| Warning | kliconWarnAlert | Shared dialogs and compiled alert |
 | Error | kliconErrorAlert | Shared dialogs, compiled alert, Startup Importer blocking issues |
 | Success | kliconSuccessAlert | Shared dialogs; the recall window's current-selection action |
 | Collapsed Details | kliconChevRight | Shared dialogs |

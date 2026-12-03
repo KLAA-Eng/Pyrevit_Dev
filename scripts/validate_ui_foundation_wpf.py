@@ -60,19 +60,10 @@ def validate_foundation(root, entries, tool_version, output_directory, render):
         room_row_height, room_row.Padding, room_text_gap))
     if output_directory:
         render(rooms, os.path.join(output_directory, 'create-from-rooms-reference.png'), 400, 406)
+    native_row_template = room_row.Template
+    prompt_font_size = rooms.text_label.FontSize
+    assert prompt_font_size == rooms.FindResource('klcFontSizeHeading')
     rooms.Close()
-
-    selection_entry = next(entry for entry in entries if entry['id'] == 'kla-select-from-dict')
-    reference = create_custom(root, selection_entry, 'Normal')
-    reference.Content.Measure(Size(432, 576))
-    reference.Content.Arrange(Rect(0, 0, 432, 576))
-    reference.Content.UpdateLayout()
-    native_row_template = reference.main_ListBox.ItemContainerGenerator.ContainerFromIndex(0).Template
-    prompt_font_size = reference.text_label.FontSize
-    assert prompt_font_size == reference.FindResource('klcFontSizeSectionHeading')
-    if output_directory:
-        render(reference, os.path.join(output_directory, 'list-selection-reference.png'), 432, 576)
-    reference.Close()
 
     states = ('Normal', 'Empty', 'Error', 'Disabled', 'Long content')
     for state in states:

@@ -80,7 +80,7 @@
                         </Track>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <!--  Horizontal bars (xDataGrid, Recall's list) share the look; the Track runs left-to-right, so it is not reversed.  -->
+                        <!--  Horizontal bars (klcDataGrid, Recall's list) share the look; the Track runs left-to-right, so it is not reversed.  -->
                         <Trigger Property="Orientation" Value="Horizontal">
                             <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="false" />
                         </Trigger>
@@ -305,7 +305,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{StaticResource KlaCommandPillRadius}">
+                        CornerRadius="{StaticResource klcCommandPillRadius}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -319,7 +319,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Background="{StaticResource klcTextColorDisabled}"
-                                CornerRadius="{StaticResource KlaSwitchTrackRadius}">
+                                CornerRadius="{StaticResource klcSwitchTrackRadius}">
                                 <Ellipse
                                     x:Name="SwitchThumb"
                                     Width="{StaticResource klcSwitchThumbSize}"
@@ -743,7 +743,7 @@
                         <StackPanel Orientation="Horizontal">
                             <ContentControl
                                 x:Name="DetailsChevron"
-                                Margin="{StaticResource KlaIconTextGap}"
+                                Margin="{StaticResource klcIconTextGap}"
                                 VerticalContentAlignment="Center"
                                 Content="{StaticResource kliconChevRight}"
                                 Foreground="{TemplateBinding Foreground}"
@@ -836,22 +836,22 @@
     <!--  ======================================================================  -->
     <!--  DataGrid: header, cell and row first, then the read-only grid that applies them  -->
 
-    <!--  klaFoundationDataGridHeader: Data grid column header appearance.  -->
-    <Style x:Key="klaFoundationDataGridHeader" TargetType="DataGridColumnHeader">
+    <!--  klcFoundationDataGridHeader: Data grid column header appearance.  -->
+    <Style x:Key="klcFoundationDataGridHeader" TargetType="DataGridColumnHeader">
         <Setter Property="Background" Value="{StaticResource KlaComponentSurfaceBrush}" />
         <Setter Property="Foreground" Value="{StaticResource klcTextColor}" />
         <Setter Property="FontFamily" Value="{StaticResource klcFont}" />
         <Setter Property="FontSize" Value="{StaticResource klcFontSizeBody}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Padding" Value="{StaticResource xHeaderCellInset}" />
+        <Setter Property="Padding" Value="{StaticResource klcHeaderCellInset}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource KlaAccentHoverBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>
-    <!--  klaFoundationDataGridCell: Data grid cell appearance and interaction states.  -->
-    <Style x:Key="klaFoundationDataGridCell" TargetType="DataGridCell">
+    <!--  klcFoundationDataGridCell: Data grid cell appearance and interaction states.  -->
+    <Style x:Key="klcFoundationDataGridCell" TargetType="DataGridCell">
         <Setter Property="Foreground" Value="{StaticResource klcTextColor}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -885,8 +885,8 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <!--  klaFoundationDataGridRow: Data grid row appearance and interaction states.  -->
-    <Style x:Key="klaFoundationDataGridRow" TargetType="DataGridRow">
+    <!--  klcFoundationDataGridRow: Data grid row appearance and interaction states.  -->
+    <Style x:Key="klcFoundationDataGridRow" TargetType="DataGridRow">
         <Setter Property="Background" Value="{StaticResource klcBackgroundColor}" />
         <Setter Property="Foreground" Value="{StaticResource klcTextColor}" />
         <Style.Triggers>
@@ -901,8 +901,8 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    <!--  klaFoundationDataGrid: Read-only data grid using the foundation header, cell and row styles.  -->
-    <Style x:Key="klaFoundationDataGrid" TargetType="DataGrid">
+    <!--  klcFoundationDataGrid: Read-only data grid using the foundation header, cell and row styles.  -->
+    <Style x:Key="klcFoundationDataGrid" TargetType="DataGrid">
         <Setter Property="Background" Value="{StaticResource klcBackgroundColor}" />
         <Setter Property="Foreground" Value="{StaticResource klcTextColor}" />
         <Setter Property="FontFamily" Value="{StaticResource klcFont}" />
@@ -920,9 +920,9 @@
         <Setter Property="GridLinesVisibility" Value="Horizontal" />
         <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource KlaBorderStrongBrush}" />
         <!--  The header, cell and row styles above.  -->
-        <Setter Property="ColumnHeaderStyle" Value="{StaticResource klaFoundationDataGridHeader}" />
-        <Setter Property="CellStyle" Value="{StaticResource klaFoundationDataGridCell}" />
-        <Setter Property="RowStyle" Value="{StaticResource klaFoundationDataGridRow}" />
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource klcFoundationDataGridHeader}" />
+        <Setter Property="CellStyle" Value="{StaticResource klcFoundationDataGridCell}" />
+        <Setter Property="RowStyle" Value="{StaticResource klcFoundationDataGridRow}" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
     </Style>
@@ -932,15 +932,15 @@
     <!--  ======================================================================  -->
     <!--  GridSplitter: review-pane divider  -->
 
-    <!--  klaFoundationGridSplitter: Review-pane divider and interaction states.  -->
-    <Style x:Key="klaFoundationGridSplitter" TargetType="GridSplitter">
+    <!--  klcFoundationGridSplitter: Review-pane divider and interaction states.  -->
+    <Style x:Key="klcFoundationGridSplitter" TargetType="GridSplitter">
         <Setter Property="Background" Value="{StaticResource KlaComponentBorderBrush}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
-        <Setter Property="MinWidth" Value="{StaticResource xSplitterSize}" />
-        <Setter Property="MinHeight" Value="{StaticResource xSplitterSize}" />
+        <Setter Property="MinWidth" Value="{StaticResource klcSplitterSize}" />
+        <Setter Property="MinHeight" Value="{StaticResource klcSplitterSize}" />
         <Setter Property="ResizeBehavior" Value="PreviousAndNext" />
-        <Setter Property="KeyboardIncrement" Value="{StaticResource xSplitterSize}" />
+        <Setter Property="KeyboardIncrement" Value="{StaticResource klcSplitterSize}" />
         <Setter Property="Focusable" Value="True" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">

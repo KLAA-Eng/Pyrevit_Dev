@@ -24,7 +24,7 @@
         </Style>
         <Style
             x:Key="RecallParameterRow"
-            BasedOn="{StaticResource KlaListItem}"
+            BasedOn="{StaticResource klcListItem}"
             TargetType="ListViewItem" />
         <Style x:Key="RecallColumnHeader" TargetType="GridViewColumnHeader">
             <Setter Property="Background" Value="{StaticResource KlaComponentSurfaceBrush}" />
@@ -65,7 +65,7 @@
                 AutomationProperties.Name="Use regular expression search"
                 Click="toggle_regex"
                 Content="{DynamicResource filterIcon}"
-                Style="{StaticResource xxToggle}"
+                Style="{StaticResource klcToggle}"
                 ToolTip="{DynamicResource TooltipToggleRegex}" />
             <Grid Grid.Column="2">
                 <TextBox
@@ -84,7 +84,7 @@
                     AutomationProperties.Name="Clear parameter search"
                     Background="Transparent"
                     Click="clear_search"
-                    Style="{StaticResource xxIconButton}"
+                    Style="{StaticResource klcIconButton}"
                     Visibility="Collapsed">
                     <ContentControl Content="{StaticResource kliconFutureClearSearch}" Style="{StaticResource xIcon}" />
                 </Button>
@@ -125,7 +125,7 @@
                                     AutomationProperties.Name="Include recalled parameter"
                                     Click="checkbox_click"
                                     IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                    Style="{StaticResource KlaCheck}" />
+                                    Style="{StaticResource klcCheckBox}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -155,7 +155,7 @@
             Grid.Row="6"
             Margin="0,0,0,8"
             Content="{DynamicResource ChkRestrictCategories}"
-            Style="{StaticResource KlaCheck}"
+            Style="{StaticResource klcCheckBox}"
             ToolTip="{DynamicResource TooltipRestrictCategories}" />
         <UniformGrid
             Grid.Row="7"
@@ -163,7 +163,7 @@
             Rows="1">
             <Button
                 Click="load_from_element"
-                Style="{StaticResource xxIconTextButton}"
+                Style="{StaticResource klcIconTextButton}"
                 ToolTip="{DynamicResource TooltipElemParams}">
                 <StackPanel Orientation="Horizontal">
                     <ContentControl
@@ -179,7 +179,7 @@
             <Button
                 x:Name="loadViewFiltersBtn"
                 Click="load_from_view_filters"
-                Style="{StaticResource xxIconTextButton}"
+                Style="{StaticResource klcIconTextButton}"
                 ToolTip="{DynamicResource TooltipViewFilters}">
                 <StackPanel Orientation="Horizontal">
                     <ContentControl
@@ -195,7 +195,7 @@
             <Button
                 x:Name="loadFilterElemBtn"
                 Click="load_from_filter_and_element"
-                Style="{StaticResource xxIconTextButton}"
+                Style="{StaticResource klcIconTextButton}"
                 ToolTip="{DynamicResource TooltipFilterElem}">
                 <StackPanel Orientation="Horizontal">
                     <ContentControl
@@ -218,7 +218,7 @@
                 Margin="0,0,8,0"
                 Click="paste_single"
                 IsEnabled="False"
-                Style="{StaticResource xxIconTextButton}"
+                Style="{StaticResource klcIconTextButton}"
                 ToolTip="{DynamicResource TooltipPasteOne}">
                 <StackPanel Orientation="Horizontal">
                     <ContentControl
@@ -236,7 +236,7 @@
                 Margin="0,0,8,0"
                 Click="paste_rectangle"
                 IsEnabled="False"
-                Style="{StaticResource xxIconTextButton}"
+                Style="{StaticResource klcIconTextButton}"
                 ToolTip="{DynamicResource TooltipPasteBox}">
                 <StackPanel Orientation="Horizontal">
                     <ContentControl
@@ -253,7 +253,7 @@
                 x:Name="pasteSelBtn"
                 Click="paste_selection"
                 IsEnabled="False"
-                Style="{StaticResource xxIconTextButton}"
+                Style="{StaticResource klcIconTextButton}"
                 ToolTip="{DynamicResource TooltipPasteSel}">
                 <StackPanel Orientation="Horizontal">
                     <ContentControl

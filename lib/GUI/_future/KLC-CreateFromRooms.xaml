@@ -11,7 +11,7 @@
     Style="{StaticResource klcWindow}"
     WindowStartupLocation="CenterScreen">
     <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
-        <ItemsControl x:Name="window_body" Style="{StaticResource xFilteredCheckList}">
+        <ItemsControl x:Name="window_body" Style="{StaticResource klcFilteredCheckList}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="{StaticResource klcBodySpaceLarge}" />
@@ -41,14 +41,14 @@
                 x:Name="main_ListBox"
                 Grid.Row="4"
                 SelectionMode="Single"
-                Style="{StaticResource KlaList}">
+                Style="{StaticResource klcList}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <CheckBox
                             Checked="UIe_ItemChecked"
                             Content="{Binding Name}"
                             IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                            Style="{StaticResource KlaCheck}" />
+                            Style="{StaticResource klcCheckBox}" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
