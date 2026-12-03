@@ -138,6 +138,26 @@ class ToolDialogWpfTests(unittest.TestCase):
         self.interaction = lambda window: window.action_clicked(window.common_buttons['yes'], None)
         self.assertTrue(tool_dialogs.alert('Write?', title='Tool', yes=True, no=True, owner=0))
 
+    def test_actual_no_default_focuses_no_without_reordering_buttons(self):
+        from System.Windows.Controls import Grid
+        from System.Windows.Input import Key
+
+        observed = []
+
+        def press_enter(window):
+            yes_button = window.common_buttons['yes']
+            no_button = window.common_buttons['no']
+            observed.append((no_button.IsFocused, no_button.IsDefault,
+                             Grid.GetColumn(yes_button) < Grid.GetColumn(no_button)))
+            event = type('EnterEvent', (), {'Key': Key.Enter, 'Handled': False})()
+            window.key_down(window, event)
+
+        self.interaction = press_enter
+        self.assertFalse(tool_dialogs.alert('Write?', title='Tool', ok=False, yes=True,
+                                           no=True, owner=0, default=('button', 'no')))
+        self.assertEqual([(True, True, True)], observed)
+        self.assertEqual('no', self.windows[0].result.value['key'])
+
     def test_actual_menu_returns_exact_command(self):
         self.interaction = lambda window: window.action_clicked(window.command_buttons['Unhide'], None)
         self.assertEqual('Unhide', tool_dialogs.choose(['Hide', 'Unhide', 'Cancel'], 'Tool', owner=0))

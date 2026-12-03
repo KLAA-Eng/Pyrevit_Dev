@@ -500,7 +500,7 @@ def main():
     hide_elements, action_label, action_word = \
         _ask_hide_or_unhide()
     if hide_elements is None:
-        tool_dialogs.alert('Operation cancelled.', exitscript=True)
+        tool_dialogs.alert('Operation cancelled.', warn_icon=False, exitscript=True)
 
     doc = revit.doc
     revisions = _select_revisions(doc, action_label)

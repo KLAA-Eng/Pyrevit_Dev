@@ -25,11 +25,12 @@ def _title(title):
 
 def alert(msg, title=None, sub_msg=None, expanded=None, footer='', ok=True,
           cancel=False, yes=False, no=False, retry=False, warn_icon=True,
-          exitscript=False, version=None, owner=None):
+          exitscript=False, version=None, owner=None, default=None):
     """Return the legacy positive/negative boolean while showing a shared dialog.
 
     An OK-only stop exits after acknowledgement. For multi-button prompts,
     exitscript exits only after a negative response, matching pyRevit's alert.
+    Set default to an Action Choice button key pair, such as ('button', 'no').
     """
     title = _title(title)
     owner = _owner(owner)
@@ -55,7 +56,7 @@ def alert(msg, title=None, sub_msg=None, expanded=None, footer='', ok=True,
         if cancel:
             buttons.append('cancel')
         result = dialogs.choose_action(title, [], prompt=msg, content=body,
-                                       buttons=tuple(buttons), severity=severity,
+                                       buttons=tuple(buttons), default=default, severity=severity,
                                        details=expanded or '', version=version,
                                        owner=owner)
         positive = (not result.is_cancelled and result.value is not None

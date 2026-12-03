@@ -546,14 +546,16 @@ def main():
             title=COMMAND_TITLE,
             ok=False,
             yes=True,
-            no=True)
+            no=True,
+            default=('button', 'no'))
     if not tool_dialogs.alert(
             'Write mapped output of {} rows x {} columns into the schedule header?'.format(
                 len(grid), max([len(row) for row in grid] or [0])),
             title=COMMAND_TITLE,
             ok=False,
             yes=True,
-            no=True):
+            no=True,
+            default=('button', 'no')):
         output.print_md('Import cancelled before modifying the schedule.')
         return
 

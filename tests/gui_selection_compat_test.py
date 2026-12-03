@@ -3,6 +3,7 @@ from __future__ import unicode_literals
 
 import os
 import sys
+import types
 import unittest
 
 
@@ -74,6 +75,25 @@ class SelectionCompatibilityTests(unittest.TestCase):
         self.assertEqual([], options['groups'])
         self.assertFalse(options['multiple'])
         self.assertEqual('Use__views', window.accept_button.Content)
+
+    def test_picker_passes_the_revit_owner_to_the_shared_window(self):
+        originals = dict((name, sys.modules.get(name)) for name in ('pyrevit', 'pyrevit.api'))
+        host = types.ModuleType('pyrevit')
+        api = types.ModuleType('pyrevit.api')
+        api.AdWindows = type('Windows', (), {
+            'ComponentManager': type('Manager', (), {'ApplicationWindow': 9876})()})()
+        host.api = api
+        sys.modules['pyrevit'] = host
+        sys.modules['pyrevit.api'] = api
+        try:
+            select_from_dict({'Alpha': 1}, 'Tool')
+            self.assertEqual(9876, self.calls[0][1]['owner'])
+        finally:
+            for name, original in originals.items():
+                if original is None:
+                    sys.modules.pop(name, None)
+                else:
+                    sys.modules[name] = original
 
     def test_cancel_discards_initial_or_edited_checks(self):
         self.interaction = lambda window: None

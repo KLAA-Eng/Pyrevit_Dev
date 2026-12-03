@@ -2,9 +2,9 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="View Range Editor"
-    Width="760"
-    MinWidth="760"
-    MinHeight="380"
+    Width="600"
+    MinWidth="600"
+    MinHeight="328"
     MaxHeight="600"
     ResizeMode="CanResizeWithGrip"
     SizeToContent="Height"
@@ -19,7 +19,10 @@
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="TextAlignment" Value="Center" />
         </Style>
-        <Style x:Key="ViewRangeTableCell" BasedOn="{StaticResource xText}" TargetType="TextBlock">
+        <Style
+            x:Key="ViewRangeTableCell"
+            BasedOn="{StaticResource xText}"
+            TargetType="TextBlock">
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="HorizontalAlignment" Value="Center" />
@@ -37,7 +40,7 @@
             </Grid.RowDefinitions>
             <ScrollViewer
                 x:Name="view_message_scroll"
-                MinHeight="40"
+                MinHeight="16"
                 MaxHeight="96"
                 AutomationProperties.Name="View range instructions"
                 Focusable="True"
@@ -88,10 +91,13 @@
                             Grid.Column="3"
                             Style="{StaticResource ViewRangeTableHeader}"
                             Text="Elevation - ft" />
-                        <TextBlock
+                        <Viewbox
                             Grid.Column="5"
-                            Style="{StaticResource ViewRangeTableHeader}"
-                            Text="Level Offset" />
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            StretchDirection="DownOnly">
+                            <TextBlock Style="{StaticResource ViewRangeTableHeader}" Text="Level Offset - ft" />
+                        </Viewbox>
                         <TextBlock
                             Grid.Column="7"
                             Style="{StaticResource ViewRangeTableHeader}"
@@ -122,11 +128,11 @@
                             Grid.Row="2"
                             Grid.Column="5"
                             HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Right"
                             AutomationProperties.Name="Top plane level offset"
                             IsEnabled="{Binding can_modify_view}"
                             Style="{StaticResource klcTextBox}"
-                            Text="{Binding topplane_new_value, UpdateSourceTrigger=PropertyChanged}" />
+                            Text="{Binding topplane_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
                         <ComboBox
                             x:Name="topplane_level_combo"
                             Grid.Row="2"
@@ -166,11 +172,11 @@
                             Grid.Row="4"
                             Grid.Column="5"
                             HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Right"
                             AutomationProperties.Name="Cut plane level offset"
                             IsEnabled="{Binding can_modify_view}"
                             Style="{StaticResource klcTextBox}"
-                            Text="{Binding cutplane_new_value, UpdateSourceTrigger=PropertyChanged}" />
+                            Text="{Binding cutplane_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
                         <TextBlock
                             Grid.Row="4"
                             Grid.Column="7"
@@ -203,11 +209,11 @@
                             Grid.Row="6"
                             Grid.Column="5"
                             HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Right"
                             AutomationProperties.Name="Bottom plane level offset"
                             IsEnabled="{Binding can_modify_view}"
                             Style="{StaticResource klcTextBox}"
-                            Text="{Binding bottomplane_new_value, UpdateSourceTrigger=PropertyChanged}" />
+                            Text="{Binding bottomplane_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
                         <ComboBox
                             x:Name="bottomplane_level_combo"
                             Grid.Row="6"
@@ -247,11 +253,11 @@
                             Grid.Row="8"
                             Grid.Column="5"
                             HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Right"
                             AutomationProperties.Name="View depth level offset"
                             IsEnabled="{Binding can_modify_view}"
                             Style="{StaticResource klcTextBox}"
-                            Text="{Binding viewdepth_new_value, UpdateSourceTrigger=PropertyChanged}" />
+                            Text="{Binding viewdepth_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
                         <ComboBox
                             x:Name="viewdepth_level_combo"
                             Grid.Row="8"
@@ -295,7 +301,7 @@
             <Grid Grid.Row="4">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="{StaticResource klcBodySpaceSmall}" />
+                    <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Button

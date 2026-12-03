@@ -21,12 +21,12 @@
 
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Origin" Binding="{Binding Origin}" Width="150"/>
-                    <DataGridTemplateColumn Header="Window" SortMemberPath="Title" Width="200">
+                    <DataGridTemplateColumn Header="Window" SortMemberPath="Title" Width="2*" MinWidth="200">
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
                             <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" TextWrapping="Wrap"/>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTemplateColumn Header="Variant" SortMemberPath="VariantLabels" Width="180">
+                    <DataGridTemplateColumn Header="Variant" SortMemberPath="VariantLabels" Width="*" MinWidth="160">
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
                             <TextBlock Text="{Binding VariantLabels}" ToolTip="{Binding VariantLabels}" TextWrapping="Wrap"/>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
@@ -36,12 +36,7 @@
                             <TextBlock Text="{Binding PreviewStatus}" TextWrapping="Wrap"/>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTemplateColumn Header="Window source" SortMemberPath="RelativePath" Width="2*" MinWidth="260">
-                        <DataGridTemplateColumn.CellTemplate><DataTemplate>
-                            <TextBlock Text="{Binding RelativePath}" ToolTip="{Binding RelativePath}" TextWrapping="Wrap"/>
-                        </DataTemplate></DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Used by tools" Binding="{Binding UsedBy}" Width="*" MinWidth="180"/>
+                    <DataGridTextColumn Header="Callers" Binding="{Binding CallerCount}" Width="80"/>
                 </DataGrid.Columns>
             </DataGrid>
             <TextBlock x:Name="CountText" Grid.Row="3" Foreground="{StaticResource klcTextColorMuted}" Margin="0,8"/>

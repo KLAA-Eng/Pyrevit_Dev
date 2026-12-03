@@ -27,29 +27,26 @@ Use the command from its pyRevit button. Where it exposes a dialog or selection
 workflow, make the required selection and review the result before confirming.
 
 The View Range window shows the four planes in a table headed **Plane**,
-**Elevation - ft**, **Level Offset**, and **Level**. These headings are static;
-the displayed elevation and offset values follow the model's length units.
+**Elevation - ft**, **Level Offset - ft**, and **Level**. The headings are fixed.
+The elevation and offset values use the model's length unit.
 The window opts into `klcWindowShell`: its header and footer are both 24 units
 high, body padding follows the shared token (16 at the top/sides, 8 below), and the centered footer
 receives the calling command's pure version. Typography is Segoe UI: shared
 16-unit section/table headings and 12-unit values/status text. The plane names
-remain left-aligned under their centered heading; other table content is
-centered by column, while numeric offsets remain right-aligned inside their
-24-high shared compact fields. Level selectors use the shared dark ComboBox
-and item styles, including full-surface opening and disabled/focus states.
+remain left-aligned under their centered heading. Elevations and level offsets
+are centered, including the text inside the 24-high offset fields. Level
+selectors use the shared dark ComboBox and item styles, including full-surface
+opening and disabled/focus states.
 
-The instruction area reserves at least 40 and at most 96 units, scrolling longer
-messages so instruction text remains reachable.
-Reset is centered above Apply Changes with a token-based gap;
-Apply and Reset reuse the shared main and secondary button roles.
+The window has a minimum height of 328 units. The instruction area fits its
+content between 16 and 96 units and scrolls longer messages.
+Reset is centered 8 units above Apply Changes. Apply and Reset reuse the
+shared main and secondary button roles.
 The table uses token-based rows and spacer columns, with flexible elevation
 width and stretched level selectors. Text alignment is defined in window-local
 styles based on shared components; no shared style additions are required.
 Empty warnings take no space. Table/warning content can scroll independently
 of the action group when the resizable, height-sized window reaches its limit.
-The four plane colors, length formatting, table headings and Revit operations
-are preserved by this presentation migration. In particular, the static
-`Elevation - ft` heading remains the separately recorded unit-label issue.
 
 `GUI.window_chrome.load_window()` delegates XAML loading to the installed
 pyRevit `load_xaml` method for this `forms.WPFWindow`, retaining its host owner,

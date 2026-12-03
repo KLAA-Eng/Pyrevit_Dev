@@ -21,6 +21,15 @@ def access_text(text):
     return text.replace('_', '__') if text else text
 
 
+def revit_window_handle():
+    """Resolve Revit's owner handle when running inside the host."""
+    try:
+        from pyrevit.api import AdWindows
+    except ImportError:
+        return None
+    return AdWindows.ComponentManager.ApplicationWindow
+
+
 def shared_resources(xaml_path=COMPONENTS_XAML):
     """One parsed ResourceDictionary per process for the shared chain.
 

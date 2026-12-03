@@ -13,6 +13,7 @@ import traceback
 from Autodesk.Revit import Exceptions as RevitExceptions
 from pyrevit import DB, forms, revit, script
 from System.Collections.Generic import List
+from System.Windows.Interop import WindowInteropHelper
 
 
 COMMAND_TITLE = 'Steel PSF'
@@ -115,7 +116,7 @@ if LIB_DIR not in sys.path:
     sys.path.insert(0, LIB_DIR)
 
 from GUI.forms import my_WPF
-from GUI.window_chrome import load_window
+from GUI.window_chrome import load_window, revit_window_handle
 from excel_com import (
     add_chart_object, add_workbook, add_worksheet, call_method,
     close_excel_application, create_excel_application, create_pivot_cache,
@@ -159,6 +160,9 @@ class SteelPsfDialog(my_WPF):
         self.export_mode = RUN_ONLY
         load_window(self, os.path.join(os.path.dirname(__file__), 'SteelPsfDialog.xaml'),
                     title, __version__)
+        owner = revit_window_handle()
+        if owner is not None:
+            WindowInteropHelper(self).Owner = owner
         self.main_ListBox.ItemsSource = self.items
         self.ShowDialog()
 
@@ -206,11 +210,7 @@ class SteelPsfDialog(my_WPF):
         self._finish_selection(RUN_APPEND)
 
     def _finish_selection(self, export_mode):
-        selected_items = []
-        for item in self.main_ListBox.ItemsSource:
-            if item.IsChecked:
-                selected_items.append(item.element)
-        self.selected_items = selected_items
+        self.selected_items = [item.element for item in self.items if item.IsChecked]
         self.export_mode = export_mode
         self.textbox_filter.Text = ''
         self.Close()

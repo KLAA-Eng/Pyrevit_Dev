@@ -209,7 +209,8 @@ if processed_docs:
             details.append("• {} (no base legend found)".format(doc_name))
 
     content = "\n".join(details)
-    tool_dialogs.alert(msg=main_instruction, sub_msg=content)
+    tool_dialogs.alert(msg=main_instruction, sub_msg=content,
+                       warn_icon=bool(skipped_docs or len(logger_messages)))
 
     if len(logger_messages):
         logger.warning(logger_messages.get_messages())

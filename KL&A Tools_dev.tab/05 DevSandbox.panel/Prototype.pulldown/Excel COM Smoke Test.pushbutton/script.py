@@ -467,7 +467,8 @@ def main():
         if failures:
             tool_dialogs.alert('{} operation(s) failed. This run retained its owned temp assets for diagnosis. Review the output table.'.format(failures), title=__title__, warn_icon=True)
         else:
-            tool_dialogs.alert('All Excel COM facade smoke operations passed.', title=__title__)
+            tool_dialogs.alert('All Excel COM facade smoke operations passed.',
+                               title=__title__, warn_icon=False)
 
 
 if __name__ == '__main__':

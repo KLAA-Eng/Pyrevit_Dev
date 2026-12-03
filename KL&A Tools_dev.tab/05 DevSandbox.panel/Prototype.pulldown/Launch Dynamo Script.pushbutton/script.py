@@ -44,4 +44,5 @@ cmd.JournalData = journal_data
 
 result = DynamoRevit().ExecuteCommand(cmd)
 
-tool_dialogs.alert('Dynamo launch returned: {}'.format(result))
+tool_dialogs.alert('Dynamo launch returned: {}'.format(result),
+                   warn_icon=(result != Result.Succeeded))

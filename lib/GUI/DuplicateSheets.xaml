@@ -2,20 +2,20 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Duplicate Sheets"
-    Width="1050"
-    Height="688"
-    MinWidth="1050"
+    Width="870"
+    MinWidth="870"
     MinHeight="480"
     ResizeMode="CanResizeWithGrip"
     ShowInTaskbar="False"
+    SizeToContent="Height"
     Style="{StaticResource klcWindow}"
     WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <Style x:Key="DuplicateSectionHeading" BasedOn="{StaticResource klcTextBlockHeading}" TargetType="TextBlock">
             <Setter Property="Margin" Value="{StaticResource klcStackGapBelow}" />
         </Style>
-        <Style x:Key="DuplicateElementOption" BasedOn="{StaticResource klcCheckBox}" TargetType="CheckBox">
-            <Setter Property="MinHeight" Value="{StaticResource klcButtonHeight}" />
+        <Style x:Key="DuplicateViewOption" BasedOn="{StaticResource xRadioButton}" TargetType="RadioButton">
+            <Setter Property="MinHeight" Value="{StaticResource klcCheckBoxSize}" />
         </Style>
     </Window.Resources>
     <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
@@ -26,6 +26,7 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <ScrollViewer
+                ClipToBounds="True"
                 HorizontalScrollBarVisibility="Disabled"
                 VerticalScrollBarVisibility="Auto">
                 <Grid>
@@ -41,19 +42,12 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <TextBlock Style="{StaticResource klcTextBlockHeading}" Text="Naming" />
-                    <Border Grid.Row="2" Style="{StaticResource klcBorder}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0">
-                                <TextBlock
-                                    Style="{StaticResource DuplicateSectionHeading}"
-                                    Text="View Name" />
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <StackPanel>
+                            <TextBlock
+                                Style="{StaticResource DuplicateSectionHeading}"
+                                Text="View Name" />
+                            <Border Style="{StaticResource klcBorder}">
                                 <ItemsControl Style="{StaticResource klcRenameRows}">
                                     <Label
                                         Grid.Row="0"
@@ -100,11 +94,13 @@
                                         AutomationProperties.Name="View name suffix"
                                         Style="{StaticResource klcTextBox}" />
                                 </ItemsControl>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2">
-                                <TextBlock
-                                    Style="{StaticResource DuplicateSectionHeading}"
-                                    Text="Sheet Number" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="{StaticResource klcStackGapHoriz}">
+                            <TextBlock
+                                Style="{StaticResource DuplicateSectionHeading}"
+                                Text="Sheet Number" />
+                            <Border Style="{StaticResource klcBorder}">
                                 <ItemsControl Style="{StaticResource klcRenameRows}">
                                     <Label
                                         Grid.Row="0"
@@ -151,11 +147,13 @@
                                         AutomationProperties.Name="Sheet number suffix"
                                         Style="{StaticResource klcTextBox}" />
                                 </ItemsControl>
-                            </StackPanel>
-                            <StackPanel Grid.Column="4">
-                                <TextBlock
-                                    Style="{StaticResource DuplicateSectionHeading}"
-                                    Text="Sheet Name" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Margin="{StaticResource klcStackGapHoriz}">
+                            <TextBlock
+                                Style="{StaticResource DuplicateSectionHeading}"
+                                Text="Sheet Name" />
+                            <Border Style="{StaticResource klcBorder}">
                                 <ItemsControl Style="{StaticResource klcRenameRows}">
                                     <Label
                                         Grid.Row="0"
@@ -202,71 +200,102 @@
                                         AutomationProperties.Name="Sheet name suffix"
                                         Style="{StaticResource klcTextBox}" />
                                 </ItemsControl>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
                     <TextBlock
                         Grid.Row="4"
                         Style="{StaticResource klcTextBlockHeading}"
                         Text="Include Elements" />
                     <Border Grid.Row="6" Style="{StaticResource klcBorder}">
-                        <UniformGrid Columns="4" Rows="3">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
                             <CheckBox
                                 x:Name="UI_checkbox_views"
                                 Content="Views"
                                 IsChecked="True"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_legends"
+                                Grid.Column="2"
                                 Content="Legends"
                                 IsChecked="True"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_schedules"
+                                Grid.Column="4"
                                 Content="Schedules"
                                 IsChecked="True"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_images"
+                                Grid.Column="6"
                                 Content="Images"
                                 IsChecked="True"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_lines"
+                                Grid.Row="2"
                                 Content="Lines"
                                 IsChecked="True"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_text"
+                                Grid.Row="2"
+                                Grid.Column="2"
                                 Content="Text"
                                 IsChecked="True"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_clouds"
+                                Grid.Row="2"
+                                Grid.Column="4"
                                 Content="Clouds"
                                 IsChecked="False"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_dwgs"
+                                Grid.Row="2"
+                                Grid.Column="6"
                                 Content="DWGs"
                                 IsChecked="False"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_symbols"
+                                Grid.Row="4"
                                 Content="Symbols"
                                 IsChecked="False"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_dimensions"
+                                Grid.Row="4"
+                                Grid.Column="2"
                                 Content="Dimensions"
                                 IsChecked="False"
-                                Style="{StaticResource DuplicateElementOption}" />
+                                Style="{StaticResource klcCheckBox}" />
                             <CheckBox
                                 x:Name="UI_checkbox_additional_revisions"
+                                Grid.Row="4"
+                                Grid.Column="4"
                                 Content="Additional Revisions"
                                 IsChecked="False"
-                                Style="{StaticResource DuplicateElementOption}" />
-                        </UniformGrid>
+                                Style="{StaticResource klcCheckBox}" />
+                        </Grid>
                     </Border>
                     <Grid Grid.Row="8">
                         <Grid.ColumnDefinitions>
@@ -287,12 +316,13 @@
                                         x:Name="UI_checkbox_use_existing_legend"
                                         Content="Legends"
                                         IsChecked="True"
-                                        Style="{StaticResource DuplicateElementOption}" />
+                                        Style="{StaticResource klcCheckBox}" />
                                     <CheckBox
                                         x:Name="UI_checkbox_use_existing_schedules"
+                                        Margin="{StaticResource klcStackGapVert}"
                                         Content="Schedules"
                                         IsChecked="True"
-                                        Style="{StaticResource DuplicateElementOption}" />
+                                        Style="{StaticResource klcCheckBox}" />
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -309,15 +339,17 @@
                                         Checked="radiobutton_duplicate_option"
                                         Content="Duplicate"
                                         IsChecked="True"
-                                        Style="{StaticResource xRadioButton}" />
+                                        Style="{StaticResource DuplicateViewOption}" />
                                     <RadioButton
+                                        Margin="{StaticResource klcStackGapVert}"
                                         Checked="radiobutton_duplicate_option"
                                         Content="Duplicate detailing"
-                                        Style="{StaticResource xRadioButton}" />
+                                        Style="{StaticResource DuplicateViewOption}" />
                                     <RadioButton
+                                        Margin="{StaticResource klcStackGapVert}"
                                         Checked="radiobutton_duplicate_option"
                                         Content="Duplicate Dependent"
-                                        Style="{StaticResource xRadioButton}" />
+                                        Style="{StaticResource DuplicateViewOption}" />
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -329,7 +361,6 @@
                 Grid.Row="2"
                 Click="button_run"
                 Content="Duplicate Selected Sheets"
-                IsDefault="True"
                 Style="{StaticResource klcButtonDouble}" />
         </Grid>
     </ContentControl>

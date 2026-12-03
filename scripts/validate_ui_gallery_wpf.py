@@ -84,6 +84,9 @@ gallery.FilterBox.Text = 'Revisions'
 assert gallery.EntriesGrid.Items.Count > 0
 selection_row = next(row for row in gallery.EntriesGrid.Items if row.Entry['id'] == 'dialog-selection')
 gallery.EntriesGrid.SelectedItem = selection_row
+assert selection_row.CallerCount > 0
+assert selection_row.CallerCount == len(selection_row.CallerRows) == gallery.CallersList.Items.Count
+assert gallery.SourceText.Text == selection_row.RelativePath
 assert gallery.VariantSelector.Items.Count == 5
 gallery.VariantSelector.SelectedIndex = 2
 gallery.StateSelector.SelectedItem = 'Long content'
@@ -109,8 +112,9 @@ gallery.FilterBox.Text = ''
 gallery.EntriesGrid.SelectedItem = next(row for row in gallery.EntriesGrid.Items if row.Entry['id'] == 'dialog-actions')
 assert gallery.VariantSelector.SelectedItem.Label == 'Full Content'
 assert gallery.StateSelector.SelectedItem == 'Warning'
-source_column = next(column for column in gallery.EntriesGrid.Columns if column.Header == 'Window source')
-assert source_column.CanUserSort, 'Window source must support header sorting'
+assert [column.Header for column in gallery.EntriesGrid.Columns] == [
+    'Origin', 'Window', 'Variant', 'Preview', 'Callers']
+caller_column = next(column for column in gallery.EntriesGrid.Columns if column.Header == 'Callers')
 gallery.Content.Measure(Size(gallery.Width, gallery.Height))
 gallery.Content.Arrange(Rect(0, 0, gallery.Width, gallery.Height))
 settle_layout(gallery.Content)
@@ -136,7 +140,7 @@ def visual_children(parent):
 source_presenter = next(control for control in visual_children(gallery.EntriesGrid)
                         if isinstance(control, DataGridColumnHeadersPresenter))
 variant_column = next(column for column in gallery.EntriesGrid.Columns if column.Header == 'Variant')
-for column, property_name in ((source_column, 'RelativePath'), (variant_column, 'VariantLabels')):
+for column, property_name in ((caller_column, 'CallerCount'), (variant_column, 'VariantLabels')):
     assert column.CanUserSort
     peer = DataGridColumnHeaderItemAutomationPeer(column.Header, column,
         DataGridColumnHeadersPresenterAutomationPeer(source_presenter))
@@ -147,14 +151,18 @@ for column, property_name in ((source_column, 'RelativePath'), (variant_column, 
         assert str(column.SortDirection) == direction
         displayed = [getattr(row, property_name) for row in gallery.EntriesGrid.Items]
         assert len(displayed) == len(entries)
-        from System.Globalization import CultureInfo
-        comparer = CultureInfo.CurrentCulture.CompareInfo
-        comparisons = [comparer.Compare(left, right) for left, right in zip(displayed, displayed[1:])]
-        assert all(value <= 0 if direction == 'Ascending' else value >= 0 for value in comparisons), direction
-print('Gallery Window source and Variant: actual header UIA actions sort ascending and descending; variant/state memory survives filters.')
+        if property_name == 'CallerCount':
+            assert displayed == sorted(displayed, reverse=direction == 'Descending'), direction
+        else:
+            from System.Globalization import CultureInfo
+            comparer = CultureInfo.CurrentCulture.CompareInfo
+            comparisons = [comparer.Compare(left, right) for left, right in zip(displayed, displayed[1:])]
+            assert all(value <= 0 if direction == 'Ascending' else value >= 0 for value in comparisons), direction
+print('Gallery Callers and Variant: actual header UIA actions sort ascending and descending; variant/state memory survives filters.')
 gallery.FilterBox.Text = 'carbon'
 assert gallery.EntriesGrid.Items.Count > 0
-assert all('Carbon GWP Pull' in row.UsedBy for row in gallery.EntriesGrid.Items)
+assert all(any(caller.Title == 'Carbon GWP Pull' for caller in row.CallerRows)
+           for row in gallery.EntriesGrid.Items)
 gallery.FilterBox.Text = 'no_such_gallery_tool_4927'
 assert gallery.EntriesGrid.Items.Count == 0
 assert not gallery.LaunchButton.IsEnabled

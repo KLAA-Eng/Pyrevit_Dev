@@ -28,13 +28,15 @@ workflow, make the required selection and review the result before confirming.
 
 The shared `lib/GUI/DuplicateSheets.xaml` body loads through
 `GUI.window_chrome.load_window`, using the common header/footer and the caller's
-title and `__version__`. The three naming columns use the compact field scheme;
-include-element checks, existing-element choices, duplicate radio choices and
-the centered main action retain their control contracts and defaults. The
-window starts at 1050 by 688 units to accommodate the shared field columns and
-can resize down to 1050 by 480. The body scrolls while the centered main action
-remains visible. Include-element choices use four columns; naming headings and
-checkbox sizing reuse shared roles/tokens through window-local styles.
+title and `__version__`. The three naming groups use Rename's 48-unit label
+and 200-unit input columns, with the same borders and 8-unit gaps between groups.
+The window opens 870 units wide and fits its height to the content. Its minimum
+height is 480 units. The body scrolls while the centered Duplicate Selected
+Sheets button remains visible. Enter inside a naming field leaves the form open.
+Click the button or focus it and press Enter or Space to duplicate the sheets.
+Include-element choices use four columns. The checkbox grid, reuse checkboxes,
+and view duplication choices use the shared 8-unit gaps. The scroll viewport
+clips its content above the fixed action row.
 The adapter closes before invoking the existing duplicate callback; the caller
 still owns modal display and all Revit operations. Isolated rendering does not
 replace the live Revit validation described above.

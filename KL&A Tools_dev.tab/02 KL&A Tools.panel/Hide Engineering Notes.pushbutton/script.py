@@ -540,7 +540,7 @@ def print_diagnostics(diag, census, target_views, matching_notes,
 hide_elements, action_label, action_word = ask_hide_or_unhide()
 
 if hide_elements is None:
-    tool_dialogs.alert("Operation cancelled.", exitscript=True)
+    tool_dialogs.alert("Operation cancelled.", warn_icon=False, exitscript=True)
 
 diag = {
     "sheets_total": 0,

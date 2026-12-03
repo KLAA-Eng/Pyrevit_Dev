@@ -119,15 +119,9 @@ The legacy sheet/view rename forms were removed on 10.28.2026 at the owner's
 request. Their Gallery entries and unused sheet wrapper were removed too.
 The active Core rename commands retain their own command-local `Script.xaml`.
 
-The table includes a **Window source** column showing the repository-relative
-XAML path for custom windows (for example, `lib/GUI/SelectFromDict.xaml`) or the
-API reference for built-in/native dialogs. Long values wrap and are available
-in full on hover; columns can be resized and the table scrolls horizontally
-when needed.
-
-Click **Window source** to toggle ascending/descending order by its displayed
-source/API value (`RelativePath`). Its wrapped template column explicitly sets
-SortMemberPath so WPF enables header sorting, matching the bound text columns.
+The table includes a **Callers** column showing the number of calling tools.
+Click its header to sort by count. Window names and variant labels can wrap.
+Columns can be resized, and the table scrolls horizontally when needed.
 
 Select a window to see its description, source/API, calling tools with friendly
 titles and command paths, and an explicit reason if its preview is unavailable.

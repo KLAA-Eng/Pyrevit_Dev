@@ -57,7 +57,8 @@ class MyWindow(DuplicateSheets):
         self.selected_sheets = get_selected_sheets(uidoc,
                                                    title=__title__,
                                                    label = 'Select Sheet to Duplicate',
-                                                   exit_if_none= False)
+                                                   exit_if_none= False,
+                                                   version=__version__)
         if self.selected_sheets:
             DuplicateSheets.__init__(self, __title__, self.duplicate_selected_sheets,
                                      self.set_duplicate_option, version=__version__)

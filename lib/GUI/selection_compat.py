@@ -3,7 +3,7 @@ from __future__ import unicode_literals
 
 from GUI import dialogs
 from GUI.dialogs.models import SelectionItem
-from GUI.window_chrome import access_text
+from GUI.window_chrome import access_text, revit_window_handle
 
 
 def select_from_dict(elements_dict, title, label='Select Elements',
@@ -30,7 +30,8 @@ def select_from_dict(elements_dict, title, label='Select Elements',
             row.IsChecked = False
     window = dialogs.create_selection(title, rows, multiple=SelectMultiple,
                                       groups=[], prompt=label.rstrip().rstrip(':'),
-                                      required=False, version=version)
+                                      required=False, version=version,
+                                      owner=revit_window_handle())
     if restore_checks:
         for row in window.state.items:
             row.IsChecked = row.Key in checked

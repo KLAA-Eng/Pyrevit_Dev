@@ -8,15 +8,11 @@ from __future__ import unicode_literals
 from GUI import dialogs
 from GUI.dialogs import collectors
 from GUI.dialogs.models import SelectionItem
-from GUI.window_chrome import access_text
+from GUI.window_chrome import access_text, revit_window_handle
 
 
 def _owner(value):
-    if value is not None:
-        return value
-    # Match pyRevit WPFWindow.setup_owner without querying the active model.
-    from pyrevit.api import AdWindows
-    return AdWindows.ComponentManager.ApplicationWindow
+    return value if value is not None else revit_window_handle()
 
 
 def _alert(message, title, **options):

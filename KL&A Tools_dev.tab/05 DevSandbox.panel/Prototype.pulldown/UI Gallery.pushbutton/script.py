@@ -58,7 +58,7 @@ class GalleryRow(object):
         self.Description = entry['description']
         self.RelativePath = entry.get('relative_path') or entry['called_by']
         self.CallerRows = [CallerRow(caller) for caller in entry['callers']]
-        self.UsedBy = ', '.join(caller.Title for caller in self.CallerRows) or 'No current tool caller found'
+        self.CallerCount = len(self.CallerRows)
         self.CanLaunch = entry['can_launch']
         self.Reason = entry['unavailable_reason']
 
@@ -116,7 +116,7 @@ class Gallery(forms.WPFWindow):
         self.DetailDescription.Text = row.Description if row else 'Clear the filters to see the catalog.'
         self.SourceText.Text = row.RelativePath if row else ''
         self.CallersList.ItemsSource = row.CallerRows if row else []
-        self.CallerSummary.Text = ('{} calling tools'.format(len(row.CallerRows)) if row and row.CallerRows
+        self.CallerSummary.Text = ('{} calling tools'.format(row.CallerCount) if row and row.CallerCount
                                    else 'No current tool caller found; this may be a template or legacy preview.')
         self.AvailabilityText.Text = row.Reason if row else 'Select a window to preview.'
         self._updating_preview = True

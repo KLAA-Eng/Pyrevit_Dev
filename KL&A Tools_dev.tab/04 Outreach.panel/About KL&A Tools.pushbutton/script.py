@@ -75,7 +75,7 @@ def main():
         "Revit Build: {0}".format(get_revit_build()),
     ]
 
-    tool_dialogs.alert("\n".join(lines), title="About KL&A Tools")
+    tool_dialogs.alert("\n".join(lines), title="About KL&A Tools", warn_icon=False)
 
 
 if __name__ == "__main__":

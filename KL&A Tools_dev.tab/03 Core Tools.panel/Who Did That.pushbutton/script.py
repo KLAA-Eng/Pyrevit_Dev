@@ -31,11 +31,12 @@ def who_reloaded_keynotes():
                         tool_dialogs.alert('Keynote table has been reloaded by:\n'
                                     '{0}\nTable Id is: {1}'
                                     .format(editedByParam.AsString(),
-                                            ktable.Id))
+                                            ktable.Id), warn_icon=False)
                     else:
                         tool_dialogs.alert('No one own the keynote table. '
                                     'You can make changes and reload.\n'
-                                    'Table Id is: {0}'.format(ktable.Id))
+                                    'Table Id is: {0}'.format(ktable.Id),
+                                    warn_icon=False)
         except Exception as e:
             tool_dialogs.alert('Model is not saved yet. '
                         'Can not aquire keynote file location.')
@@ -53,7 +54,8 @@ def who_created_selection():
                         'Current Owner: {1}\n'
                         'Last Changed By: {2}'.format(eh.creator,
                                                       eh.owner,
-                                                      eh.last_changed_by))
+                                                      eh.last_changed_by),
+                        warn_icon=False)
         else:
             tool_dialogs.alert('Exactly one element must be selected.')
     else:
@@ -71,7 +73,7 @@ def who_created_activeview():
     tool_dialogs.alert('{}\n{}\n{}'
                 .format("Creator of the current view: " + view_name,
                         "with the id: " + view_id,
-                        "is: " + view_creator))
+                        "is: " + view_creator), warn_icon=False)
 
 
 options = {'Who Created Active View?': who_created_activeview,
