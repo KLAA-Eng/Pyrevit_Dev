@@ -50,7 +50,8 @@ The UI event guard uses `functools.wraps` to preserve handler names and
 documentation under the repository's command metadata rules. The bundle loads
 a light fallback palette and WPF styles before parsing its three windows.
 Newer pyRevit versions supply their own theme resources at higher precedence.
-Paste Preview uses WPF resource lookup for translated labels on both runtimes.
+All three windows ship English (`en_us`) resource dictionaries. pyRevit uses
+these dictionaries when its configured locale has no matching resource file.
 The keynote file format and editing workflow are upstream behavior.
 
 ## Validation
