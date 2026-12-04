@@ -84,6 +84,12 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertFalse(by_id['kla-family-studio']['can_launch'])
         self.assertEqual('Compiled Revit host required',
                          by_id['kla-family-studio']['sample_data_label'])
+        for launcher_id in ('kla-keynotes-edit-record', 'kla-keynotes-manager',
+                            'kla-keynotes-paste-preview'):
+            row = by_id[launcher_id]
+            self.assertFalse(row['uses_seed_data'])
+            self.assertFalse(row['can_launch'])
+            self.assertEqual('Host/model data required', row['sample_data_label'])
 
     def test_all_repository_window_xaml_files_are_accounted_for(self):
         launchers = gallery_launchers()
