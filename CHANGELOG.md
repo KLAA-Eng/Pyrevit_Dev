@@ -22,7 +22,8 @@ Development is underway for `0.0.15-dev`. The latest published release is
   reported a passing Manage Keynotes test without recording the host and
   scenarios. The pyRevit deployment baseline is `6.5.3.26176`.
 - **Production installation:** On December 4, the release owner confirmed that
-  About KL&A Tools showed `0.0.14-beta` from the production extension path.
+  About KL&A Tools showed `0.0.14-beta`, a release date of December 4, 2026,
+  and metadata source commit `bf678dd` from the production extension path.
 
 ### Added
 

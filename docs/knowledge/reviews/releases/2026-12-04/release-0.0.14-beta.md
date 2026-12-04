@@ -52,6 +52,10 @@ records the resolved publication evidence.
 ## Production About verification
 
 On 2026-12-04, the release owner confirmed in Revit that About KL&A Tools
-reported `0.0.14-beta` and the production extension path. The confirmation
-covers the displayed version and loaded path. The About date and metadata
-source commit were outside the reported observations.
+reported `0.0.14-beta`, the production extension path, a release date of
+December 4, 2026, and metadata source commit `bf678dd`. The displayed commit
+matches the prefix of `bf678dd3e517e0550a25a7cb1562747fc3b6d78e` in the
+tagged build metadata.
+
+The beta release closed on 2026-12-04. Representative live acceptance for
+local and shared network keynote files remains a beta follow-up.
