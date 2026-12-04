@@ -11,7 +11,8 @@ release boundaries.
 
 ## Unreleased
 
-Changes after this release will be listed here.
+Development is underway for `0.0.15-dev`. The latest published release is
+`0.0.14-beta`.
 
 ## 0.0.14 - 2026-12-04
 

@@ -6,8 +6,10 @@ documentation. Development uses `master-dev` and the **KL&A Tools_dev** ribbon
 tab (`KL&A Tools_dev.tab/`). Releases use `main` and **KL&A Tools**
 (`KL&A Tools.tab/`).
 
-> **Beta release.** This checkout identifies itself as `v0.0.14-beta`,
-> dated December 4, 2026. See the [release notes](CHANGELOG.md#0014---2026-12-04).
+> **Development checkout.** This checkout identifies itself as `v0.0.15-dev`.
+> The latest published release is
+> [`0.0.14-beta`](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.14-beta),
+> dated December 4, 2026.
 
 ## Ribbon tour
 
@@ -61,17 +63,17 @@ appropriate model before project use.
 | URL Button | Dev-Sandbox > Prototypes | Open the configured Microsoft Forms trial link. | Prototype | No |
 | UI Gallery | Dev-Sandbox > Prototypes | Open safe, seeded previews of supported dialog families. | Prototype | No |
 
-Hidden templates under `KL&A Tools.tab/05 DevSandbox.panel/_Templates/`
+Hidden templates under `KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/`
 are development assets. Start new commands from the
-[command template](<KL&A Tools.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton/SPEC.md>).
+[command template](<KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton/SPEC.md>).
 
 Each user-facing command has a neighboring `SPEC.md` that documents its
 inputs, outputs, exclusions, and validation boundary. For example:
 
-- [Carbon GWP Pull specification](<KL&A Tools.tab/02 KL&A Tools.panel/Carbon GWP Pull.pushbutton/SPEC.md>)
-- [Manage Keynotes specification](<KL&A Tools.tab/03 Core Tools.panel/Manage Keynotes.pushbutton/SPEC.md>)
-- [Create View Detail Folders specification](<KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Create Detail Folders.pushbutton/SPEC.md>)
-- [UI Gallery specification](<KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>)
+- [Carbon GWP Pull specification](<KL&A Tools_dev.tab/02 KL&A Tools.panel/Carbon GWP Pull.pushbutton/SPEC.md>)
+- [Manage Keynotes specification](<KL&A Tools_dev.tab/03 Core Tools.panel/Manage Keynotes.pushbutton/SPEC.md>)
+- [Create View Detail Folders specification](<KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Create Detail Folders.pushbutton/SPEC.md>)
+- [UI Gallery specification](<KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>)
 
 ## Load the beta
 
@@ -144,7 +146,7 @@ checkout rather than another installed copy.
 
 | Symptom | First check |
 | --- | --- |
-| The KL&A Tools tab is missing | Confirm the extension's parent directory is a pyRevit custom extension search path, then reload pyRevit. |
+| The KL&A Tools_dev tab is missing | Confirm the clone's parent directory is a pyRevit custom extension search path, then reload pyRevit. |
 | Revit is loading the wrong copy | Open **About KL&A Tools** and compare **Loaded Extension Path** with this checkout. |
 | An Excel workflow cannot start or create a workbook | Confirm Microsoft Excel is installed and that the selected workbook/path is accessible from the Revit workstation. |
 | A model-writing tool does not produce the expected result | Review its `SPEC.md`, pyRevit output, selected inputs, and the model's Revit version before retrying. |
@@ -175,7 +177,7 @@ for a useful report.
 | Version | Channel | Release date | Notes |
 | --- | --- | --- | --- |
 | `0.0.14-beta` | Beta | 2026-12-04 | Adds Manage Keynotes to Core Tools. See the changelog for live acceptance limits. |
-| `0.0.13-beta` | Beta | 2026-10-22 | Previous release and rollback target. |
+| `0.0.15-dev` | Dev | Unpublished | Current development identity on `master-dev`. |
 
 `version.json` is the single human-edited extension version source. After
 changing it, regenerate `lib/build_info.py` with the provided script; do not
@@ -201,7 +203,7 @@ Before moving a prototype into a primary panel:
 ## Repository layout
 
 ```text
-KL&A Tools.tab/      production ribbon tab, panels, command bundles, and command specs
+KL&A Tools_dev.tab/  development ribbon tab, panels, command bundles, and command specs
 startup.py           Host-specific dependency setup for compiled DevSandbox commands
 lib/                 Shared Python helpers and reusable WPF/UI components
 src/                 C# source and tests for Family Studio, Startup Importer, and shared WPF

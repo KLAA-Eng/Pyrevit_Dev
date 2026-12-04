@@ -13,9 +13,9 @@ Re-establish current source/build evidence and complete the documented host
 acceptance for the supported compiled DevSandbox tools. Command behavior and
 acceptance boundaries remain owned by the adjacent specifications:
 
-- [Family Studio validation boundary](<../../KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md#validation-boundary>).
-- [Startup Importer import contract](<../../KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Startup Importer.invokebutton/SPEC.md#wave-2-import-contract>)
-  and [deferred contracts/live gates](<../../KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Startup Importer.invokebutton/SPEC.md#deferred-contracts-and-live-gates>).
+- [Family Studio validation boundary](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md#validation-boundary>).
+- [Startup Importer import contract](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Startup Importer.invokebutton/SPEC.md#wave-2-import-contract>)
+  and [deferred contracts/live gates](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Startup Importer.invokebutton/SPEC.md#deferred-contracts-and-live-gates>).
 - [Living design-system guide](../DESIGNSYSTEM.md).
 
 Views indexing, root/tag/type mutation, vendor integration, placement/splitting,

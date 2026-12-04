@@ -2,9 +2,9 @@
 # Do not edit by hand; update version.json and regenerate instead.
 # METADATA_SOURCE_SHA is HEAD at generation, not the resulting release commit.
 
-VERSION = "0.0.14"
-CHANNEL = "beta"
+VERSION = "0.0.15"
+CHANNEL = "dev"
 RELEASE_DATE = "2026-12-04"
-VERSION_LABEL = "v0.0.14-beta"
-METADATA_SOURCE_SHA = "bf678dd3e517e0550a25a7cb1562747fc3b6d78e"
+VERSION_LABEL = "v0.0.15-dev"
+METADATA_SOURCE_SHA = "49b8ae5aa429e8a22213ee324d0312cfeef85cf2"
 BUILD_DATE = "2026-12-04"

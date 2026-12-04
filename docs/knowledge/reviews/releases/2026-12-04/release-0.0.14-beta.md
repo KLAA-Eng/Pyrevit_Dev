@@ -2,7 +2,7 @@
 
 - Review date: 2026-12-04.
 - Approved release identity: `0.0.14-beta`.
-- Proposed next development identity: `0.0.15-dev`.
+- Approved next development identity: `0.0.15-dev`.
 - Release owner: MadKLAA personally reviews and merges the release PR.
 - Baseline: `main` at `9fa18cd6378f816776929156e4865b7d7af82e6a`; Manage Keynotes
   merged into `master-dev` as `795650029e2fe3c6eb606bf239c6a98da674303b`.
@@ -33,9 +33,21 @@ two files with the same basename can replace the earlier conversion backup.
 No additional live Revit or Excel claims are made. About/loaded-path
 verification is pending.
 
-## Owner handoff
+## Publication and synchronization
 
-Verify the approved tree on `main` after the owner merges. The
+The owner squash-merged [PR #28](https://github.com/KLAA-Eng/Pyrevit_Dev/pull/28)
+as `7e79b235b19fe5593ce17f4b2cf5e6d347d84c11`. The merged tree
+`a8cbc9a41db178afde24d467b275f4dd896a7db5` exactly matched the validated
+preparation at `05f58e7`.
+
+The remote annotated tag `v0.0.14-beta` (tag object
+`e75a1d276ad739b80ddbf30469869a3e5ed56e82`) peeled to that main commit.
+The [GitHub prerelease](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.14-beta)
+was verified on 2026-12-04 with the agreed title, tag, prerelease label, and
+changelog notes. **About/loaded-path verification pending.** The Revit bridge
+could not connect to a live host.
+
+The verified release commit was merged back into `master-dev`. Development
+resumes on the `KL&A Tools_dev` ribbon with the `0.0.15-dev` identity. The
 [delivery ledger](../../../../../docs.ai/releasing/tool-version-delivery-ledger.md)
-will record the verified commit, annotated tag, and publication during
-`master-dev` synchronization.
+records the resolved publication evidence.
