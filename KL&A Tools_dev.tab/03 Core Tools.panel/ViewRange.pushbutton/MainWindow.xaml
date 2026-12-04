@@ -6,6 +6,8 @@
     MinWidth="600"
     MinHeight="328"
     MaxHeight="600"
+    Background="{StaticResource klcBackgroundColor}"
+    Foreground="{StaticResource klcTextColor}"
     ResizeMode="CanResizeWithGrip"
     SizeToContent="Height"
     Style="{StaticResource klcWindow}"

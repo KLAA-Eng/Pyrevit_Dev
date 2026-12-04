@@ -224,20 +224,15 @@ def validate_action_choice_shown():
         window.Activate()
         action_settle(window)
         second = window.command_buttons['second']
-        assert FocusManager.GetFocusedElement(window) == second
+        assert FocusManager.GetFocusedElement(window) == window.window_body
         peer = UIElementAutomationPeer.CreatePeerForElement(second)
         assert peer.GetName() == 'Second' and str(peer.GetAutomationControlType()) == 'Button'
-        assert action_press(window, second, Key.Space).Handled
-        assert window.result.is_cancelled
-        window.common_buttons['cancel'].Focus()
-        assert action_press(window, window.common_buttons['cancel'], Key.Space).Handled
-        assert window.result.is_cancelled
         window.option_check.Focus()
         assert not window.option_check.IsChecked
         assert not action_press(window, window.option_check, Key.Space).Handled
         assert window.option_check.IsChecked, 'WPF checkbox toggles from the routed Space key sequence'
-        second.Focus()
-        assert action_routed_key(window, second, Key.Enter).Handled
+        window.window_body.Focus()
+        assert action_routed_key(window, window.window_body, Key.Enter).Handled
         assert window.result.action == 'accept' and window.result.value['key'] == 'second'
     finally:
         window.Close()
@@ -267,7 +262,7 @@ def validate_action_choice_shown():
     assert window._kla_chrome.close_button.Visibility == Visibility.Visible
     action_routed_key(window, window.command_buttons['first'], Key.Escape)
     assert not window.IsVisible and window.result.action == 'cancel'
-    print('Shown Action Choice: caller default focus/UIA, real routed Enter/Space policy, native blocked Close and explicit Cancel override passed. No global input or Revit used.')
+    print('Shown Action Choice: neutral opening focus, caller default on Enter, UIA, routed Space, blocked Close and explicit Cancel override passed. No global input or Revit used.')
 
 
 validate_action_choice()

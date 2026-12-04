@@ -31,7 +31,7 @@ def _window_type():
         from pyrevit.framework import wpf
     from math import ceil
     from System import Action, IntPtr, Uri
-    from System.Windows import (Window, Visibility, Size, Thickness,
+    from System.Windows import (HorizontalAlignment, Window, Visibility, Size, Thickness,
                                 WindowStartupLocation)
     from System.Windows.Automation import AutomationProperties
     from System.Windows.Controls import Button, Grid, RowDefinition, ColumnDefinition
@@ -131,6 +131,8 @@ def _window_type():
                 AutomationProperties.SetName(button, button.Content)
                 self.buttons_panel.Children.Add(button)
                 self.common_buttons[name] = button
+            if state.buttons == ('cancel',):
+                self.buttons_panel.HorizontalAlignment = HorizontalAlignment.Center
             self.buttons_panel.Visibility = Visibility.Visible if state.buttons else Visibility.Collapsed
             self.option_check.Content = state.checkbox_text
             self.option_check.IsChecked = state.checked == True
@@ -174,9 +176,7 @@ def _window_type():
             self.fit_initial()
             self._collapsed_min_height = self.MinHeight
             self._collapsed_details_height = self.details_expander.DesiredSize.Height
-            target = self.default_button
-            if target is None or not target.IsEnabled or not target.Focus():
-                self.window_body.Focus()
+            self.window_body.Focus()
 
         def sync_checkbox(self):
             if self.state.checkbox_text:

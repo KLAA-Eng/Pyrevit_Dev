@@ -69,6 +69,9 @@ class WindowBackgroundTests(unittest.TestCase):
                 xaml = xaml_file.read()
 
             self.assertEqual('{StaticResource klcWindow}', root.attrib.get('Style'), relative_path)
+            # pyRevit's loader sets local colors before loading these two windows.
+            self.assertEqual('{StaticResource klcBackgroundColor}', root.attrib.get('Background'), relative_path)
+            self.assertEqual('{StaticResource klcTextColor}', root.attrib.get('Foreground'), relative_path)
             self.assertIn('Style="{StaticResource klcWindowShell}"', xaml)
             self.assertNotIn('#F5F5F5', xaml, relative_path)
             self.assertNotIn('#E8E8E8', xaml, relative_path)

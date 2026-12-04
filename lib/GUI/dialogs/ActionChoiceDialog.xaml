@@ -14,22 +14,7 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
-        <!--  Primary actions use green; secondary actions use muted; focus adds weight.  -->
-        <Style x:Key="klcButton" BasedOn="{StaticResource klcButtonSec}" TargetType="Button">
-            <Setter Property="BorderBrush" Value="{StaticResource klcTextColorMuted}" />
-            <Setter Property="BorderThickness" Value="{StaticResource klcBorderHairline}" />
-            <Style.Triggers>
-                <Trigger Property="IsDefault" Value="True">
-                    <Setter Property="BorderBrush" Value="{StaticResource klcColorGreen}" />
-                </Trigger>
-                <Trigger Property="IsKeyboardFocused" Value="True">
-                    <Setter Property="BorderThickness" Value="2" />
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter Property="BorderBrush" Value="Transparent" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
+        <Style x:Key="klcButton" BasedOn="{StaticResource klcActionChoiceButton}" TargetType="Button" />
     </Window.Resources>
     <!--  ContentControl: Good  -->
     <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
