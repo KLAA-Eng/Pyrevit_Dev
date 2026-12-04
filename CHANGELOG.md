@@ -11,7 +11,39 @@ release boundaries.
 
 ## Unreleased
 
-Preparing `0.0.13-beta`; next development identity is `0.0.14-dev`.
+Changes after this release will be listed here.
+
+## 0.0.14 - 2026-12-04
+
+- **Channel:** Beta
+- **Tag:** `v0.0.14-beta`
+- **Tested Revit range:** No new exact-version live Revit claim. The owner
+  reported a passing Manage Keynotes test without recording the host and
+  scenarios. The pyRevit deployment baseline is `6.5.3.26176`.
+
+### Added
+
+- Manage Keynotes v1.0 in Core Tools can browse, search, edit, import, export,
+  and reload project keynotes and place keynote tags. It ships English window
+  resources and fallback styling for the pyRevit deployment baseline.
+
+### Changed
+
+- UI Gallery v0.5 lists the three Manage Keynotes windows as
+  host-dependent entries. Open them through Manage Keynotes in the active project.
+- The README expands contributor and command guidance, and the design-system
+  review records existing dialog and styling findings.
+
+### Known limits
+
+- Representative live tests with local and shared network keynote files,
+  including conversion, backups, tag placement, and two-session locking,
+  remain pending. Autodesk Construction Cloud is outside first-release acceptance.
+- Converting two files with the same basename can replace the earlier
+  conversion backup.
+- About/loaded-path verification and the documented prior beta limits remain open.
+
+**Rollback tag:** `v0.0.13-beta`
 
 ## 0.0.13 - 2026-10-22
 
