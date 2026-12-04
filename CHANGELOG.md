@@ -21,6 +21,8 @@ Development is underway for `0.0.15-dev`. The latest published release is
 - **Tested Revit range:** No new exact-version live Revit claim. The owner
   reported a passing Manage Keynotes test without recording the host and
   scenarios. The pyRevit deployment baseline is `6.5.3.26176`.
+- **Production installation:** On December 4, the release owner confirmed that
+  About KL&A Tools showed `0.0.14-beta` from the production extension path.
 
 ### Added
 
@@ -42,7 +44,7 @@ Development is underway for `0.0.15-dev`. The latest published release is
   remain pending. Autodesk Construction Cloud is outside first-release acceptance.
 - Converting two files with the same basename can replace the earlier
   conversion backup.
-- About/loaded-path verification and the documented prior beta limits remain open.
+- The documented prior beta limits remain open.
 
 **Rollback tag:** `v0.0.13-beta`
 

@@ -30,8 +30,6 @@ a passing test without recording the host and scenarios. Exact-version live
 acceptance for local and shared network keynote files remains pending.
 Autodesk Construction Cloud is outside first-release acceptance. Converting
 two files with the same basename can replace the earlier conversion backup.
-No additional live Revit or Excel claims are made. About/loaded-path
-verification is pending.
 
 ## Publication and synchronization
 
@@ -44,10 +42,16 @@ The remote annotated tag `v0.0.14-beta` (tag object
 `e75a1d276ad739b80ddbf30469869a3e5ed56e82`) peeled to that main commit.
 The [GitHub prerelease](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.14-beta)
 was verified on 2026-12-04 with the agreed title, tag, prerelease label, and
-changelog notes. **About/loaded-path verification pending.** The Revit bridge
-could not connect to a live host.
+changelog notes.
 
 The verified release commit was merged back into `master-dev`. Development
 resumes on the `KL&A Tools_dev` ribbon with the `0.0.15-dev` identity. The
 [delivery ledger](../../../../../docs.ai/releasing/tool-version-delivery-ledger.md)
 records the resolved publication evidence.
+
+## Production About verification
+
+On 2026-12-04, the release owner confirmed in Revit that About KL&A Tools
+reported `0.0.14-beta` and the production extension path. The confirmation
+covers the displayed version and loaded path. The About date and metadata
+source commit were outside the reported observations.
