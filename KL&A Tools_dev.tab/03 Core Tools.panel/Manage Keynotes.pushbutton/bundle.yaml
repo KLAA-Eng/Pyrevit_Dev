@@ -1,0 +1,23 @@
+title: Manage Keynotes
+author: Ehsan Iran-Nejad (original author), Tay Othman (maintainer and UI)
+tooltip: |
+  Version: v1.0
+  Date: 12.04.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Browse, edit, and place project keynotes. Import or export keynote files.
+  _____________________________________________________________________
+  How-to:
+
+  -> Open a Revit project and click Manage Keynotes.
+  -> If prompted, select or prepare the project's keynote file.
+  -> Shift-click Manage Keynotes to reset the window layout.
+  _____________________________________________________________________
+  Last update:
+  - [12.04.2026] v1.0 - Imported Manage Keynotes with fallback styling for pyRevit 6.5.3.
+
+engine:
+  persistent: true
+help_url: https://www.notion.so/pyrevitlabs/Manage-Keynotes-6f083d6f66fe43d68dc5d5407c8e19da
