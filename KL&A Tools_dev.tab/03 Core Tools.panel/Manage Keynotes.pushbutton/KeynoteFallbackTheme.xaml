@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Light palette for hosts without pyRevit's semantic theme resources. -->
+    <SolidColorBrush x:Key="pyRevitWindowForegroundBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="pyRevitChromeBackgroundBrush" Color="#E8E8E8"/>
+    <SolidColorBrush x:Key="pyRevitControlBackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="pyRevitControlBorderBrush" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="pyRevitControlHoverBrush" Color="#E5E5E5"/>
+    <SolidColorBrush x:Key="pyRevitControlPressedBrush" Color="#D9D9D9"/>
+    <SolidColorBrush x:Key="pyRevitDisabledForegroundBrush" Color="#A0A0A0"/>
+    <SolidColorBrush x:Key="pyRevitSubtleForegroundBrush" Color="#696969"/>
+    <SolidColorBrush x:Key="pyRevitIconBrush" Color="#000000"/>
+
+    <Color x:Key="pyRevitSelectionBackgroundColor">#CCE4F7</Color>
+    <Color x:Key="pyRevitSelectionForegroundColor">#000000</Color>
+    <SolidColorBrush x:Key="pyRevitSelectionBackgroundBrush"
+                     Color="{StaticResource pyRevitSelectionBackgroundColor}"/>
+    <SolidColorBrush x:Key="pyRevitSelectionForegroundBrush"
+                     Color="{StaticResource pyRevitSelectionForegroundColor}"/>
+
+    <Style x:Key="pyRevitTreeViewStyle" TargetType="TreeView">
+        <Setter Property="Background" Value="{DynamicResource pyRevitControlBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource pyRevitWindowForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource pyRevitControlBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style TargetType="MenuItem"/>
+</ResourceDictionary>
