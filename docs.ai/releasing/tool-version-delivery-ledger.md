@@ -38,6 +38,7 @@ command's `SPEC.md` version history.
 | `0.0.12` | `8b83e6a0a2698bdeaa91084d7326de193a595b23` | 10.13.2026 | `0.0.12` | [PR #24](https://github.com/KLAA-Eng/Pyrevit_Dev/pull/24); annotated `v0.0.12-beta` peeled to this commit; [published prerelease](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.12-beta) verified 2026-10-13 | Squash-style release |
 
 | `0.0.13` | `9fa18cd6378f816776929156e4865b7d7af82e6a` | 10.22.2026 | `0.0.13` | [PR #26](https://github.com/KLAA-Eng/Pyrevit_Dev/pull/26); annotated `v0.0.13-beta` peeled to this commit; [published prerelease](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.13-beta) verified 2026-10-22 | Squash-style release |
+| `0.0.14` | Pending merge | 12.04.2026 | `0.0.14` | Pending publication; intended tag `v0.0.14-beta` | Squash-style release |
 
 ## Release-preparation handoff
 

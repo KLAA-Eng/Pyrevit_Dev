@@ -6,9 +6,8 @@ documentation. Development uses `master-dev` and the **KL&A Tools_dev** ribbon
 tab (`KL&A Tools_dev.tab/`). Releases use `main` and **KL&A Tools**
 (`KL&A Tools.tab/`).
 
-> **Development checkout.** The latest published release is
-> [`0.0.13-beta`](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.13-beta),
-> dated October 22, 2026. This checkout identifies itself as `v0.0.14-dev`.
+> **Beta release.** This checkout identifies itself as `v0.0.14-beta`,
+> dated December 4, 2026. See the [release notes](CHANGELOG.md#0014---2026-12-04).
 
 ## Ribbon tour
 
@@ -16,7 +15,7 @@ tab (`KL&A Tools_dev.tab/`). Releases use `main` and **KL&A Tools**
 | --- | --- |
 | **KL&A Resources** | Links to General Notes Type Details and Revit Standards. |
 | **KL&A Tools** | Engineering-note visibility controls and Carbon GWP Pull. |
-| **Core Tools** | View and sheet renaming, revision utilities, 2D overrides, sheet duplication, view-range tools, legend copying, and model-history helpers. |
+| **Core Tools** | View and sheet renaming, revision utilities, 2D overrides, sheet duplication, view-range tools, legend copying, model history, and keynote management. |
 | **Outreach/Feedback** | Build details, feedback, and a prototype request form. |
 | **Dev-Sandbox** | Development prototypes, compiled tools, diagnostics, Dynamo access, and the UI Gallery. |
 
@@ -41,6 +40,7 @@ appropriate model before project use.
 | ViewRange | Core Tools | Review or adjust active-view range settings. | Core | Yes |
 | Copy Legends to Other Documents | Core Tools | Copy selected legends into open destination documents. | Core | Yes, in destination document |
 | Who Did That | Core Tools | Inspect available model-history information. | Core | No |
+| Manage Keynotes | Core Tools | Browse, edit, import, export, and reload project keynotes and place keynote tags. | Core | Yes; also writes keynote files |
 | About KL&A Tools | Outreach/Feedback | Show version, Git, pyRevit, Revit, and loaded-path details. | Beta | No |
 | Suggestions | Outreach/Feedback | Open the KL&A feedback form with optional context prefilled. | Beta | No |
 | Prototype Request | Outreach/Feedback | Open the KL&A prototype request form in the default browser. | Core | No |
@@ -61,16 +61,23 @@ appropriate model before project use.
 | URL Button | Dev-Sandbox > Prototypes | Open the configured Microsoft Forms trial link. | Prototype | No |
 | UI Gallery | Dev-Sandbox > Prototypes | Open safe, seeded previews of supported dialog families. | Prototype | No |
 
-Hidden templates under `KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/`
+Hidden templates under `KL&A Tools.tab/05 DevSandbox.panel/_Templates/`
 are development assets. Start new commands from the
-[command template](<KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton/SPEC.md>).
+[command template](<KL&A Tools.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton/SPEC.md>).
 
 Each user-facing command has a neighboring `SPEC.md` that documents its
 inputs, outputs, exclusions, and validation boundary. For example:
 
-- [Carbon GWP Pull specification](<KL&A Tools_dev.tab/02 KL&A Tools.panel/Carbon GWP Pull.pushbutton/SPEC.md>)
-- [Create View Detail Folders specification](<KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Create Detail Folders.pushbutton/SPEC.md>)
-- [UI Gallery specification](<KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>)
+- [Carbon GWP Pull specification](<KL&A Tools.tab/02 KL&A Tools.panel/Carbon GWP Pull.pushbutton/SPEC.md>)
+- [Manage Keynotes specification](<KL&A Tools.tab/03 Core Tools.panel/Manage Keynotes.pushbutton/SPEC.md>)
+- [Create View Detail Folders specification](<KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Create Detail Folders.pushbutton/SPEC.md>)
+- [UI Gallery specification](<KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>)
+
+## Load the beta
+
+Use the team's configured pyRevit extension installation. Reload pyRevit and
+open **KL&A Tools > Outreach/Feedback > About KL&A Tools** to confirm the version
+identity and loaded extension path.
 
 ## Install for development
 
@@ -137,7 +144,7 @@ checkout rather than another installed copy.
 
 | Symptom | First check |
 | --- | --- |
-| The KL&A Tools_dev tab is missing | Confirm the clone's parent directory is a pyRevit custom extension search path, then reload pyRevit. |
+| The KL&A Tools tab is missing | Confirm the extension's parent directory is a pyRevit custom extension search path, then reload pyRevit. |
 | Revit is loading the wrong copy | Open **About KL&A Tools** and compare **Loaded Extension Path** with this checkout. |
 | An Excel workflow cannot start or create a workbook | Confirm Microsoft Excel is installed and that the selected workbook/path is accessible from the Revit workstation. |
 | A model-writing tool does not produce the expected result | Review its `SPEC.md`, pyRevit output, selected inputs, and the model's Revit version before retrying. |
@@ -167,8 +174,8 @@ for a useful report.
 
 | Version | Channel | Release date | Notes |
 | --- | --- | --- | --- |
-| `0.0.13-beta` | Beta | 2026-10-22 | Latest published release; representative Carbon/Excel workflow and other documented live-acceptance limits remain open. |
-| `0.0.14-dev` | Dev | Not released | Current development identity on `master-dev`. |
+| `0.0.14-beta` | Beta | 2026-12-04 | Adds Manage Keynotes to Core Tools. See the changelog for live acceptance limits. |
+| `0.0.13-beta` | Beta | 2026-10-22 | Previous release and rollback target. |
 
 `version.json` is the single human-edited extension version source. After
 changing it, regenerate `lib/build_info.py` with the provided script; do not
@@ -194,7 +201,7 @@ Before moving a prototype into a primary panel:
 ## Repository layout
 
 ```text
-KL&A Tools_dev.tab/  development ribbon tab, panels, command bundles, and command specs
+KL&A Tools.tab/      production ribbon tab, panels, command bundles, and command specs
 startup.py           Host-specific dependency setup for compiled DevSandbox commands
 lib/                 Shared Python helpers and reusable WPF/UI components
 src/                 C# source and tests for Family Studio, Startup Importer, and shared WPF

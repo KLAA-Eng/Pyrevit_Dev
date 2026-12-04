@@ -4,9 +4,9 @@
 | --- | --- |
 | Tool ID | `devsandbox.ui-gallery` |
 | Tool version | `v0.5` |
-| Status | v0.5 unreleased; live acceptance pending |
+| Status | v0.5 included in 0.0.14 beta. Live acceptance pending. |
 | Status/origin | Prototype; KL&A custom tool. |
-| Main delivery | Unreleased |
+| Main delivery | 0.0.14 |
 | Path aliases | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton`; `KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototypes.pulldown/UI Gallery.pushbutton` |
 | Version inputs | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/bundle.yaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/script.py`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml`; `lib/ui_gallery/` |
 
@@ -19,7 +19,7 @@
 | v0.2 | 0.0.5.beta | 08.20.2026 | Deliver additional prototype/room/recall previews and safe catalog launch permissions. | 8cd45f8 |
 | v0.3 | 0.0.6beta | 09.15.2026 | Deliver expanded host picker and themed previews with repaired launcher/resource paths. | 300f8d4 |
 | v0.4 | 0.0.11 | 10.12.2026 | Point rename previews to the promoted Core windows; retain the previous shared forms as labeled legacy previews. | Development promotion; pending owner merge to main. |
-| v0.5 | Unreleased | 12.04.2026 | Catalog the three Manage Keynotes windows with launching disabled because they require the active keynote workflow. | Manage Keynotes [PR #27](https://github.com/KLAA-Eng/Pyrevit_Dev/pull/27); catalog update pending delivery. |
+| v0.5 | 0.0.14 | 12.04.2026 | Catalog the three Manage Keynotes windows with launching disabled because they require the active keynote workflow. | Catalog update `bf678dd`. |
 
 Versions reconstruct meaningful main-release deliveries. Intermediate dev work
 is grouped into its delivered snapshot; meaningful changes absent from current

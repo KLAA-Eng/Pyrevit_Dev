@@ -6,7 +6,7 @@
 | Path aliases | `KL&A Tools_dev.tab/03 Core Tools.panel/Manage Keynotes.pushbutton` (development), `KL&A Tools.tab/03 Core Tools.panel/Manage Keynotes.pushbutton` (release) |
 | Version inputs | `bundle.yaml`, `script.py`, `kla_keynotesdb.py`, and the bundled XAML windows and resource dictionaries |
 | Tool version | `v1.0` |
-| Status/origin | Unreleased KL&A-maintained Core Tools command based on pyRevit 7.0 |
+| Status/origin | KL&A-maintained Core Tools command based on pyRevit 7.0, included in 0.0.14 beta |
 
 ## Purpose and workflow
 
@@ -82,4 +82,4 @@ conversion backup.
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v1.0` | Unreleased | 12.04.2026 | Bring Manage Keynotes to the KL&A Core Tools ribbon with fallback styling for pyRevit 6.5.3.26176. | Upstream `ccc49398b26fece01eb16ac3c773070c86d9becc`; development branch `dev.keynote` |
+| `v1.0` | `0.0.14` | 12.04.2026 | Bring Manage Keynotes to the KL&A Core Tools ribbon with fallback styling for pyRevit 6.5.3.26176. | Upstream `ccc49398b26fece01eb16ac3c773070c86d9becc`; [PR #27](https://github.com/KLAA-Eng/Pyrevit_Dev/pull/27) merged as `7956500`. |

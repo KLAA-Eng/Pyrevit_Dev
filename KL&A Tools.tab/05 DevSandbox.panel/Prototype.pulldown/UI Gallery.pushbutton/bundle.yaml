@@ -4,7 +4,6 @@ tooltip:
   en_us: |-
     Version: v0.5
     Date: 12.04.2026
-    Status: Unreleased
     _____________________________________________________________________
     Description:
     Prototype: opens safe, seeded previews of pyRevit and KL&A dialogs. Previews use fictional data; host/model-dependent commands remain catalog entries until safe preview support exists.
