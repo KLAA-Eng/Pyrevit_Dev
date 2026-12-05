@@ -97,7 +97,7 @@ def _prepare(row, extension_root):
         row['sample_data_label'] = 'Native picker; selection discarded'
     elif identity in ('pyrevit-ask-for-string', 'pyrevit-command-switch', 'native-revit-task-dialog', 'pyrevit-alert'):
         row['states'] = ['Normal', 'Error', 'Long content']
-    elif identity in ('ui-gallery', 'ui-gallery-preview-fixture'):
+    elif identity in ('ui-gallery', 'ui-gallery-preview-fixture', 'kla-sheet-review-preview'):
         row['states'] = ['Normal']
     if compiled:
         row['can_launch'] = False

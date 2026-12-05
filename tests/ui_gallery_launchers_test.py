@@ -88,6 +88,14 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertEqual('Compiled Revit host required',
                          by_id['kla-family-studio']['sample_data_label'])
 
+    def test_sheet_review_is_a_launchable_seeded_preview(self):
+        row = launcher_by_id('kla-sheet-review-preview')
+        self.assertIsNotNone(row)
+        self.assertTrue(row['can_launch'])
+        self.assertTrue(row['uses_seed_data'])
+        self.assertEqual('src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml',
+                         row['relative_path'])
+
     def test_all_repository_window_xaml_files_are_accounted_for(self):
         launchers = gallery_entries(PROJECT_ROOT, {})
         launcher_paths = set(

@@ -86,6 +86,16 @@ _LAUNCHERS = (
         'can_launch': True,
     },
     {
+        'id': 'kla-sheet-review-preview',
+        'category': 'KL&A custom',
+        'title': 'Sheet review (read-only)',
+        'relative_path': 'src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml',
+        'called_by': 'ui_gallery.sheet_review.show_sheet_review()',
+        'description': 'Review fictional sheet numbers, titles, and statuses.',
+        'uses_seed_data': True,
+        'can_launch': True,
+    },
+    {
         'id': 'kla-startup-importer-blocking-issues',
         'category': 'Compiled add-in',
         'title': 'Startup Importer blocking issues',

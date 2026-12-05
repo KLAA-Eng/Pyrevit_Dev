@@ -98,6 +98,11 @@ def launch_custom(extension_root, launcher, state='Normal', owner=None):
     """
     if launcher.get('variants'):
         launcher = preview_launcher(launcher, launcher.get('variant_id'))
+    if launcher['id'] == 'kla-sheet-review-preview':
+        validate_state(state, ('Normal',))
+        from .sheet_review import show_sheet_review
+        show_sheet_review(extension_root, owner)
+        return 'Sheet Review preview closed.'
     window = create_custom(extension_root, launcher, state)
     if owner is not None:
         from System.Windows import WindowStartupLocation
