@@ -305,6 +305,34 @@ their role is visible. The grid is read-only; editable tables require a separate
 interaction design. Native ListBoxItem hover/selection remains a blue WPF
 exception; highlighting and checking are distinct states.
 
+### Range input and progress feedback
+
+Use these opt-in styles for horizontal controls in Studio, pyRevit windows that
+load the shared loose XAML, and compiled KLCode.Wpf windows targeting net48 or
+net8.0-windows. The [adoption ledger](plans/modernwpf-component-adoption-tasks.md)
+records host verification.
+
+| Components style | WPF control | Intended role |
+| --- | --- | --- |
+| `klcSlider` | `Slider` | Continuous or stepped input over a range, with a visible keyboard focus ring. The caller supplies the range, snapping, and value readout. |
+| `klcProgressBar` | `ProgressBar` | An 8-unit progress indicator for measurable work or work of unknown duration. Pair it with visible status text. |
+
+```xml
+<Label Content="Preview scale (%)" Target="{Binding ElementName=PreviewScale}" />
+<Slider x:Name="PreviewScale" Minimum="50" Maximum="150" Value="100"
+        SmallChange="5" TickFrequency="5" IsSnapToTickEnabled="True"
+        Style="{StaticResource klcSlider}" />
+<TextBlock Text="{Binding Value, ElementName=PreviewScale, StringFormat={}{0:0}%}" />
+
+<TextBlock Text="17 of 40 sheets reviewed" />
+<ProgressBar AutomationProperties.Name="Sheets reviewed" Maximum="40" Value="17"
+             Style="{StaticResource klcProgressBar}" />
+
+<TextBlock Text="Checking references. Duration unknown." />
+<ProgressBar AutomationProperties.Name="Checking references" IsIndeterminate="True"
+             Style="{StaticResource klcProgressBar}" />
+```
+
 ### Choosing TextBlock, Label or TextBox
 
 Use TextBlock for headings and display-only information. Use Label with

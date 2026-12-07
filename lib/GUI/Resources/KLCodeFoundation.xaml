@@ -951,4 +951,79 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+    <!--  Slider and ProgressBar: Horizontal range input and status feedback.  -->
+    <Style x:Key="klcFdnSlider" TargetType="Slider">
+        <Setter Property="IsMoveToPointEnabled" Value="True" />
+        <Setter Property="MinHeight" Value="{StaticResource klcFieldHeightNormal}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Border x:Name="FocusRing" BorderBrush="Transparent" BorderThickness="{StaticResource klcBorderHairline}"
+                            CornerRadius="{StaticResource klcRadCheck}" Padding="{StaticResource klcSliderFocusInset}">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Rail" Height="{StaticResource klcSliderTrackHeight}" Margin="{StaticResource klcSliderTrackInset}" VerticalAlignment="Center"
+                                    Background="{StaticResource KlaComponentBorderBrush}" CornerRadius="{StaticResource klcSliderTrackRadius}" />
+                            <Track x:Name="PART_Track" IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                                <Track.Thumb>
+                                    <Thumb Width="{StaticResource klcSliderThumbSize}"
+                                           Height="{StaticResource klcSliderThumbSize}" Focusable="False"
+                                           Background="{StaticResource KlaAccentHoverBrush}"
+                                           BorderBrush="{StaticResource klcSuccessColor}">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}"
+                                                         StrokeThickness="{StaticResource klcSliderThumbStroke}" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="BorderBrush" Value="{StaticResource KlaFocusBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Rail" Property="Opacity" Value="0.6" />
+                            <Setter Property="Opacity" Value="0.55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="klcFdnProgressBar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="{StaticResource klcProgressBarHeight}" />
+        <Setter Property="Background" Value="{StaticResource KlaComponentSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource KlaComponentBorderBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource klcSuccessColor}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{StaticResource klcBorderHairline}" CornerRadius="{StaticResource klcRadCheck}">
+                        <Grid x:Name="PART_Track" ClipToBounds="True">
+                            <Grid x:Name="PART_Indicator" HorizontalAlignment="Left">
+                                <Border x:Name="Fill" Background="{TemplateBinding Foreground}" CornerRadius="{StaticResource klcProgressBarFillRadius}" />
+                                <!--  WPF reads the glow width when IsIndeterminate changes. Keep it fixed across states.  -->
+                                <Rectangle x:Name="PART_GlowRect" Width="{StaticResource klcProgressBarGlowWidth}"
+                                           Visibility="Collapsed" HorizontalAlignment="Left"
+                                           Fill="{TemplateBinding Foreground}" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsIndeterminate" Value="True">
+                            <Setter TargetName="Fill" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_GlowRect" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

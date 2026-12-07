@@ -32,6 +32,7 @@ SOURCES = {
     'kla-steel-psf': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
     'kla-view-range': 'KL&A Tools.tab/03 Core Tools.panel/ViewRange.pushbutton/MainWindow.xaml',
     'ui-gallery-preview-fixture': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml',
+    'ui-gallery-shared-range-controls': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml',
 }
 
 
@@ -72,6 +73,8 @@ def create_custom(extension_root, launcher, state='Normal'):
         validate_state(state, MESSAGE_STATES)
     elif identifier in ACTION_IDS:
         validate_state(state, ACTION_STATES)
+    elif identifier == 'ui-gallery-shared-range-controls':
+        validate_state(state, ('Normal',))
     else:
         validate_state(state)
     path = source_path(extension_root, SOURCES[identifier])

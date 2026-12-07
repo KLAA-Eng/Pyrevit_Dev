@@ -607,6 +607,10 @@
     <!--  ======================================================================  -->
     <!--  Implicit styles: Default compact controls in shared-shell windows.  -->
     <!--  ======================================================================  -->
+    <!--  Horizontal range input and progress feedback.  -->
+    <Style x:Key="klcSlider" BasedOn="{StaticResource klcFdnSlider}" TargetType="Slider" />
+    <Style x:Key="klcProgressBar" BasedOn="{StaticResource klcFdnProgressBar}" TargetType="ProgressBar" />
+
     <!--  Implicit styles: a bare TextBox, ComboBox or CheckBox in a shared-shell window takes the compact roles above  -->
 
     <!--  Implicit TextBox: Applies the shared default style.  -->

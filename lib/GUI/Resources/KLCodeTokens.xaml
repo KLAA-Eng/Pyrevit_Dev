@@ -76,6 +76,9 @@
     <!--  ======================================================================  -->
     <!--  Hairline and radii.  -->
     <Thickness x:Key="klcBorderHairline">1</Thickness>
+    <CornerRadius x:Key="klcSliderTrackRadius">2</CornerRadius>
+    <CornerRadius x:Key="klcProgressBarFillRadius">3</CornerRadius>
+
     <CornerRadius x:Key="klcRadCheck">4</CornerRadius>
     <CornerRadius x:Key="klcScrollThumbRadius">4</CornerRadius>
     <CornerRadius x:Key="klcRadTextBox">8</CornerRadius>
@@ -100,6 +103,10 @@
     <Thickness x:Key="klcHeadFootMargin">4,0,4,0</Thickness>
     <!--  Note to self: Consider merging with klcBodyMargin, would reduce footer to 20, and make the klcBodyMargin 16  -->
     <Thickness x:Key="klcMarginFloatingWindow">16</Thickness>
+
+    <!--  Keep the slider rail aligned with the center of the thumb at each limit.  -->
+    <Thickness x:Key="klcSliderFocusInset">4,0</Thickness>
+    <Thickness x:Key="klcSliderTrackInset">8,0</Thickness>
 
     <!--  Gaps between parts: Margins for collapsible or code-stacked parts  -->
     <Thickness x:Key="klcStackGapVertSmall">0,4,0,0</Thickness>
@@ -134,6 +141,13 @@
     <sys:Double x:Key="KlaDropDownMaxHeight">240</sys:Double>
     <sys:Double x:Key="klcButtonWidth">104</sys:Double>
     <sys:Double x:Key="klcDoubleButtonWidth">216</sys:Double>
+
+    <!--  Slider and progress geometry.  -->
+    <sys:Double x:Key="klcSliderThumbStroke">1</sys:Double>
+    <sys:Double x:Key="klcSliderTrackHeight">4</sys:Double>
+    <sys:Double x:Key="klcProgressBarHeight">8</sys:Double>
+    <sys:Double x:Key="klcSliderThumbSize">16</sys:Double>
+    <sys:Double x:Key="klcProgressBarGlowWidth">48</sys:Double>
 
     <!--  Switch track and thumb  -->
     <sys:Double x:Key="klcSwitchThumbSize">12</sys:Double>

@@ -164,6 +164,38 @@ public sealed class DesignSystemResourceContractTests
     }
 
     [TestMethod]
+    [DataRow("klcSlider", "Slider", "klcFdnSlider")]
+    [DataRow("klcProgressBar", "ProgressBar", "klcFdnProgressBar")]
+    public void SharedRangeControls_ExposeOptInNativeComponentStyles(
+        string publicKey, string targetType, string foundationKey)
+    {
+        XDocument components = LoadXaml("lib/GUI/Resources/KLCodeComponents.xaml");
+        XDocument foundation = LoadXaml("lib/GUI/Resources/KLCodeFoundation.xaml");
+        XElement[] componentStyles = components.Root!.Elements(Presentation + "Style").ToArray();
+        XElement[] foundationStyles = foundation.Root!.Elements(Presentation + "Style").ToArray();
+
+        XElement? component = componentStyles.SingleOrDefault(style => (string?)style.Attribute(Xaml + "Key") == publicKey);
+        Assert.IsNotNull(component, "Missing public Components style " + publicKey);
+        Assert.AreEqual(targetType, (string?)component.Attribute("TargetType"));
+        Assert.AreEqual("{StaticResource " + foundationKey + "}", (string?)component.Attribute("BasedOn"));
+        Assert.AreEqual(0, component.Descendants(Presentation + "ControlTemplate").Count());
+
+        XElement? baseStyle = foundationStyles.SingleOrDefault(style => (string?)style.Attribute(Xaml + "Key") == foundationKey);
+        Assert.IsNotNull(baseStyle, "Missing Foundation style " + foundationKey);
+        Assert.AreEqual(targetType, (string?)baseStyle.Attribute("TargetType"));
+        Assert.IsTrue(baseStyle.Descendants(Presentation + "ControlTemplate").Any(template =>
+            (string?)template.Attribute("TargetType") == targetType));
+        Assert.IsTrue(baseStyle.Descendants().All(element => element.Name.Namespace == Presentation),
+            publicKey + " must use native WPF types.");
+
+        Assert.IsFalse(componentStyles.Concat(foundationStyles).Any(style =>
+            style.Attribute(Xaml + "Key") == null &&
+            (string?)style.Attribute("TargetType") is string type &&
+            (type == targetType || type == "{x:Type " + targetType + "}")),
+            publicKey + " must remain opt-in.");
+    }
+
+    [TestMethod]
     public void CompiledAdapter_AliasesSharedControlsAndLinksTheCanonicalSourceFiles()
     {
         XDocument controls = LoadXaml("src/KLCode.Wpf/Resources/KLCodeControls.xaml");

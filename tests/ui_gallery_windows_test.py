@@ -116,6 +116,29 @@ class GalleryWindowTests(unittest.TestCase):
         self.assertTrue(windows.supports('dialog-selection'))
         self.assertFalse(windows.supports('dialog-unreviewed'))
 
+    def test_shared_range_controls_open_only_the_reviewed_smoke_window(self):
+        from ui_gallery.registry import gallery_entries, matching_entries
+
+        matches = matching_entries(gallery_entries(ROOT, {}), 'Shared Slider and ProgressBar')
+        self.assertEqual(1, len(matches))
+        entry = matches[0]
+        self.assertEqual('ui-gallery-shared-range-controls', entry['id'])
+        self.assertTrue(entry['can_launch'])
+        self.assertEqual(['Normal'], entry['states'])
+        self.assertEqual(windows.source_path(ROOT, windows.SOURCES[entry['id']]), entry['source_path'])
+
+        with self.assertRaises(ValueError):
+            windows.create_custom(ROOT, entry, 'Disabled')
+
+        alerts = []
+        with patch.dict(sys.modules, host_modules(alerts)):
+            window = windows.create_custom(ROOT, dict(entry, relative_path='unreviewed.xaml'))
+        self.assertTrue(hasattr(window, '_kla_chrome'))
+        self.assertTrue(hasattr(window, 'preview_scale'))
+        self.assertTrue(hasattr(window, 'sheet_progress'))
+        self.assertTrue(hasattr(window, 'reference_progress'))
+        self.assertEqual([], alerts)
+
     def test_family_launch_returns_shared_result_for_resolved_selection(self):
         entry = dict(id='dialog-selection', title='Selection', variants=[
             dict(id='dialog-list-single', label='List Single')])
@@ -213,6 +236,9 @@ class GalleryWindowTests(unittest.TestCase):
         alerts = []
         with patch.dict(sys.modules, host_modules(alerts)):
             for identifier, relative in windows.SOURCES.items():
+                if identifier == 'ui-gallery-shared-range-controls':
+                    # The dedicated test covers this Normal-only preview.
+                    continue
                 # The new reusable dialogs run in the real IronPython/WPF probe;
                 # this older control fake models the legacy Gallery adapters only.
                 if identifier in windows.DIALOG_FILES or identifier in windows.TOOL_RENAME_DIALOGS:

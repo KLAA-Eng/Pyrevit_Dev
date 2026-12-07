@@ -12,6 +12,12 @@
 
   <ItemGroup>
     <PackageReference Include="ModernWpfUI" Version="1.0.0-rc.1" />
+    <EmbeddedResource Include="SheetReviewWindow.xaml"
+                      LogicalName="KLCode.Wpf.GalleryPilot.SheetReviewWindow.xaml" />
+    <EmbeddedResource Include="NumberBoxWindow.xaml"
+                      LogicalName="KLCode.Wpf.GalleryPilot.NumberBoxWindow.xaml" />
+    <EmbeddedResource Include="InfoBarWindow.xaml"
+                      LogicalName="KLCode.Wpf.GalleryPilot.InfoBarWindow.xaml" />
     <Page Include="../../lib/GUI/Resources/KLCodeTokens.xaml"
           Link="Resources/KLCodeTokens.xaml" />
   </ItemGroup>

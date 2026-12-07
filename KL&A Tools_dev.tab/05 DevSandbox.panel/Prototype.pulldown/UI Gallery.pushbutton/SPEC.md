@@ -8,7 +8,7 @@
 | Status/origin | Prototype; KL&A custom tool. |
 | Main delivery | Unreleased |
 | Path aliases | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton`; `KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototypes.pulldown/UI Gallery.pushbutton` |
-| Version inputs | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/bundle.yaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/script.py`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml`; `lib/ui_gallery/`; `lib/GUI/_templates/`; `lib/GUI/dialogs/`; `lib/GUI/Resources/KLCodeFoundation.xaml`; `lib/GUI/Resources/KLCodeTokens.xaml`; `lib/GUI/Resources/KLCodeComponents.xaml`; `lib/GUI/window_chrome.py`; `lib/GUI/window_metadata.py`; `src/KLCode.Wpf.GalleryPilot/` |
+| Version inputs | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/bundle.yaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/script.py`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml`; `lib/ui_gallery/`; `lib/GUI/_templates/`; `lib/GUI/dialogs/`; `lib/GUI/Resources/KLCodeFoundation.xaml`; `lib/GUI/Resources/KLCodeTokens.xaml`; `lib/GUI/Resources/KLCodeComponents.xaml`; `lib/GUI/window_chrome.py`; `lib/GUI/window_metadata.py`; `src/KLCode.Wpf.GalleryPilot/` |
 
 ## Tool version history
 
@@ -93,7 +93,7 @@ still use fictional data and do not adopt the dialogs in production tools.
 Provide a visual review workspace for standalone windows used by this extension.
 The owner approved this scope on 10.27.2026: interactive state previews, explicit
 origin labels, and calling-tool lists, with production GUI fixes deferred.
-Docked panels, overlays, progress bars, and balloon notifications are excluded.
+Docked panels, host progress overlays, and balloon notifications are excluded.
 
 The task authority is the [Gallery coverage plan](<../../../../docs/plans/ui-gallery-coverage.md>).
 The [verification record](<../../../../docs/knowledge/reviews/design-system/2026-10-27-ui-gallery-verification.md>)
@@ -110,6 +110,27 @@ Build `ModernWpfGalleryPilot.sln` in Debug in the sibling KLCodeWPF checkout.
 The solution compiles the shared window for .NET Framework 4.8 and .NET 8.
 F5 opens that window, and the Revit Gallery loads the matching Debug output
 from this extension checkout.
+
+## Shared Slider and ProgressBar smoke check
+
+In **DevSandbox → Prototypes → UI Gallery**, search for **Shared Slider and
+ProgressBar**, use **Normal**, and choose **Open preview**. The dedicated
+fixture uses the normal shared window loader and the opt-in `klcSlider` and
+`klcProgressBar` styles from the extension.
+
+- Tab to the Slider and check the focus ring. Drag it and use the arrow keys.
+  Confirm five-point steps, a matching percentage readout, and bounds of
+  50% and 150%.
+- Confirm the determinate bar shows 17 of 40 fictional sheets with a matching
+  fill. Check that the indeterminate indicator moves while its
+  unknown-duration status remains readable.
+- Close the preview and confirm focus returns to the Gallery. Record the
+  Revit version and build, pyRevit version, each control's result, and any
+  defects in the [adoption task ledger](../../../../docs/plans/modernwpf-component-adoption-tasks.md#task-7).
+
+The scale and sheet counts are fictional. Slider changes stay in the preview
+window. The shared close and navigation handlers use the existing Gallery
+behavior.
 
 ## Behavior and GUI
 
@@ -156,7 +177,7 @@ so they may show the marker more than once. The same marked data seeds the
 KLCode Python Window Studio designer samples.
 Standard custom states are Normal, Empty, Error, Disabled, and Long content;
 the shared Message dialog additionally offers Warning and Success.
-The static fixture and Gallery shell offer Normal only. Controls support
+The static fixture, shared range-control smoke window, and Gallery shell offer Normal only. Controls support
 filtering/checking, sample rename validation/results, duplicate options, numeric
 validation, and local outcomes as applicable. No production command is invoked.
 
