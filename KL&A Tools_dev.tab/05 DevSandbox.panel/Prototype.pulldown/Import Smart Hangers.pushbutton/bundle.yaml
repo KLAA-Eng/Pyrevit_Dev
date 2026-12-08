@@ -1,0 +1,22 @@
+title:
+  en_us: "Import Smart\nHangers"
+tooltip:
+  en_us: |-
+    Version: v0.0
+    Date: 12.08.2026
+    Status: Unreleased
+    _____________________________________________________________________
+    Description:
+    Prototype: imports the hanger schedule workbook (sheet "RVT_out") into the Hangers_Clever_KLAA smart hanger family, replacing the "Smart hanger Import" Dynamo script. Each row's Mark becomes a family type duplicated from H_Dummy; every column fills the type parameter of the same name. Existing types in the sheet are updated, placed types not in the sheet are kept, and unplaced types not in the sheet can be deleted. No Excel installation is needed.
+    _____________________________________________________________________
+    How-to:
+    - Load the Hangers_Clever_KLAA family with an "H_Dummy" type and the Hanger Key schedule.
+    - Run the command and pick the hanger schedule workbook (the dialog opens in the last folder used).
+    - Review the counts and choose Apply, Apply without deleting or Cancel.
+    - Place hangers on plan; rerun after the workbook changes.
+    _____________________________________________________________________
+    Last update:
+    - [12.08.2026] - v0.0 (Unreleased): First DevSandbox port of the Smart hanger Import Dynamo script.
+author: KL&A
+engine:
+  clean: true
