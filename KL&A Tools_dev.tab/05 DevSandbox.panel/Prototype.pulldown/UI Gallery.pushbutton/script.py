@@ -53,6 +53,7 @@ class GalleryRow(object):
         self.Entry = entry
         self.Title = entry['title']
         self.Origin = entry['origin']
+        self.ViewCategory = entry['category']
         self.PreviewStatus = entry['preview_status']
         self.VariantLabels = entry['variant_labels']
         self.Description = entry['description']

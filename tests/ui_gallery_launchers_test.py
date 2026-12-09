@@ -88,13 +88,8 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertEqual('Compiled Revit host required',
                          by_id['kla-family-studio']['sample_data_label'])
 
-    def test_sheet_review_is_a_launchable_seeded_preview(self):
-        row = launcher_by_id('kla-sheet-review-preview')
-        self.assertIsNotNone(row)
-        self.assertTrue(row['can_launch'])
-        self.assertTrue(row['uses_seed_data'])
-        self.assertEqual('src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml',
-                         row['relative_path'])
+    def test_sheet_review_has_no_registered_launcher(self):
+        self.assertIsNone(launcher_by_id('kla-sheet-review-preview'))
 
     def test_all_repository_window_xaml_files_are_accounted_for(self):
         launchers = gallery_entries(PROJECT_ROOT, {})
@@ -111,7 +106,9 @@ class UiGalleryLaunchersTests(unittest.TestCase):
                     ('KL&A Tools_dev.tab/', 'KL&A Tools.tab/', 'lib/', 'src/')))
         )
 
-        self.assertEqual(sorted(window_paths), sorted(launcher_paths))
+        standalone_pilot = 'src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml'
+        self.assertIn(standalone_pilot, window_paths)
+        self.assertEqual(sorted(window_paths - {standalone_pilot}), sorted(launcher_paths))
 
     def test_non_window_xaml_files_stay_catalog_only(self):
         entries = catalog_xaml_sources(PROJECT_ROOT)

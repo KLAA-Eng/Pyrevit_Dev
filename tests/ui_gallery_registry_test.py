@@ -59,13 +59,11 @@ class GalleryRegistryTests(unittest.TestCase):
         self.assertEqual('Revit/Windows native', rows['pyrevit-alert']['origin'])
         self.assertEqual('Revit/Windows native', rows['pyrevit-pick-file']['origin'])
 
-    def test_sheet_review_exposes_only_the_normal_state(self):
+    def test_sheet_review_is_absent_from_the_catalog(self):
         rows = gallery_entries(ROOT, {})
-        row = next(item for item in rows if item['id'] == 'kla-sheet-review-preview')
-        self.assertEqual('Repository custom', row['origin'])
-        self.assertEqual(['Normal'], row['states'])
-        self.assertTrue(row['can_launch'])
-        self.assertTrue(os.path.isfile(row['source_path']))
+        self.assertNotIn('kla-sheet-review-preview', [row['id'] for row in rows])
+        self.assertNotIn('src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml',
+                         [row['relative_path'] for row in rows])
 
     def test_future_windows_keep_reviewed_adapters_after_relocation(self):
         rows = gallery_entries(ROOT, {})

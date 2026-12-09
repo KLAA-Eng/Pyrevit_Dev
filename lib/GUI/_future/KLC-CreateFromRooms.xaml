@@ -14,7 +14,7 @@
         <ItemsControl x:Name="window_body" Style="{StaticResource klcFilteredCheckList}">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{StaticResource klcBodySpaceLarge}" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>

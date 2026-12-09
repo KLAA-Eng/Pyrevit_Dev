@@ -968,8 +968,8 @@
                                 <Track.Thumb>
                                     <Thumb Width="{StaticResource klcSliderThumbSize}"
                                            Height="{StaticResource klcSliderThumbSize}" Focusable="False"
-                                           Background="{StaticResource KlaAccentHoverBrush}"
-                                           BorderBrush="{StaticResource klcSuccessColor}">
+                                           Background="{StaticResource klcColorGreen}"
+                                           BorderBrush="{StaticResource klcColorGreen}">
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
                                                 <Ellipse Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}"
@@ -999,7 +999,7 @@
         <Setter Property="Height" Value="{StaticResource klcProgressBarHeight}" />
         <Setter Property="Background" Value="{StaticResource KlaComponentSurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource KlaComponentBorderBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource klcSuccessColor}" />
+        <Setter Property="Foreground" Value="{StaticResource klcColorGreen}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">

@@ -12,6 +12,7 @@ from .variants import variant_labels
 ORIGINS = ('Repository custom', 'pyRevit built-in', 'Revit/Windows native')
 STATES = ('Normal', 'Empty', 'Error', 'Disabled', 'Long content')
 _OVERLAYS = set(('pyrevit-warning-bar', 'pyrevit-show-balloon', 'pyrevit-progress-bar'))
+_STANDALONE_PILOT_SOURCE = 'src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml'
 _NATIVE = set(('pyrevit-alert', 'pyrevit-ask-for-color', 'pyrevit-pick-file',
                'pyrevit-pick-folder', 'native-revit-task-dialog', 'native-open-file'))
 _LISTS = set(('pyrevit-select-list', 'pyrevit-select-list-single',
@@ -97,7 +98,7 @@ def _prepare(row, extension_root):
         row['sample_data_label'] = 'Native picker; selection discarded'
     elif identity in ('pyrevit-ask-for-string', 'pyrevit-command-switch', 'native-revit-task-dialog', 'pyrevit-alert'):
         row['states'] = ['Normal', 'Error', 'Long content']
-    elif identity in ('ui-gallery', 'ui-gallery-preview-fixture', 'kla-sheet-review-preview',
+    elif identity in ('ui-gallery', 'ui-gallery-preview-fixture',
                       'ui-gallery-shared-range-controls'):
         row['states'] = ['Normal']
     if compiled:
@@ -123,7 +124,7 @@ def gallery_entries(extension_root, caller_index=None):
     known = set(canonical_path(row.get('relative_path', '')) for row in rows)
     for source in catalog_xaml_sources(extension_root):
         path = canonical_path(source['relative_path'])
-        if source['root_kind'] != 'Window' or path in known:
+        if source['root_kind'] != 'Window' or path in known or path == _STANDALONE_PILOT_SOURCE:
             continue
         row = dict(id='source:' + path, category='Discovered window', relative_path=path,
                    title=source['title'] or os.path.basename(path), called_by=path,

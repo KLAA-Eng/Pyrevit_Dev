@@ -27,6 +27,7 @@
                             <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" TextWrapping="Wrap"/>
                         </DataTemplate></DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="View Category" Binding="{Binding ViewCategory}" Width="135"/>
                     <DataGridTemplateColumn Header="Variant" SortMemberPath="VariantLabels" Width="*" MinWidth="160">
                         <DataGridTemplateColumn.CellTemplate><DataTemplate>
                             <TextBlock Text="{Binding VariantLabels}" ToolTip="{Binding VariantLabels}" TextWrapping="Wrap"/>

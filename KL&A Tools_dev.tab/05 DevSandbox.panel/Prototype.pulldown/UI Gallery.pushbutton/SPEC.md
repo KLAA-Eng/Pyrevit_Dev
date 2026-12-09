@@ -99,18 +99,6 @@ The task authority is the [Gallery coverage plan](<../../../../docs/plans/ui-gal
 The [verification record](<../../../../docs/knowledge/reviews/design-system/2026-10-27-ui-gallery-verification.md>)
 owns dated validation evidence and limitations.
 
-## Sheet Review pilot
-
-Select **Sheet review (read-only)** and choose **Open Selected Window**.
-The Normal preview shows four fictional sheets and a ModernWPF InfoBar using
-the KLCode design tokens. The preview uses no active document or Revit
-transaction.
-
-Build `ModernWpfGalleryPilot.sln` in Debug in the sibling KLCodeWPF checkout.
-The solution compiles the shared window for .NET Framework 4.8 and .NET 8.
-F5 opens that window, and the Revit Gallery loads the matching Debug output
-from this extension checkout.
-
 ## Shared Slider and ProgressBar smoke check
 
 In **DevSandbox → Prototypes → UI Gallery**, search for **Shared Slider and
@@ -134,7 +122,7 @@ behavior.
 
 ## Behavior and GUI
 
-Search by window name, variant label, source path, tool name, or calling-tool path. Filter by:
+Search by window name, view category, variant label, source path, tool name, or calling-tool path. Filter by:
 
 - Repository custom: windows supplied by this repository, including imported
   legacy forms and compiled WPF windows; this label does not assert authorship.
@@ -152,7 +140,9 @@ The legacy sheet/view rename forms were removed on 10.28.2026 at the owner's
 request. Their Gallery entries and unused sheet wrapper were removed too.
 The active Core rename commands retain their own command-local `Script.xaml`.
 
-The table includes a **Callers** column showing the number of calling tools.
+The sortable **View Category** column shows the catalog grouping, such as
+**Shared dialog**, **KL&A custom**, or **Template**. **Callers** shows the
+number of calling tools.
 Click its header to sort by count. Window names and variant labels can wrap.
 Columns can be resized, and the table scrolls horizontally when needed.
 

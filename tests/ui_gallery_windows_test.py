@@ -157,15 +157,11 @@ class GalleryWindowTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     windows.create_custom(ROOT, {'id': identity}, state)
 
-    def test_sheet_review_launches_its_compiled_preview_with_the_gallery_owner(self):
-        owner = object()
+    def test_sheet_review_is_rejected_by_the_gallery_dispatcher(self):
         launcher = {'id': 'kla-sheet-review-preview'}
-        with patch('ui_gallery.sheet_review.show_sheet_review') as show:
-            self.assertEqual('Sheet Review preview closed.',
-                             windows.launch_custom(ROOT, launcher, 'Normal', owner))
-            with self.assertRaises(ValueError):
-                windows.launch_custom(ROOT, launcher, 'Error', owner)
-        show.assert_called_once_with(ROOT, owner)
+        with self.assertRaises(ValueError) as caught:
+            windows.launch_custom(ROOT, launcher)
+        self.assertIn('No reviewed custom preview adapter', str(caught.exception))
 
     def test_compiled_windows_fail_before_loading_any_host_modules(self):
         for identifier in windows.DEFERRED_IDS:
