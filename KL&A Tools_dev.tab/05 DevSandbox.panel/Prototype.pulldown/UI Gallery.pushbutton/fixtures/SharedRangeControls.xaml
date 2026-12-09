@@ -1,11 +1,23 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Shared Slider and ProgressBar" Width="440" Height="350" MinWidth="340" MinHeight="300"
+        Title="Shared NumberBox, Slider and ProgressBar" Width="440" Height="430" MinWidth="340" MinHeight="300"
         WindowStartupLocation="CenterOwner" Style="{StaticResource klcWindow}">
     <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
         <ScrollViewer x:Name="window_body" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled" Focusable="False">
             <StackPanel>
+                <Label Content="_NumberBox scale (50% to 150%)" Target="{Binding ElementName=number_box}"
+                       Padding="0" Foreground="{StaticResource klcTextColor}"
+                       Margin="{StaticResource klcStackGapBelow}" />
+                <StackPanel Orientation="Horizontal" Margin="{StaticResource klcStackGapBelow}">
+                    <TextBox x:Name="number_box" Width="96" Text="100%" Style="{StaticResource klcNumberBox}"
+                             Margin="{StaticResource klcStackGapHoriz}" />
+                    <Button x:Name="decrease_number" Content="−" AutomationProperties.Name="Decrease NumberBox scale"
+                            Style="{StaticResource klcButtonSec}" Width="28" MinWidth="0" Padding="0"
+                            Margin="{StaticResource klcStackGapHoriz}" />
+                    <Button x:Name="increase_number" Content="+" AutomationProperties.Name="Increase NumberBox scale"
+                            Style="{StaticResource klcButtonSec}" Width="28" MinWidth="0" Padding="0" />
+                </StackPanel>
                 <DockPanel>
                     <TextBlock x:Name="scale_value" DockPanel.Dock="Right" FontWeight="SemiBold"
                                Margin="{StaticResource klcStackGapHoriz}"

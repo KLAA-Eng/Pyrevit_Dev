@@ -13,9 +13,18 @@ sys.path.insert(0, os.path.join(ROOT, 'lib'))
 from ui_gallery import windows
 
 
+class Event(object):
+    def __iadd__(self, handler):
+        return self
+
+
 class Control(object):
     def __init__(self):
         self.Text = ''
+        self.PreviewKeyDown = Event()
+        self.LostKeyboardFocus = Event()
+        self.Click = Event()
+        self.IsReadOnly = False
         self.Content = ''
         self.ItemsSource = []
         self.Children = []
@@ -119,7 +128,7 @@ class GalleryWindowTests(unittest.TestCase):
     def test_shared_range_controls_open_only_the_reviewed_smoke_window(self):
         from ui_gallery.registry import gallery_entries, matching_entries
 
-        matches = matching_entries(gallery_entries(ROOT, {}), 'Shared Slider and ProgressBar')
+        matches = matching_entries(gallery_entries(ROOT, {}), 'Shared NumberBox, Slider and ProgressBar')
         self.assertEqual(1, len(matches))
         entry = matches[0]
         self.assertEqual('ui-gallery-shared-range-controls', entry['id'])
@@ -134,6 +143,7 @@ class GalleryWindowTests(unittest.TestCase):
         with patch.dict(sys.modules, host_modules(alerts)):
             window = windows.create_custom(ROOT, dict(entry, relative_path='unreviewed.xaml'))
         self.assertTrue(hasattr(window, '_kla_chrome'))
+        self.assertEqual('100%', window.number_box.Text)
         self.assertTrue(hasattr(window, 'preview_scale'))
         self.assertTrue(hasattr(window, 'sheet_progress'))
         self.assertTrue(hasattr(window, 'reference_progress'))

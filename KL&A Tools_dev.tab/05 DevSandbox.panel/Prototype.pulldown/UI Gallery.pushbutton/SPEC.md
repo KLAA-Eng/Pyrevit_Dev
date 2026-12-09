@@ -8,7 +8,7 @@
 | Status/origin | Prototype; KL&A custom tool. |
 | Main delivery | Unreleased |
 | Path aliases | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton`; `KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototypes.pulldown/UI Gallery.pushbutton` |
-| Version inputs | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/bundle.yaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/script.py`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml`; `lib/ui_gallery/`; `lib/GUI/_templates/`; `lib/GUI/dialogs/`; `lib/GUI/Resources/KLCodeFoundation.xaml`; `lib/GUI/Resources/KLCodeTokens.xaml`; `lib/GUI/Resources/KLCodeComponents.xaml`; `lib/GUI/window_chrome.py`; `lib/GUI/window_metadata.py`; `src/KLCode.Wpf.GalleryPilot/` |
+| Version inputs | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/bundle.yaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/script.py`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml`; `lib/ui_gallery/`; `lib/GUI/_templates/`; `lib/GUI/dialogs/`; `lib/GUI/Resources/KLCodeFoundation.xaml`; `lib/GUI/Resources/KLCodeTokens.xaml`; `lib/GUI/Resources/KLCodeComponents.xaml`; `lib/GUI/window_chrome.py`; `lib/GUI/window_metadata.py`; `lib/GUI/number_box.py` |
 
 ## Tool version history
 
@@ -99,12 +99,17 @@ The task authority is the [Gallery coverage plan](<../../../../docs/plans/ui-gal
 The [verification record](<../../../../docs/knowledge/reviews/design-system/2026-10-27-ui-gallery-verification.md>)
 owns dated validation evidence and limitations.
 
-## Shared Slider and ProgressBar smoke check
+## Shared NumberBox, Slider and ProgressBar smoke check
 
-In **DevSandbox → Prototypes → UI Gallery**, search for **Shared Slider and
-ProgressBar**, use **Normal**, and choose **Open preview**. The dedicated
-fixture uses the normal shared window loader and the opt-in `klcSlider` and
-`klcProgressBar` styles from the extension.
+In **DevSandbox → Prototypes → UI Gallery**, search for **Shared NumberBox,
+Slider and ProgressBar**, use **Normal**, and choose **Open preview**. The
+fixture uses the shared window loader, the `klcNumberBox`, `klcSlider`, and
+`klcProgressBar` styles, and the shared NumberBox Python helper.
+
+- Type `113` or `113%` into NumberBox and press Enter. Try both step buttons and
+  the Up and Down keys. Confirm invalid input restores the previous value,
+  an out-of-range number clamps to the nearest bound, and clearing the field
+  and tabbing away leaves it empty.
 
 - Tab to the Slider and check the focus ring. Drag it and use the arrow keys.
   Confirm five-point steps, a matching percentage readout, and bounds of
@@ -116,8 +121,7 @@ fixture uses the normal shared window loader and the opt-in `klcSlider` and
   Revit version and build, pyRevit version, each control's result, and any
   defects in the [adoption task ledger](../../../../docs/plans/modernwpf-component-adoption-tasks.md#task-7).
 
-The scale and sheet counts are fictional. Slider changes stay in the preview
-window. The shared close and navigation handlers use the existing Gallery
+The scale and sheet counts are fictional. Input changes stay in the preview window. The shared close and navigation handlers use the existing Gallery
 behavior.
 
 ## Behavior and GUI

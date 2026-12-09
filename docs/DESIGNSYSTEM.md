@@ -305,17 +305,46 @@ their role is visible. The grid is read-only; editable tables require a separate
 interaction design. Native ListBoxItem hover/selection remains a blue WPF
 exception; highlighting and checking are distinct states.
 
-### Range input and progress feedback
+### Numeric entry, range input and progress feedback
 
-Use these opt-in styles for horizontal controls in Studio, pyRevit windows that
-load the shared loose XAML, and compiled KLCode.Wpf windows targeting net48 or
-net8.0-windows. The [adoption ledger](plans/modernwpf-component-adoption-tasks.md)
-records host verification.
+The Foundation styles define the presentation of native WPF controls. Use the
+public Components styles in Studio and pyRevit windows that load the shared
+loose XAML. The same styles are available to compiled KLCode.Wpf windows targeting
+net48 or net8.0-windows. The [adoption ledger](plans/modernwpf-component-adoption-tasks.md)
+records the Slider and ProgressBar host checks.
 
-| Components style | WPF control | Intended role |
-| --- | --- | --- |
-| `klcSlider` | `Slider` | Continuous or stepped input over a range, with a visible keyboard focus ring. The caller supplies the range, snapping, and value readout. |
-| `klcProgressBar` | `ProgressBar` | An 8-unit progress indicator for measurable work or work of unknown duration. Pair it with visible status text. |
+| Components style | Foundation style | WPF control | Intended role |
+| --- | --- | --- | --- |
+| `klcNumberBox` | `klcFdnNumberBox` | `TextBox` | Direct entry of a numeric value. The Foundation style reuses the standard input template with right-aligned text. |
+| `klcSlider` | `klcFdnSlider` | `Slider` | Continuous or stepped input over a range, with a visible keyboard focus ring. The caller supplies the range, snapping, and value readout. |
+| `klcProgressBar` | `klcFdnProgressBar` | `ProgressBar` | An 8-unit progress indicator for measurable work or work of unknown duration. Pair it with visible status text. |
+
+For NumberBox in pyRevit, attach `GUI.number_box.NumberBox` after loading the
+window. The style supplies the appearance. The Python helper commits on Enter
+or when focus leaves, clamps valid numbers to the supplied bounds, and restores
+the previous value on invalid input. Up and Down apply one step. An empty field
+commits as `None`, and the first step from empty starts at the lower bound. Use
+a decimal point for fractional input. An optional suffix such as `%` appears in
+the field and is accepted on input. Call `commit()` when accepting a dialog to
+retrieve the current edit. Connect optional step buttons to `step_by(-1)` and
+`step_by(1)`. Compiled callers provide their own input behavior.
+
+```xml
+<Label Content="_Scale (50% to 150%)" Target="{Binding ElementName=scale_input}" />
+<TextBox x:Name="scale_input" Style="{StaticResource klcNumberBox}" />
+```
+
+```python
+from GUI.number_box import NumberBox
+
+window.scale = NumberBox(window.scale_input, minimum=50, maximum=150,
+                         step=1, value=100, suffix='%')
+```
+
+Try all three in **Studio → Components → Inputs and choices → Shared Range
+Controls** or in **Revit → DevSandbox → Prototypes → UI Gallery** by searching
+for **Shared NumberBox, Slider and ProgressBar**. Both galleries use the
+[shared range-controls fixture](<../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml>).
 
 ```xml
 <Label Content="Preview scale (%)" Target="{Binding ElementName=PreviewScale}" />

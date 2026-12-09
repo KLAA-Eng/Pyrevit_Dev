@@ -13,7 +13,8 @@ import types
 import wpf
 from System import Uri, Action
 from System.Windows.Threading import Dispatcher, DispatcherFrame, DispatcherPriority
-from System.Windows import Window, Size, Rect
+from System.Windows import Window, Size, Rect, RoutedEventArgs
+from System.Windows.Controls import Button
 from System.Windows.Media import PixelFormats, VisualTreeHelper
 from System.Windows.Media.Imaging import RenderTargetBitmap, PngBitmapEncoder, BitmapFrame
 from System.IO import FileStream, FileMode
@@ -113,7 +114,7 @@ gallery.EntriesGrid.SelectedItem = next(row for row in gallery.EntriesGrid.Items
 assert gallery.VariantSelector.SelectedItem.Label == 'Full Content'
 assert gallery.StateSelector.SelectedItem == 'Warning'
 assert [column.Header for column in gallery.EntriesGrid.Columns] == [
-    'Origin', 'Window', 'Variant', 'Preview', 'Callers']
+    'Origin', 'Window', 'View Category', 'Variant', 'Preview', 'Callers']
 caller_column = next(column for column in gallery.EntriesGrid.Columns if column.Header == 'Callers')
 gallery.Content.Measure(Size(gallery.Width, gallery.Height))
 gallery.Content.Arrange(Rect(0, 0, gallery.Width, gallery.Height))
@@ -220,6 +221,24 @@ for entry in adapter_entries:
     for state in entry['states']:
         window = create_custom(repo_root, entry, state)
         count += 1
+        if entry['id'] == 'ui-gallery-shared-range-controls':
+            field = window.number_box
+            number_box = window._number_box
+            assert field.Text == '100%'
+            field.Text = '113%'
+            assert number_box.commit() == 113
+            window.increase_number.RaiseEvent(RoutedEventArgs(Button.ClickEvent))
+            assert field.Text == '114%'
+            window.decrease_number.RaiseEvent(RoutedEventArgs(Button.ClickEvent))
+            assert field.Text == '113%'
+            field.Text = 'invalid'
+            assert number_box.commit() == 113 and field.Text == '113%'
+            field.Text = '1000'
+            assert number_box.commit() == 150 and field.Text == '150%'
+            field.Text = '1'
+            assert number_box.commit() == 50 and field.Text == '50%'
+            field.Text = ''
+            assert number_box.commit() is None and field.Text == ''
         if hasattr(window, 'main_ListBox'):
             window.button_select_all(None, None)
             window.button_select_none(None, None)

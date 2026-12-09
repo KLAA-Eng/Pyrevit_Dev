@@ -301,6 +301,17 @@ def _window_type():
                 self.content_host.Content = PreviewRecallContent(self)
             elif self.preview_id == 'kla-view-range':
                 self.DataContext = ViewRangeData(self.preview_state)
+            elif self.preview_id == 'ui-gallery-shared-range-controls':
+                from GUI.number_box import NumberBox
+                self._number_box = NumberBox(self.number_box, minimum=50, maximum=150, value=100, suffix='%')
+                self.decrease_number.Click += self._decrease_number
+                self.increase_number.Click += self._increase_number
+
+        def _decrease_number(self, sender, args):
+            self._number_box.step_by(-1)
+
+        def _increase_number(self, sender, args):
+            self._number_box.step_by(1)
 
         def _disable_body(self):
             if hasattr(self, 'window_body'):

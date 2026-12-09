@@ -607,7 +607,8 @@
     <!--  ======================================================================  -->
     <!--  Implicit styles: Default compact controls in shared-shell windows.  -->
     <!--  ======================================================================  -->
-    <!--  Horizontal range input and progress feedback.  -->
+    <!--  Numeric entry, horizontal range input and progress feedback.  -->
+    <Style x:Key="klcNumberBox" BasedOn="{StaticResource klcFdnNumberBox}" TargetType="TextBox" />
     <Style x:Key="klcSlider" BasedOn="{StaticResource klcFdnSlider}" TargetType="Slider" />
     <Style x:Key="klcProgressBar" BasedOn="{StaticResource klcFdnProgressBar}" TargetType="ProgressBar" />
 

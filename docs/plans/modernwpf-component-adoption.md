@@ -2,6 +2,11 @@
 
 Revision 2 · 2026-12-05 · Approved for task breakdown
 
+This plan records the original comparison. The pilot was later retired and
+NumberBox moved to the shared pyRevit controls. See the
+[design system](../DESIGNSYSTEM.md#numeric-entry-range-input-and-progress-feedback)
+for the current implementation.
+
 ## Outcome
 
 Expand the KLCode design system for pyRevit tools with selected ModernWPF
@@ -81,7 +86,7 @@ remain the record of that delivery.
 ## Source references
 
 - [KLCode design system](../DESIGNSYSTEM.md) · [Existing Studio Gallery plan](klcode-wpf-gallery-v1.md)
-- [Studio F5 and build instructions](../../../.dev.KLCodeWPF/README.md) · [Sheet Review pilot](../../src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml)
+- [Studio F5 and build instructions](../../../.dev.KLCodeWPF/README.md)
 - [Resource contract tests](../../src/KLCode.Wpf/Tests/KLCode.Wpf.Source.Tests/DesignSystemResourceContractTests.cs) · [Revit UI Gallery specification](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>)
 - [ModernWPF Slider](../../../ref.ModernWpf/ModernWpf.Gallery/Pages/WpfGallery/BasicInput/SliderPage.xaml) · [ProgressBar](../../../ref.ModernWpf/ModernWpf.Gallery/Pages/WpfGallery/StatusAndInfo/ProgressBarPage.xaml) · [NumberBox](../../../ref.ModernWpf/test/ModernWpfTestApp/NumberBoxPage.xaml) · [InfoBar](../../../ref.ModernWpf/ModernWpf.Controls/InfoBar/InfoBar.xaml)
 - [Stock ProgressBar source audit](../../../ref.ModernWpf/docs/stock-progressbar-wpf-fluent-source-audit.md) · [ModernWPF license](../../../ref.ModernWpf/LICENSE)

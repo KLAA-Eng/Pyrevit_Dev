@@ -59,11 +59,9 @@ class GalleryRegistryTests(unittest.TestCase):
         self.assertEqual('Revit/Windows native', rows['pyrevit-alert']['origin'])
         self.assertEqual('Revit/Windows native', rows['pyrevit-pick-file']['origin'])
 
-    def test_sheet_review_is_absent_from_the_catalog(self):
-        rows = gallery_entries(ROOT, {})
-        self.assertNotIn('kla-sheet-review-preview', [row['id'] for row in rows])
-        self.assertNotIn('src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml',
-                         [row['relative_path'] for row in rows])
+    def test_shared_number_box_is_searchable_in_the_catalog(self):
+        rows = matching_entries(gallery_entries(ROOT, {}), 'NumberBox')
+        self.assertEqual(['ui-gallery-shared-range-controls'], [row['id'] for row in rows])
 
     def test_future_windows_keep_reviewed_adapters_after_relocation(self):
         rows = gallery_entries(ROOT, {})

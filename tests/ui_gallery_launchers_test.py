@@ -106,9 +106,7 @@ class UiGalleryLaunchersTests(unittest.TestCase):
                     ('KL&A Tools_dev.tab/', 'KL&A Tools.tab/', 'lib/', 'src/')))
         )
 
-        standalone_pilot = 'src/KLCode.Wpf.GalleryPilot/SheetReviewWindow.xaml'
-        self.assertIn(standalone_pilot, window_paths)
-        self.assertEqual(sorted(window_paths - {standalone_pilot}), sorted(launcher_paths))
+        self.assertEqual(sorted(window_paths), sorted(launcher_paths))
 
     def test_non_window_xaml_files_stay_catalog_only(self):
         entries = catalog_xaml_sources(PROJECT_ROOT)

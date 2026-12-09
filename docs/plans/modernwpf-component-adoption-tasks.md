@@ -17,7 +17,6 @@ MSBuild.exe KLCodeWPF.sln /restore /p:Configuration=Debug /p:Platform=x64 /p:Ski
 From the extension checkout, run the applicable commands.
 
 ```powershell
-dotnet build src/KLCode.Wpf.GalleryPilot/KLCode.Wpf.GalleryPilot.csproj -c Debug
 dotnet test src/KLCode.Wpf/Tests/KLCode.Wpf.Source.Tests/KLCode.Wpf.Source.Tests.csproj --filter "FullyQualifiedName~DesignSystemResourceContractTests"
 dotnet build src/KLCode.Wpf/KLCode.Wpf.csproj -c Debug -f net48
 dotnet build src/KLCode.Wpf/KLCode.Wpf.csproj -c Debug -f net8.0-windows
@@ -179,6 +178,10 @@ embedded resource.
 NumberBox and InfoBar passed the owner F5 review and remain compiled
 Studio previews. The owner selected Slider and ProgressBar for promotion
 to opt-in shared styles under Tasks 5 and 6.
+
+The later pilot retirement supersedes the NumberBox disposition above. The
+[design system](../DESIGNSYSTEM.md#numeric-entry-range-input-and-progress-feedback)
+describes the shared native WPF implementation.
 
 **Build, recovery, and source evidence · 2026-12-05**
 

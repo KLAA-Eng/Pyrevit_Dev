@@ -323,10 +323,10 @@ _LAUNCHERS = (
     {
         'id': 'ui-gallery-shared-range-controls',
         'category': 'DevSandbox',
-        'title': 'Shared Slider and ProgressBar',
+        'title': 'Shared NumberBox, Slider and ProgressBar',
         'relative_path': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml',
         'called_by': 'UI Gallery shared style smoke check',
-        'description': 'Try a stepped Slider and both ProgressBar modes with fictional sheet-review values.',
+        'description': 'Try numeric entry, a stepped Slider, and both ProgressBar modes with fictional sheet-review values.',
         'uses_seed_data': False,
         'sample_data_label': 'Fictional values in XAML',
         'can_launch': True,
