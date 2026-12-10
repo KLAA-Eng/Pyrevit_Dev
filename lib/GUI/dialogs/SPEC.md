@@ -63,9 +63,10 @@ owns implementation status. The [API guide](README.md) owns usage examples.
   state never gates actions and is not persisted automatically.
   The caller may identify a default command/button. An unknown default raises
   an error when the dialog is built; a disabled default falls back to the first
-  enabled command, then the first standard button. Initial
-  keyboard focus follows that default. Tab/Shift+Tab navigate; Enter activates
-  the focused/default action. Space only toggles the checkbox and never
+  enabled command, then the first standard button. Initial keyboard focus is on
+  the dialog body. Tab and Shift+Tab move focus through the dialog. Enter activates
+  the focused action or, from the dialog body, the resolved default.
+  Space only toggles the checkbox and never
   activates command links or bottom buttons. Mouse clicks activate normally.
   Cancellation is enabled by default. When disabled, hide chrome Close and block
   Escape and Alt+F4; an explicit Cancel always enables dismissal. A close from

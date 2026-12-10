@@ -33,8 +33,11 @@ class FocusVisualTests(unittest.TestCase):
         for name, style in self.button_styles:
             self.assertEqual('{x:Null}', self.value(style, 'FocusVisualStyle'), name)
             self.assertNotEqual('False', self.value(style, 'Focusable'), name)
-            self.assertFalse(any(trigger.get('Property') in ('IsKeyboardFocused', 'IsKeyboardFocusWithin')
-                                 for trigger in style.iter(NS + 'Trigger')), name)
+            focus_triggers = [trigger.get('Property') for trigger in style.iter(NS + 'Trigger')
+                              if trigger.get('Property') in ('IsKeyboardFocused', 'IsKeyboardFocusWithin')]
+            # Action Choice highlights the focused action with its existing border and fill.
+            expected = ['IsKeyboardFocused'] if name == 'klcActionChoiceButton' else []
+            self.assertEqual(expected, focus_triggers, name)
 
     def test_button_and_checkbox_focus_has_no_drawn_adorner_or_embedded_marks(self):
         self.assertNotIn('KlaKeyboardFocusVisual', self.styles)

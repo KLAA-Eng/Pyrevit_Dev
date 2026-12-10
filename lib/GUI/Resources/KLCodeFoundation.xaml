@@ -954,7 +954,7 @@
     <!--  Numeric entry uses the native text input template and its focus treatment.  -->
     <Style x:Key="klcFdnNumberBox" BasedOn="{StaticResource klcFdnTextBoxInput}" TargetType="TextBox">
         <Setter Property="TextAlignment" Value="Right" />
-        <Setter Property="Padding" Value="8,0,8,4" />
+        <Setter Property="Padding" Value="{StaticResource klcNumberBoxPadding}" />
     </Style>
 
     <!--  Slider and ProgressBar: Horizontal range input and status feedback.  -->
@@ -992,7 +992,6 @@
                             <Setter TargetName="FocusRing" Property="BorderBrush" Value="{StaticResource KlaFocusBrush}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Rail" Property="Opacity" Value="0.6" />
                             <Setter Property="Opacity" Value="0.55" />
                         </Trigger>
                     </ControlTemplate.Triggers>

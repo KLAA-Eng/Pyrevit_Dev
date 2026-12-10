@@ -152,7 +152,8 @@ class ReleaseWorkflowTests(unittest.TestCase):
         main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'main')
         alert = mock.Mock()
         namespace = {'__revit__': types.SimpleNamespace(Application=types.SimpleNamespace(VersionName='fixture')),
-                     'forms': types.SimpleNamespace(alert=alert), 'build_info': types.SimpleNamespace(**self.build),
+                     'tool_dialogs': types.SimpleNamespace(alert=alert),
+                     'build_info': types.SimpleNamespace(**self.build),
                      'EXTENSION_ROOT': 'fixture.extension', 'get_pyrevit_version': lambda: 'fixture',
                      'get_revit_build': lambda: 'fixture'}
         exec(compile(ast.Module(body=[main], type_ignores=[]), path, 'exec'), namespace)

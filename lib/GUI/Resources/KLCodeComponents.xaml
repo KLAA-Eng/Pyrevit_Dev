@@ -312,7 +312,7 @@
         TargetType="Button">
         <Setter Property="Background" Value="{StaticResource KlaComponentSurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource KlaComponentBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="{StaticResource klcBorderHairline}" />
     </Style>
     <!--  Action Choice keeps the outline width the same in every state.  -->
     <Style x:Key="klcActionChoiceButton" BasedOn="{StaticResource klcButtonSec}" TargetType="Button">
@@ -659,7 +659,7 @@
                             -->
                             <TextBlock
                                 x:Name="klcHeader_title"
-                                Margin="110,0,110,0"
+                                Margin="{StaticResource klcChromeCenterMargin}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Panel.ZIndex="0"
@@ -699,7 +699,7 @@
                             -->
                             <TextBlock
                                 x:Name="klcFooter_version"
-                                Margin="110,0,110,0"
+                                Margin="{StaticResource klcChromeCenterMargin}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Panel.ZIndex="0"

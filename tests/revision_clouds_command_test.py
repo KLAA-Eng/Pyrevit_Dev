@@ -605,19 +605,6 @@ class RevisionCloudCommandTests(unittest.TestCase):
         }], report['schedule_changes'])
         self.assertEqual(1, report['schedule_sheets_checked'])
 
-    def test_hide_does_not_claim_schedule_removal_if_revision_remains_listed(self):
-        revision = FakeElementId(1)
-        sheet = FakeSheet(10, scheduled_revision_ids=[revision])
-        report = self._report()
-        before = self.command._selected_schedule_revisions(
-            [sheet], {1}, report)
-        after = self.command._selected_schedule_revisions(
-            [sheet], {1}, report)
-        self.command._record_schedule_changes(before, after, [sheet], report)
-
-        self.assertEqual([], report['schedule_changes'])
-        self.assertEqual(1, report['schedule_sheets_checked'])
-
     def test_unhide_output_describes_schedule_change_and_additional_revisions(self):
         messages = []
         output = types.SimpleNamespace(

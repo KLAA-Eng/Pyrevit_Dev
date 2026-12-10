@@ -68,7 +68,7 @@ class FoundationTemplateContracts(unittest.TestCase):
         self.assertNotIn('ContentTemplate', sizes)
 
     def test_checkbox_has_an_indeterminate_state(self):
-        box = _style(_root('KLCodeFoundation.xaml'), 'KlaFoundationCheckBox')
+        box = _style(_root('KLCodeFoundation.xaml'), 'klcFdnCheckBox')
         values = [t.attrib.get('Value') for t in box.iter(P + 'Trigger') if t.attrib.get('Property') == 'IsChecked']
         self.assertEqual(['True', '{x:Null}'], values)
         names = {p.attrib.get(X + 'Name') for p in box.iter(P + 'Path')}
@@ -104,6 +104,11 @@ class FoundationTemplateContracts(unittest.TestCase):
     def test_disabled_states_use_the_disabled_brushes_without_stacking_opacity(self):
         for name in ('KLCodeFoundation.xaml', 'KLCodeComponents.xaml'):
             self.assertNotRegex(_read(name), r'Property="Opacity"\s+Value="0\.6"', name)
+        slider = _style(_root('KLCodeFoundation.xaml'), 'klcFdnSlider')
+        disabled = next(trigger for trigger in slider.iter(P + 'Trigger')
+                        if trigger.get('Property') == 'IsEnabled' and trigger.get('Value') == 'False')
+        opacity = [setter for setter in disabled.findall(P + 'Setter') if setter.get('Property') == 'Opacity']
+        self.assertEqual([None], [setter.get('TargetName') for setter in opacity])
 
 
 if __name__ == '__main__':

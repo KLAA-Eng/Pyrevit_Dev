@@ -1,4 +1,4 @@
-"""Owner decisions on the Command Switch look (2026-10-31): no panel shadow, no toggle hover fill."""
+"""Visual contracts for the floating Command Switch and its pills."""
 import os
 import re
 import unittest
@@ -14,11 +14,18 @@ def parse(relative):
 
 
 class CommandSwitchLookTests(unittest.TestCase):
-    def test_panel_has_no_shadow_and_no_outline(self):
+    def test_panel_uses_the_shared_shadow_without_an_outline(self):
         window = parse('lib/GUI/dialogs/CommandSwitchDialog.xaml')
         self.assertEqual([], [node for node in window.iter() if node.tag.endswith('Effect')])
         panel = next(node for node in window.iter() if node.attrib.get(X + 'Name') == 'switch_panel')
-        self.assertEqual('0', panel.attrib.get('BorderThickness'))
+        self.assertEqual('{StaticResource klcBorderFloating}', panel.get('Style'))
+        self.assertIsNone(panel.get('BorderThickness'))
+        components = parse('lib/GUI/Resources/KLCodeComponents.xaml')
+        floating = next(style for style in components.findall(P + 'Style')
+                        if style.get(X + 'Key') == 'klcBorderFloating')
+        setters = {setter.get('Property'): setter for setter in floating.findall(P + 'Setter')}
+        self.assertEqual('0', setters['BorderThickness'].get('Value'))
+        self.assertIsNotNone(setters['Effect'].find('.//' + P + 'DropShadowEffect'))
 
     def test_toggle_pill_has_no_hover_trigger_but_command_pill_keeps_one(self):
         styles = {}

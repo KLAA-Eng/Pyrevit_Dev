@@ -40,18 +40,20 @@ class PlaceholderBrushTests(unittest.TestCase):
         # Selection's filter takes klcTextBoxFilter's default watermark instead of its own Tag.
         components = parse('lib/GUI/Resources/KLCodeComponents.xaml')
         filter_style = next(s for s in components.iter(P + 'Style') if s.attrib.get(X + 'Key') == 'klcTextBoxFilter')
-        self.assertIn(('Tag', '[Type to filter]'),
+        self.assertIn(('Tag', '[TYPE TO FILTER]'),
                       [(s.attrib.get('Property'), s.attrib.get('Value')) for s in filter_style.findall(P + 'Setter')])
         # Text entry's watermark is klcTextBoxPrompt's default Tag, as the filter's is klcTextBoxFilter's.
         prompt_style = next(s for s in components.iter(P + 'Style') if s.attrib.get(X + 'Key') == 'klcTextBoxPrompt')
         self.assertIn(('Tag', '[ENTER TEXT]'),
                       [(s.attrib.get('Property'), s.attrib.get('Value')) for s in prompt_style.findall(P + 'Setter')])
-        expected = {'TextPromptDialog.xaml': ('input_text', None),
-                    'CommandSwitchDialog.xaml': ('search_text', 'Type to filter'),
-                    'SelectionDialog.xaml': ('filter_text', None)}
-        for name, (box, text) in expected.items():
+        expected = {'TextPromptDialog.xaml': ('input_text', 'klcTextBoxPrompt'),
+                    'CommandSwitchDialog.xaml': ('search_text', 'klcTextBoxFilter'),
+                    'SelectionDialog.xaml': ('filter_text', 'klcTextBoxFilter')}
+        for name, (box, style) in expected.items():
             root = parse('lib/GUI/dialogs/' + name)
-            self.assertEqual(text, named(root, box).attrib.get('Tag'), name)
+            field = named(root, box)
+            self.assertIsNone(field.get('Tag'), name)
+            self.assertEqual('{StaticResource ' + style + '}', field.get('Style'), name)
             overlays = [node for node in root.iter(P + 'TextBlock')
                         if node.attrib.get('Foreground') == '{StaticResource klcTextColorWaterMark}']
             self.assertEqual([], overlays, name)

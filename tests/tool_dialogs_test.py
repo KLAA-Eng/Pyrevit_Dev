@@ -138,16 +138,17 @@ class ToolDialogWpfTests(unittest.TestCase):
         self.interaction = lambda window: window.action_clicked(window.common_buttons['yes'], None)
         self.assertTrue(tool_dialogs.alert('Write?', title='Tool', yes=True, no=True, owner=0))
 
-    def test_actual_no_default_focuses_no_without_reordering_buttons(self):
+    def test_actual_no_default_uses_neutral_focus_and_keeps_button_order(self):
         from System.Windows.Controls import Grid
-        from System.Windows.Input import Key
+        from System.Windows.Input import FocusManager, Key
 
         observed = []
 
         def press_enter(window):
             yes_button = window.common_buttons['yes']
             no_button = window.common_buttons['no']
-            observed.append((no_button.IsFocused, no_button.IsDefault,
+            body_has_focus = FocusManager.GetFocusedElement(window) == window.window_body
+            observed.append((body_has_focus, no_button.IsDefault,
                              Grid.GetColumn(yes_button) < Grid.GetColumn(no_button)))
             event = type('EnterEvent', (), {'Key': Key.Enter, 'Handled': False})()
             window.key_down(window, event)

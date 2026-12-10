@@ -101,6 +101,7 @@
     <!--  Window margins  -->
     <Thickness x:Key="klcBodyMargin">16,16,16,8</Thickness>
     <Thickness x:Key="klcHeadFootMargin">4,0,4,0</Thickness>
+    <Thickness x:Key="klcChromeCenterMargin">110,0,110,0</Thickness>
     <!--  Note to self: Consider merging with klcBodyMargin, would reduce footer to 20, and make the klcBodyMargin 16  -->
     <Thickness x:Key="klcMarginFloatingWindow">16</Thickness>
 
@@ -169,6 +170,7 @@
         the same eight-unit rendered text inset as ComboBox selection text.
     -->
     <Thickness x:Key="klcPadTextBoxInput">8,0,0,4</Thickness>
+    <Thickness x:Key="klcNumberBoxPadding">8,0,8,4</Thickness>
     <!--  The native TextBoxView's two units, so the input watermark starts where typed text does.  -->
     <Thickness x:Key="klcWatermarkInset">4,0,0,4</Thickness>
     <Thickness x:Key="KlaListPadding">1</Thickness>
