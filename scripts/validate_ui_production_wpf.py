@@ -12,7 +12,7 @@ import math
 from System import Uri
 from System.Windows import Window, Size, Rect, Point, ResourceDictionary, ResizeMode, TextWrapping
 from System.Windows.Automation import AutomationProperties
-from System.Windows.Controls import (Border, Button, ContentControl, Grid, Image, Label,
+from System.Windows.Controls import (Border, ContentControl, Grid, Image, Label,
                                      ScrollBarVisibility, ScrollViewer, StackPanel, TextBlock,
                                      TextBox, WrapPanel)
 from System.Windows.Media import Brushes, Geometry
@@ -21,15 +21,13 @@ from System.Windows.Shapes import Path
 
 
 PRODUCTION_IDS = (
-    'kla-create-from-rooms',
     'kla-duplicate-sheets', 'kla-find-replace-views', 'kla-find-replace-sheets',
-    'kla-match-properties-recall', 'kla-steel-psf', 'kla-view-range')
+    'kla-steel-psf', 'kla-view-range')
 ICON_ROLES = ('Search', 'Group', 'InfoAlert', 'WarnAlert', 'ErrorAlert', 'SuccessAlert',
               'ChevRight', 'ChevDown', 'List', 'Grid', 'Fav',
               'FutureFilterList', 'FutureRegex', 'FutureClearSearch', 'FutureTags',
               'FutureRead', 'FutureFilterFunnel', 'FuturePointer', 'FutureRectSelect')
 FOOTER_ACTIONS = {
-    'kla-create-from-rooms': 'button_main',
     'kla-duplicate-sheets': 'primary_action',
     'kla-steel-psf': 'button_main',
 }
@@ -53,27 +51,6 @@ def assert_scrolls(viewer, shell, context):
     viewer.ScrollToEnd()
     settle_layout(shell)
     assert viewer.VerticalOffset > 0, context + ': end is not reachable'
-
-
-def assert_recall_captions(window, locale):
-    recall = window.content_host.Content
-    count = 0
-    for button in descendants(recall):
-        if not isinstance(button, Button) or not isinstance(button.Content, StackPanel):
-            continue
-        if button.Visibility.ToString() != 'Visible':
-            continue
-        border = button.Template.FindName('ButtonBorder', button)
-        available = button.ActualWidth - border.Padding.Left - border.Padding.Right - border.BorderThickness.Left - border.BorderThickness.Right
-        assert button.Content.DesiredSize.Width <= available + 0.1, (locale, button.Name, 'icon/text clipped', button.Content.DesiredSize.Width, available)
-        position = button.TranslatePoint(Point(0, 0), window.window_body)
-        assert position.X >= -0.1 and position.X + button.ActualWidth <= window.window_body.ActualWidth + 0.1, (locale, button.Name, 'button exceeds body')
-        assert button.ActualWidth == window.FindResource('klcIconTextButtonWidth') and button.ActualHeight == window.FindResource('klcButtonHeight'), (locale, button.Name, 'icon/text role')
-        count += 1
-    assert count == 4, (locale, count)
-    last = recall.pasteSelBtn.TranslatePoint(Point(0, recall.pasteSelBtn.ActualHeight), window.window_shell).Y
-    footer = window._kla_chrome.footer.TranslatePoint(Point(0, 0), window.window_shell).Y
-    assert abs(footer - last - 8) < 0.1, (locale, 'paste/footer gap', footer - last)
 
 
 def validate_production_windows():
@@ -103,7 +80,7 @@ def validate_production_windows():
                     if isinstance(control, Image):
                         assert control.Source is not None and not isinstance(control.Source, BitmapSource), (identity, 'raster icon')
                     if isinstance(control, TextBox) and (control.Name.startswith(('input_', 'UI_view_', 'UI_sheet_'))
-                            or control.Name in ('textbox_filter', 'UI_offset', 'search_tb',
+                            or control.Name in ('textbox_filter',
                                                 'topplane_input', 'cutplane_input', 'bottomplane_input', 'viewdepth_input')):
                         assert abs(control.ActualHeight - token('KlaCompactFieldHeight')) < 0.1, (identity, state, control.Name, control.ActualHeight)
                         assert control.ActualWidth > 20, (identity, state, control.Name)
@@ -128,15 +105,6 @@ def validate_production_windows():
                 if state == 'Long content' and hasattr(window, 'main_ListBox'):
                     viewers = [part for part in descendants(window.main_ListBox) if isinstance(part, ScrollViewer)]
                     assert any(part.ScrollableHeight > 0 for part in viewers), (identity, 'long checked list has no scroll range')
-                if identity == 'kla-match-properties-recall':
-                    recall = window.content_host.Content
-                    assert str(recall.Background) == '#FF1A252B', 'Standalone Recall must not use the docked white surface.'
-                    assert_recall_captions(window, 'en_us/' + state)
-                    if state == 'Empty':
-                        assert recall.paramListView.Items.Count == 0
-                    if state == 'Long content':
-                        viewers = [part for part in descendants(recall.paramListView) if isinstance(part, ScrollViewer)]
-                        assert any(part.ScrollableHeight > 0 for part in viewers), 'Recall long list has no scroll range.'
                 if identity == 'kla-view-range' and state == 'Long content':
                     assert window.view_message_scroll.ActualHeight <= 96
                     assert_scrolls(window.view_message_scroll, shell, 'View Range long instructions')
@@ -160,17 +128,6 @@ def validate_production_windows():
                 if output_directory:
                     filename = 'production-' + identity + '-' + state.lower().replace(' ', '-') + '.png'
                     render_content(window, os.path.join(output_directory, filename), width, height)
-
-                if identity == 'kla-match-properties-recall' and state == 'Normal':
-                    for locale in ('de_de', 'ko', 'en_us'):
-                        strings = ResourceDictionary()
-                        strings.Source = Uri(os.path.join(repo_root, 'lib', 'GUI', '_future', 'match', 'clipboard_ui.ResourceDictionary.' + locale + '.xaml'))
-                        recall.Resources.MergedDictionaries.Add(strings)
-                        production_layout(window)
-                        assert_recall_captions(window, locale)
-                        if output_directory and locale != 'en_us':
-                            render_content(window, os.path.join(output_directory, 'production-recall-' + locale + '.png'), width, height)
-                    print('Standalone Recall: English/German/Korean visible icon/text captions fit128x28; three-paste row stays within448-wide shell and8-unit footer gap.')
 
                 if state == 'Normal' and window.ResizeMode != ResizeMode.NoResize and window.MinWidth > 0 and window.MinHeight > 0:
                     min_width, min_height = production_layout(window, window.MinWidth, window.MinHeight)

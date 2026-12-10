@@ -13,8 +13,8 @@ from .template_data import TEMPLATE_FILES
 from .dialog_data import DIALOG_FILES, DIALOG_FAMILIES, MESSAGE_STATES, ACTION_IDS, ACTION_STATES
 from .variants import preview_launcher
 
-from ui_gallery.scenarios import (PreviewItem, alert_message, filtered_items, naming_values,
-                                  parse_offset, recall_items, rename_samples, sample,
+from ui_gallery.scenarios import (alert_message, filtered_items, naming_values,
+                                  parse_offset, rename_samples, sample,
                                   selection_items, set_checked, validate_state)
 
 
@@ -24,11 +24,9 @@ DEFERRED_IDS = frozenset((
     'kla-startup-importer-blocking-issues'))
 
 SOURCES = {
-    'kla-create-from-rooms': 'lib/GUI/_future/KLC-CreateFromRooms.xaml',
     'kla-duplicate-sheets': 'lib/GUI/DuplicateSheets.xaml',
     'kla-find-replace-views': 'lib/GUI/dialogs/RenameDialog.xaml',
     'kla-find-replace-sheets': 'lib/GUI/dialogs/RenameDialog.xaml',
-    'kla-match-properties-recall': 'lib/GUI/_future/match/clipboard_window.xaml',
     'kla-steel-psf': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
     'kla-view-range': 'KL&A Tools.tab/03 Core Tools.panel/ViewRange.pushbutton/MainWindow.xaml',
     'ui-gallery-preview-fixture': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml',
@@ -116,110 +114,15 @@ def _window_type():
     # Loading pyRevit forms initializes the IronPython WPF support module.
     from pyrevit import forms
     import wpf
-    from System import Uri, UriKind
-    from System.Windows import ResourceDictionary, Visibility, Window
-    from System.Windows.Controls import Grid, UserControl
+    from System.Windows import Window
+    from System.Windows.Controls import Grid
     from System.Windows.Input import MouseButtonState
     from System.Windows.Media import Brushes, Color, SolidColorBrush
     from GUI.window_chrome import load_window, fit_window_height
 
-    def merge(control, path):
-        resources = ResourceDictionary()
-        resources.Source = Uri(path, UriKind.Absolute)
-        control.Resources.MergedDictionaries.Add(resources)
-
     def refresh(control, items):
         control.ItemsSource = None
         control.ItemsSource = list(items)
-
-    class PreviewRecallContent(UserControl):
-        """Actual clipboard XAML with explicitly local search/load/paste handlers."""
-        def __init__(self, owner):
-            UserControl.__init__(self)
-            self._owner = owner
-            self._ready = False
-            self._items = recall_items(owner.preview_state)
-            self._visible = list(self._items)
-            merge(self, os.path.join(owner.preview_root, 'lib', 'GUI', 'Resources', 'KLCodeComponents.xaml'))
-            merge(self, os.path.join(owner.preview_root, 'lib', 'GUI', '_future', 'match',
-                                    'clipboard_ui.ResourceDictionary.en_us.xaml'))
-            wpf.LoadComponent(self, os.path.join(owner.preview_root, 'lib', 'GUI', '_future', 'match',
-                                               'clipboard_recall_content.xaml'))
-            self.loadViewFiltersBtn.Visibility = Visibility.Collapsed
-            self.loadFilterElemBtn.Visibility = Visibility.Collapsed
-            self.categoryFilterCheck.Visibility = Visibility.Collapsed
-            self.categoryColumn.Width = 0
-            self._ready = True
-            self._refresh()
-            if owner.preview_state == 'Error':
-                self.regexToggle_b.IsChecked = True
-                self.search_tb.Text = '['
-
-        def _refresh(self):
-            self._visible, error = filtered_items(
-                self._items, self.search_tb.Text or '', bool(self.regexToggle_b.IsChecked))
-            refresh(self.paramListView, self._visible)
-            self.search_tb.ToolTip = error or 'Search fictional parameter names and values.'
-            checked = any(item.IsSelected for item in self._items)
-            for button in (self.pasteSingleBtn, self.pasteRectBtn, self.pasteSelBtn):
-                button.IsEnabled = checked
-            self.clrsearch_b.Visibility = (Visibility.Visible if self.search_tb.Text
-                                           else Visibility.Collapsed)
-
-        def search_changed(self, sender, args):
-            if self._ready:
-                self._refresh()
-
-        def toggle_regex(self, sender, args):
-            if self._ready:
-                key = 'regexIcon' if self.regexToggle_b.IsChecked else 'filterIcon'
-                self.regexToggle_b.Content = self.Resources[key]
-                self._refresh()
-
-        def clear_search(self, sender, args):
-            self.search_tb.Text = ''
-
-        def check_all(self, sender, args):
-            self._check(True)
-
-        def uncheck_all(self, sender, args):
-            self._check(False)
-
-        def toggle_all(self, sender, args):
-            self._check(None)
-
-        def _check(self, value):
-            for item in self._visible:
-                item.IsSelected = not item.IsSelected if value is None else value
-            self._refresh()
-
-        def checkbox_click(self, sender, args):
-            if self._ready:
-                self._refresh()
-
-        def load_from_element(self, sender, args):
-            self._items = recall_items('Normal')
-            self.search_tb.Text = ''
-            self._refresh()
-
-        def load_from_view_filters(self, sender, args):
-            self.load_from_element(sender, args)
-
-        def load_from_filter_and_element(self, sender, args):
-            self.load_from_element(sender, args)
-
-        def _paste(self, label):
-            count = sum(1 for item in self._items if item.IsSelected)
-            self._owner._feedback('{}: {} fictional parameter(s) selected.'.format(label, count))
-
-        def paste_single(self, sender, args):
-            self._paste('Paste One')
-
-        def paste_rectangle(self, sender, args):
-            self._paste('Paste Box')
-
-        def paste_selection(self, sender, args):
-            self._paste('Paste Selection')
 
     class Level(object):
         def __init__(self, name, value):
@@ -286,10 +189,6 @@ def _window_type():
                 self._disable_body()
 
         def _initialize(self):
-            if hasattr(self, 'UI_offset'):
-                # The offset is parsed on Create, so only the invalid sample carries the marker.
-                self.UI_offset.Text = {'Error': sample('not a number'), 'Empty': '',
-                                       'Long content': '12345678901234567890.125'}.get(self.preview_state, '15')
             for group in ('input_', 'input_sheet_name_', 'input_sheet_number_',
                           'UI_view_', 'UI_sheet_name_', 'UI_sheet_number_'):
                 values = naming_values(self.preview_state, numbers='number' in group)
@@ -297,9 +196,7 @@ def _window_type():
                     name = group + suffix
                     if hasattr(self, name):
                         getattr(self, name).Text = values[suffix]
-            if self.preview_id == 'kla-match-properties-recall':
-                self.content_host.Content = PreviewRecallContent(self)
-            elif self.preview_id == 'kla-view-range':
+            if self.preview_id == 'kla-view-range':
                 self.DataContext = ViewRangeData(self.preview_state)
             elif self.preview_id == 'ui-gallery-shared-range-controls':
                 from GUI.number_box import NumberBox
@@ -349,7 +246,7 @@ def _window_type():
                 self._refresh_selection()
 
         def _refresh_selection(self):
-            self._visible, unused = filtered_items(self._items, self.textbox_filter.Text or '')
+            self._visible = filtered_items(self._items, self.textbox_filter.Text or '')
             self._updating = True
             try:
                 refresh(self.main_ListBox, self._visible)
@@ -357,13 +254,8 @@ def _window_type():
                 self._updating = False
 
         def UIe_ItemChecked(self, sender, args):
-            if not self._ready or self._updating:
-                return
-            if self.preview_id == 'kla-create-from-rooms':
-                selected = sender.DataContext
-                for item in self._items:
-                    item.IsChecked = item is selected
-                self._refresh_selection()
+            # Steel PSF updates its row through the two-way IsChecked binding.
+            pass
 
         def button_select_all(self, sender, args):
             set_checked(self._visible, True)
@@ -383,25 +275,11 @@ def _window_type():
         def button_append_csv(self, sender, args):
             self._feedback('Append CSV simulated. No folder picker or file write was performed.')
 
-        def NumberValidationTextBox(self, sender, args):
-            # Allow complete invalid input so the preview can exercise validation.
-            return None
-
         def radiobutton_duplicate_option(self, sender, args):
             self._duplicate_option = str(sender.Content)
 
         def button_run(self, sender, args):
-            if self.preview_id == 'kla-create-from-rooms':
-                try:
-                    offset = parse_offset(self.UI_offset.Text)
-                    selected = [item for item in self._items if item.IsChecked]
-                    if not selected:
-                        raise ValueError('Select a fictional type first.')
-                except ValueError as error:
-                    self._feedback(str(error), True)
-                    return
-                self._feedback('Create simulated for {} at offset {} cm.'.format(selected[0].Name, offset))
-            elif self.preview_id == 'kla-duplicate-sheets':
+            if self.preview_id == 'kla-duplicate-sheets':
                 groups = (('UI_view_', self._sample_names),
                           ('UI_sheet_name_', self._sample_names),
                           ('UI_sheet_number_', self._sample_numbers))

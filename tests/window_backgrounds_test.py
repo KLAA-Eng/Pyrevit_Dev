@@ -10,8 +10,6 @@ from xml.etree import ElementTree
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 WINDOW_XAML_PATHS = (
-    'lib/GUI/_future/KLC-CreateFromRooms.xaml',
-    'lib/GUI/_future/match/clipboard_window.xaml',
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
 )
 
@@ -28,8 +26,6 @@ KL_A_TEMPLATE_WINDOW_XAML_PATHS = (
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/Gallery.xaml',
     'lib/GUI/DuplicateSheets.xaml',
     'lib/GUI/dialogs/RenameDialog.xaml',
-    'lib/GUI/_future/KLC-CreateFromRooms.xaml',
-    'lib/GUI/_future/match/clipboard_window.xaml',
     TAB_NAME + '/03 Core Tools.panel/ViewRange.pushbutton/MainWindow.xaml',
     TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
 )
@@ -145,7 +141,6 @@ class WindowBackgroundTests(unittest.TestCase):
 
     def test_search_windows_use_the_template_icon_and_filter_shell(self):
         search_windows = (
-            'lib/GUI/_future/KLC-CreateFromRooms.xaml',
             TAB_NAME + '/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
         )
         for relative_path in search_windows:

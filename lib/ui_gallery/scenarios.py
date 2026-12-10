@@ -3,7 +3,6 @@
 from __future__ import unicode_literals
 
 import math
-import re
 
 
 STATES = ('Normal', 'Empty', 'Error', 'Disabled', 'Long content')
@@ -50,33 +49,11 @@ def selection_items(state='Normal'):
             for i, name in enumerate(names)]
 
 
-def recall_items(state='Normal'):
-    validate_state(state)
-    if state == 'Empty':
-        return []
-    rows = [('Mark', 'A-101'), ('Comments', 'Coordination review'),
-            ('Phase Created', 'Existing'), ('Detail Level', 'Fine')]
-    if state == 'Long content':
-        rows = [('Parameter {:02d} - {}'.format(i, LONG_NAME), LONG_NAME)
-                for i in range(1, 31)]
-    return [PreviewItem(sample(name), state != 'Error', sample(value))
-            for name, value in rows]
-
-
-def filtered_items(items, text='', regex=False):
-    """Return visible rows and an optional validation message."""
-    if not text:
-        return list(items), ''
-    if regex:
-        try:
-            pattern = re.compile(text, re.IGNORECASE)
-        except re.error:
-            return list(items), 'Preview: invalid regular expression.'
-        return [item for item in items if pattern.search(item.Name)
-                or pattern.search(item.DisplayValue)], ''
+def filtered_items(items, text=''):
+    """Return visible rows for a case-insensitive text search."""
     text = text.lower()
     return [item for item in items if text in item.Name.lower()
-            or text in item.DisplayValue.lower()], ''
+            or text in item.DisplayValue.lower()]
 
 
 def set_checked(items, value=None, toggle=False):

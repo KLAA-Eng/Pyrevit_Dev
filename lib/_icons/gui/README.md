@@ -57,9 +57,7 @@ for icon-only and icon/text actions, fixed-color images and accessible naming.
 | Pick element | kliconFuturePointer | Future |
 | Rectangle selection | kliconFutureRectSelect | Future |
 
-The **Future** prefix marks roles used only by the Match recall window in
-`lib/GUI/_future/match`, which no tool opens. Give a role its plain name again
-when a live window adopts it. A role with no consumer is removed with its SVG.
+The **Future** roles came from the retired Match Recall preview.
 
 Message headings may use feedback symbols where applicable. Existing status
 chips retain words and borders. Larger Browse/Reset/Copy/Open Folder actions

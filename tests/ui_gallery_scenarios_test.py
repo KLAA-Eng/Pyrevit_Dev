@@ -6,7 +6,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'lib'))
 
 from ui_gallery.scenarios import (SAMPLE_PREFIX, STATES, alert_message, filtered_items,
-                                  naming_values, parse_offset, recall_items, rename_samples,
+                                  naming_values, parse_offset, rename_samples,
                                   sample, selection_items, set_checked)
 
 
@@ -25,7 +25,7 @@ class GalleryScenarioTests(unittest.TestCase):
         self.assertEqual('**', SAMPLE_PREFIX)
         self.assertEqual('', sample(''))
         self.assertEqual('**Text', sample(sample('Text')))
-        for row in selection_items() + recall_items():
+        for row in selection_items():
             self.assertTrue(row.Name.startswith(SAMPLE_PREFIX), row.Name)
         for state in STATES:
             for value in naming_values(state).values():
@@ -34,21 +34,11 @@ class GalleryScenarioTests(unittest.TestCase):
 
     def test_filter_and_selection_keep_hidden_rows_intact(self):
         rows = selection_items()
-        visible, error = filtered_items(rows, 'Foundation')
-        self.assertFalse(error)
+        visible = filtered_items(rows, 'Foundation')
         self.assertEqual(['**S101 - Foundation Plan'], [row.Name for row in visible])
         set_checked(visible, True)
         self.assertTrue(rows[0].IsChecked)
         self.assertTrue(rows[2].IsChecked)
-
-    def test_recall_search_checks_values_and_reports_invalid_regex(self):
-        rows = recall_items()
-        visible, error = filtered_items(rows, 'Existing')
-        self.assertEqual('**Phase Created', visible[0].Name)
-        self.assertFalse(error)
-        visible, error = filtered_items(rows, '[', regex=True)
-        self.assertEqual(rows, visible)
-        self.assertIn('invalid regular expression', error)
 
     def test_sample_rename_rejects_invalid_request_without_modifying_input(self):
         names = ['Office', 'Studio']

@@ -206,9 +206,7 @@ class GalleryWindowTests(unittest.TestCase):
                   'PreviewTextInput', 'RequestNavigate', 'Expanded', 'Collapsed', 'SizeChanged',
                   'PreviewKeyDown', 'KeyDown', 'SelectionChanged', 'PreviewMouseDown',
                   'PreviewMouseLeftButtonUp', 'PreviewMouseMove', 'MouseDoubleClick'}
-        for relative in list(windows.SOURCES.values()) + [
-                'lib/GUI/_future/match/clipboard_content.xaml',
-                'lib/GUI/_future/match/clipboard_recall_content.xaml']:
+        for relative in windows.SOURCES.values():
             path = windows.source_path(ROOT, relative)
             if not os.path.isfile(path):
                 continue
@@ -281,19 +279,6 @@ class GalleryWindowTests(unittest.TestCase):
                 self.assertEqual(family, factory.call_args.args[0]['id'])
                 self.assertEqual('Tool', factory.call_args.args[0]['title'])
                 self.assertEqual(state, factory.call_args.args[1])
-
-    def test_recall_retains_shell_and_uses_safe_real_content_adapter(self):
-        alerts = []
-        with patch.dict(sys.modules, host_modules(alerts)):
-            preview = windows.create_custom(ROOT, {'id': 'kla-match-properties-recall'})
-            content = preview.content_host.Content
-            self.assertIsNot(preview.Content, content)
-            self.assertEqual('PreviewRecallContent', type(content).__name__)
-            content.search_tb.Text = 'Existing'
-            content.search_changed(None, None)
-            self.assertEqual(1, len(content.paramListView.ItemsSource))
-            content.paste_single(None, None)
-            self.assertEqual(1, len(alerts))
 
     def test_duplicate_simulation_uses_entered_names_numbers_and_options(self):
         with patch.dict(sys.modules, host_modules([])):

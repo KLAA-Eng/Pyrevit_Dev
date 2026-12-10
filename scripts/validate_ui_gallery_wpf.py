@@ -243,7 +243,7 @@ for entry in adapter_entries:
             window.button_select_all(None, None)
             window.button_select_none(None, None)
             assert not any(item.IsChecked for item in window._items)
-        if output_directory and state == 'Normal' and entry['id'] in ('kla-match-properties-recall', 'kla-find-replace-views'):
+        if output_directory and state == 'Normal' and entry['id'] == 'kla-find-replace-views':
             render_content(window, os.path.join(output_directory, entry['id'] + '.png'),
                            window.Width, window.Height)
         window.Close()

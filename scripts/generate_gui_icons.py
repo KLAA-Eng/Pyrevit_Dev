@@ -56,7 +56,7 @@ ROLES = {
     'ChevRight': 'chevron-right', 'ChevDown': 'chevron-down',
     # Other live windows: compiled Family Studio (List, Grid, Fav).
     'List': 'list', 'Grid': 'layout-grid', 'Fav': 'star',
-    # Future: used only by the Match recall window in lib/GUI/_future/match, which no tool opens.
+    # Vector roles from the retired Match Recall preview.
     'FutureFilterList': 'list-filter', 'FutureRegex': 'regex', 'FutureClearSearch': 'x',
     'FutureTags': 'tags', 'FutureRead': 'eye', 'FutureFilterFunnel': 'funnel',
     'FuturePointer': 'mouse-pointer-2', 'FutureRectSelect': 'scan',

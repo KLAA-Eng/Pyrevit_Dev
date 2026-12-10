@@ -47,7 +47,6 @@ retain their host presentation.
 | [GUI.selection_compat](../lib/GUI/selection_compat.py) | Implementation behind `GUI.forms.select_from_dict`; retains its legacy defaults and list result |
 | [GUI/_templates](../lib/GUI/_templates/README.md) | Options and Review compositions for more complex windows |
 | Tool XAML | Bespoke workflows such as Duplicate Sheets, View Range and Steel PSF; use shared roles with local layout/styles |
-| [GUI/_future](../lib/GUI/_future/README.md) | Dormant Create From Rooms and Match/Recall surfaces; Gallery previews do not imply production adoption |
 | [src](../src/) | Compiled alert, Family Studio and Startup Importer windows using the same linked resources |
 
 Both Find/Replace commands now use shared Rename. Their duplicate naming XAML

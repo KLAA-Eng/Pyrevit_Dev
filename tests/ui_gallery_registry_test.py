@@ -63,18 +63,10 @@ class GalleryRegistryTests(unittest.TestCase):
         rows = matching_entries(gallery_entries(ROOT, {}), 'NumberBox')
         self.assertEqual(['ui-gallery-shared-range-controls'], [row['id'] for row in rows])
 
-    def test_future_windows_keep_reviewed_adapters_after_relocation(self):
-        rows = gallery_entries(ROOT, {})
-        expected = {
-            'kla-create-from-rooms': 'lib/GUI/_future/KLC-CreateFromRooms.xaml',
-            'kla-match-properties-recall': 'lib/GUI/_future/match/clipboard_window.xaml',
-        }
-        for identity, path in expected.items():
-            row = next(item for item in rows if item['id'] == identity)
-            self.assertEqual(path, row['relative_path'])
-            self.assertTrue(row['can_launch'])
-            self.assertTrue(os.path.isfile(row['source_path']))
-            self.assertEqual([row], [item for item in rows if item['relative_path'] == path])
+    def test_retired_future_windows_are_absent_from_source_and_catalog(self):
+        self.assertFalse(os.path.exists(os.path.join(ROOT, 'lib', 'GUI', '_future')))
+        identities = {row['id'] for row in gallery_entries(ROOT, {})}
+        self.assertTrue(identities.isdisjoint(('kla-create-from-rooms', 'kla-match-properties-recall')))
 
     def test_compiled_windows_remain_explicitly_deferred_without_states(self):
         rows = [row for row in gallery_entries(ROOT, {})

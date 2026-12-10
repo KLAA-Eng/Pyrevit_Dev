@@ -56,9 +56,7 @@ sources, with five compiled previews still deferred.
 
 The Form reference was removed by the owner. Options and Review now load
 `KLC-OptionsTemp.xaml` and `KLC-ReviewTemp.xaml`; their stable preview IDs remain.
-Create From Rooms and Match Recall keep their reviewed adapters while their
-sources live under `lib/GUI/_future/`. Relocation does not adopt these dormant
-windows into production commands.
+Create From Rooms and Match Recall were retired from the Gallery with their dormant sources.
 
 The [dialog contract](../../../../lib/GUI/dialogs/SPEC.md) and
 [API guide](../../../../lib/GUI/dialogs/README.md) own the reusable behavior;

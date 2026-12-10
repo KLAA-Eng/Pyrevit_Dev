@@ -81,8 +81,6 @@ def _profile_for(launcher, window_path):
     launcher_id = launcher['id']
     if launcher_id == 'kla-steel-psf':
         return _profile((440, 520), PALETTE['background'], _draw_selection)
-    if launcher_id == 'kla-create-from-rooms':
-        return _profile((440, 520), PALETTE['background'], _draw_create_from_rooms)
     if launcher_id == 'kla-find-replace-views':
         return _profile((520, 420), PALETTE['background'], _draw_find_replace)
     if launcher_id == 'kla-find-replace-sheets':
@@ -91,8 +89,6 @@ def _profile_for(launcher, window_path):
         return _profile((720, 620), PALETTE['background'], _draw_duplicate_sheets)
     if launcher_id == 'kla-view-range':
         return _profile((650, 420), PALETTE['surface'], _draw_view_range)
-    if launcher_id == 'kla-match-properties-recall':
-        return _profile((460, 430), PALETTE['surface'], _draw_match_recall)
     if launcher_id == 'ui-gallery':
         return _profile((980, 560), PALETTE['surface'], _draw_gallery)
     return _profile((460, 260), PALETTE['surface'], _draw_fixture)
@@ -137,17 +133,6 @@ def _draw_selection(draw, fonts, width, height, launcher, window_path):
         _button(draw, 298, 414, 110, 28, 'Append CSV', fonts['regular'])
     else:
         _button(draw, width // 2 - 70, 414, 140, 30, 'Use selection', fonts['regular'])
-
-
-def _draw_create_from_rooms(draw, fonts, width, height, launcher, window_path):
-    _draw_filter(draw, fonts, width, 58, 'Select fictional room type:')
-    _draw_list(draw, fonts, 28, 142, width - 56, 165,
-               ['Office Area Boundary', 'Conference Room Boundary', 'Storage Room Boundary'], [0])
-    draw.line((32, 330, width - 32, 330), fill=PALETTE['accent'], width=1)
-    draw.text((34, 352), 'Additional Settings:', fill=PALETTE['text_light'], font=fonts['regular'])
-    draw.text((50, 388), 'Offset from level (cm):', fill=PALETTE['text_light'], font=fonts['regular'])
-    _textbox(draw, 220, 384, 160, 24, '15', fonts['regular'])
-    _button(draw, width // 2 - 105, 430, 210, 30, 'Close preview', fonts['regular'])
 
 
 def _draw_find_replace(draw, fonts, width, height, launcher, window_path):
@@ -223,16 +208,6 @@ def _draw_view_range(draw, fonts, width, height, launcher, window_path):
         y += 42
     _button(draw, width // 2 - 135, 308, 120, 30, 'Apply Changes', fonts['regular'])
     _button(draw, width // 2 + 5, 308, 130, 30, 'Reset to Original', fonts['regular'])
-
-
-def _draw_match_recall(draw, fonts, width, height, launcher, window_path):
-    draw.text((24, 58), 'Fictional saved match parameters', fill=PALETTE['text'], font=fonts['title'])
-    _draw_list(draw, fonts, 24, 102, width - 48, 190,
-               ['Mark = A-101', 'Comments = Coordination review',
-                'Phase Created = Existing', 'Detail Level = Fine'], [0, 1, 2, 3],
-               dark=False)
-    draw.text((24, 318), 'Preview only. No Revit elements are read or changed.',
-              fill=PALETTE['muted'], font=fonts['regular'])
 
 
 def _draw_gallery(draw, fonts, width, height, launcher, window_path):
