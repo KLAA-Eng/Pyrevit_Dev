@@ -2,7 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:system="clr-namespace:System;assembly=mscorlib">
     <system:String x:Key="FamilyStudioTitle">KL&amp;A Family Studio</system:String>
-    <system:String x:Key="FamilyStudioWindowTitle">Family Studio</system:String>
     <system:String x:Key="FamiliesModeLabel">Families</system:String>
     <system:String x:Key="ViewsModeLabel">Views</system:String>
     <system:String x:Key="ViewsUnavailableLabel">Drafting-view catalog support is not enabled in this DevSandbox wave.</system:String>
@@ -13,14 +12,9 @@
     <system:String x:Key="GridModeLabel">Grid</system:String>
     <system:String x:Key="SearchPlaceholderLabel">Search name, category, type, parameter, or tag.</system:String>
     <system:String x:Key="FamiliesCaptionLabel">Families</system:String>
-    <system:String x:Key="SearchLabel">Search</system:String>
     <system:String x:Key="FavoritesLabel">Favorites</system:String>
     <system:String x:Key="RecentLabel">Recent</system:String>
     <system:String x:Key="RefreshLibraryLabel">Refresh Library</system:String>
-    <system:String x:Key="CategoryLabel">Category</system:String>
-    <system:String x:Key="TypeLabel">Type</system:String>
-    <system:String x:Key="ParameterLabel">Parameter</system:String>
-    <system:String x:Key="LibraryRootLabel">Library root</system:String>
     <system:String x:Key="CategoryFieldLabel">Category:</system:String>
     <system:String x:Key="TypeFieldLabel">Type:</system:String>
     <system:String x:Key="ParameterFieldLabel">Parameter:</system:String>
@@ -66,24 +60,8 @@
     <system:String x:Key="SelectLibraryConfigurationTitle">Select Family Studio library configuration</system:String>
     <system:String x:Key="LibraryConfigurationFilter">Family Studio configuration (*.json)|*.json</system:String>
     <system:String x:Key="UnavailableValue">&lt;unavailable&gt;</system:String>
-    <system:String x:Key="NoneValue">&lt;none&gt;</system:String>
-    <system:String x:Key="UnknownValue">unknown</system:String>
-    <system:String x:Key="YesLabel">Yes</system:String>
-    <system:String x:Key="NoLabel">No</system:String>
-    <system:String x:Key="DetailCategoryFormat">Category: {0}</system:String>
-    <system:String x:Key="DetailStatusFormat">Status: {0}</system:String>
-    <system:String x:Key="DetailDisciplineFormat">Discipline: {0}</system:String>
     <system:String x:Key="DetailCatalogCheckFormat">Catalog check: {0}</system:String>
-    <system:String x:Key="DetailModifiedFormat">Modified: {0}</system:String>
-    <system:String x:Key="DetailRevitVersionFormat">Revit version: {0}</system:String>
     <system:String x:Key="ModifiedVersionFormat">Modified: {0} · Revit {1}</system:String>
-    <system:String x:Key="DetailFavoriteFormat">Favorite: {0}</system:String>
     <system:String x:Key="DetailPathFormat">Path: {0}</system:String>
-    <system:String x:Key="DetailTagsFormat">Tags: {0}</system:String>
-    <system:String x:Key="DetailSelectedTypeFormat">Selected type: {0}</system:String>
-    <system:String x:Key="DetailTypeParametersLabel">Type parameters:</system:String>
-    <system:String x:Key="DetailInstanceParametersLabel">Instance parameter definitions:</system:String>
-    <system:String x:Key="DetailParameterValueFormat">- {0}: {1}</system:String>
-    <system:String x:Key="DetailParameterDefinitionFormat">- {0} ({1})</system:String>
     <system:String x:Key="ToolVersion">v0.0</system:String>
 </ResourceDictionary>
