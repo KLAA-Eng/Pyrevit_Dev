@@ -201,7 +201,6 @@ src/                 C# source and tests for Family Studio, Startup Importer, an
 checks/              Audit checks
 tests/               Host-independent unit tests
 scripts/             Developer utilities, including build-metadata generation
-commands/            Supporting command code outside the visible ribbon bundles
 setup files/         Existing Windows installation and extension-registration helpers
 docs/                Contributor/design guides, active plans, and durable knowledge
 docs/plans/          Active plans and task ledgers

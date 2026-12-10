@@ -650,7 +650,7 @@
                             Margin="{StaticResource klcBodyMargin}"
                             Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}" />
-                        <Grid x:Name="klcShell_Header" Grid.Row="0">
+                        <Grid x:Name="klcShell_Header" Grid.Row="0" Background="Transparent">
 
                             <!--
                                 1. Center Layer: Sits across the full width of the header.
