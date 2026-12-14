@@ -1,0 +1,27 @@
+title: Add Openings from Link
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.14.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Prototype: places adjustable door and window opening families in host walls
+  to match doors and windows in a linked architectural model. Uses the nearest
+  host wall within a search tolerance, the nearest level and the linked sill
+  height, with optional width and height increases. Previews counts before
+  changing the model and reports skipped elements with reasons.
+  _____________________________________________________________________
+  How-to:
+
+  -> Choose the link (automatic when only one is loaded).
+  -> Set opening types, tolerance, increases and scope in one dialog.
+  -> Pick linked walls (or process all linked doors and windows).
+  -> Confirm the preview, then review the output report.
+  _____________________________________________________________________
+  Last update:
+  - [12.14.2026] v0.0 - Planned KL&A conversion of the Add Openings from Linked Model Dynamo graph.
+min_revit_version: 2024
+engine:
+  clean: true
