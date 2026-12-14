@@ -11,8 +11,20 @@ from __future__ import print_function
 import re
 
 
+# The Dynamo graph, its whitepaper, and the post-processing workbook's Power
+# Queries all use this exact schedule title, including the source spelling
+# "Classfication". Its export worksheet truncates to the query's expected
+# ``DYN Out - Material Classficatio`` name.
+DYNAMO_MATERIAL_SCHEDULE_NAME = 'Material Classfication, Area, and Volume'
+# Projects that renamed the material schedule still get a pre-check, but only
+# when the Dynamo-named schedule is absent.
+FALLBACK_MATERIAL_SCHEDULE_NAME = 'z_Project Material Takeoff'
+MATERIAL_SCHEDULE_NAME_PREFERENCE = (
+    DYNAMO_MATERIAL_SCHEDULE_NAME,
+    FALLBACK_MATERIAL_SCHEDULE_NAME,
+)
 DEFAULT_SCHEDULE_NAMES = [
-    'z_Project Material Takeoff',
+    DYNAMO_MATERIAL_SCHEDULE_NAME,
     '2x Wood Wall Volume',
     'Composite Deck Volume',
 ]
@@ -156,3 +168,42 @@ def has_exportable_cells(grid):
         if row:
             return True
     return False
+
+
+def _schedule_name_key(value):
+    """Return a case- and whitespace-insensitive schedule-name key."""
+    return ' '.join(safe_text(value).split()).lower()
+
+
+def initial_schedule_selection(available_names):
+    """Return the available schedule names to pre-check in the selector.
+
+    The material schedule uses the first available name from
+    ``MATERIAL_SCHEDULE_NAME_PREFERENCE``: the Dynamo name first, then the
+    ``z_Project Material Takeoff`` fallback. The wood-wall and composite-deck
+    defaults are pre-checked when present. Matching ignores case and repeated
+    whitespace but not spelling, because a differently spelled schedule title
+    produces a worksheet name the post-processing queries do not read.
+
+    Args:
+        available_names: Selector labels for the active model's schedules.
+
+    Returns:
+        A list of the matching labels exactly as supplied, in default order.
+    """
+    by_key = {}
+    for name in available_names or []:
+        key = _schedule_name_key(name)
+        if key not in by_key:
+            by_key[key] = name
+    selected = []
+    for candidate in MATERIAL_SCHEDULE_NAME_PREFERENCE:
+        match = by_key.get(_schedule_name_key(candidate))
+        if match is not None:
+            selected.append(match)
+            break
+    for candidate in DEFAULT_SCHEDULE_NAMES[1:]:
+        match = by_key.get(_schedule_name_key(candidate))
+        if match is not None:
+            selected.append(match)
+    return selected

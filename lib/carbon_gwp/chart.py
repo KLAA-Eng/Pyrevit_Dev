@@ -166,3 +166,79 @@ def format_chart_label(chart_slice, total, unit=GWP_CHART_UNIT):
     return u'{}\n{}'.format(
         chart_slice['display_label'],
         format_chart_detail(chart_slice, total, unit))
+
+
+GWP_VALUE_COLUMN = 1
+VOLUME_VALUE_COLUMN = 2
+VOLUME_STATUS_OK = 'ok'
+VOLUME_STATUS_NO_COLUMN = 'no_column'
+VOLUME_STATUS_NO_POSITIVE = 'no_positive'
+
+
+def _has_column_value(rows, column):
+    """Return whether any row has non-blank text in a zero-based column."""
+    for row in rows or []:
+        if len(row) > column and safe_text(row[column]).strip():
+            return True
+    return False
+
+
+def evaluate_export_contract(rows):
+    """Classify Export rows into GWP and optional material-volume charts.
+
+    Column B (GWP) is required. Column C (material volume) is optional so the
+    Dynamo-era ``Post-Processing_v2`` template, whose Export sheet has only
+    columns A:B, still produces the GWP chart. Volume status is:
+
+    - ``ok``: at least one positive volume value; draw the volume chart.
+    - ``no_column``: column C is absent or blank in every row; skip the
+      volume chart without listing every row as skipped.
+    - ``no_positive``: column C has values but none is a positive number;
+      skip the volume chart and keep the per-row skip reasons for the report.
+
+    Args:
+        rows: Export worksheet rows as returned from Excel.
+
+    Returns:
+        Dictionary with ``gwp_slices``, ``gwp_skipped``, ``volume_slices``,
+        ``volume_skipped``, ``volume_status``, and ``gwp_valid`` (true when at
+        least one GWP slice exists).
+    """
+    gwp_slices, gwp_skipped = chart_slices_from_export_rows(
+        rows, GWP_VALUE_COLUMN, 'GWP')
+    if _has_column_value(rows, VOLUME_VALUE_COLUMN):
+        volume_slices, volume_skipped = chart_slices_from_export_rows(
+            rows, VOLUME_VALUE_COLUMN, 'material volume')
+        if volume_slices:
+            volume_status = VOLUME_STATUS_OK
+        else:
+            volume_status = VOLUME_STATUS_NO_POSITIVE
+    else:
+        volume_slices, volume_skipped = [], []
+        volume_status = VOLUME_STATUS_NO_COLUMN
+    return {
+        'gwp_slices': gwp_slices,
+        'gwp_skipped': gwp_skipped,
+        'gwp_valid': bool(gwp_slices),
+        'volume_slices': volume_slices,
+        'volume_skipped': volume_skipped,
+        'volume_status': volume_status,
+    }
+
+
+def volume_skip_reason(volume_status):
+    """Return the user-facing reason the volume chart was skipped, if any."""
+    if volume_status == VOLUME_STATUS_NO_COLUMN:
+        return (
+            'The Volume chart was skipped because the post-processing '
+            'workbook has no column C material-volume data on its Export '
+            'sheet (for example, the Dynamo-era Post-Processing_v2 template '
+            'has only columns A:B). Upgrade the workbook to a template whose '
+            'Export sheet provides material volume in column C to draw the '
+            'Volume chart.')
+    if volume_status == VOLUME_STATUS_NO_POSITIVE:
+        return (
+            'The Volume chart was skipped because column C of the Export '
+            'sheet has no positive material-volume values. Review the '
+            'skipped rows and the workbook\'s volume calculations.')
+    return ''

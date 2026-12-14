@@ -8,9 +8,9 @@
 - **Ribbon location:** `KL&A Tools_dev.tab/02 KL&A Tools.panel/Carbon GWP Pull.pushbutton`
 - **Ribbon label:** Carbon GWP Pull
 - **Maturity:** Beta
-- **Status/origin:** Released KL&A Tools-panel beta command; KL&A custom replacement for an internal Dynamo workflow. Delivered v1.1 in 0.0.13-beta; Carbon live acceptance remains pending.
+- **Status/origin:** Released KL&A Tools-panel beta command; KL&A custom replacement for an internal Dynamo workflow. Delivered v1.1 in 0.0.13-beta; planned v1.2 is unreleased on `master-dev`. Carbon live acceptance remains pending.
 - **Maintainer:** KL&A
-- **Tool version:** `v1.1`
+- **Tool version:** `v1.2`
 - **Last extension release affecting this command:** `0.0.13-beta`
 - **Compatibility:** Revit 2024 and later is the repository target. No
   command-specific live Revit version acceptance is recorded yet.
@@ -22,16 +22,33 @@ Beta pyRevit replacement for the Dynamo `x_Team Carbon GWP Pull_RVT 24.dyn` work
 The command exports selected Revit schedule table data to an Excel container
 workbook, refreshes and saves the selected post-processing workbook, reads its
 calculated GWP and material-volume values, and creates or updates two rendered
-doughnut charts on the `SYNC TO CENTRAL` sheet.
+doughnut charts on the `SYNC TO CENTRAL` sheet. When the workbook provides no
+material-volume data (Export column C), it draws only the GWP chart.
+
+The same behavior covers the later Dynamo revision
+`x_Team Carbon GWP Pull_v1.01.0.dyn` and its documented post-processing
+workbook `Revit Material and GWP Quantification Post-Processing_v2.xlsx`.
 
 ## Inputs
 
 - Exactly three exportable Revit schedules selected from the active model. The
   selector excludes schedule templates and titleblock revision schedules, and
-  pre-checks these Dynamo defaults when present:
-  - `z_Project Material Takeoff`
+  pre-checks these defaults when present:
+  - Material schedule, first available in this order:
+    1. `Material Classfication, Area, and Volume`: the Dynamo graph,
+       whitepaper, and post-processing Power Query name, including the source
+       spelling `Classfication`. It exports to
+       `DYN Out - Material Classficatio`, the worksheet the v2 workbook
+       queries read.
+    2. `z_Project Material Takeoff`: fallback, pre-checked only when the
+       Dynamo-named schedule is absent.
   - `2x Wood Wall Volume`
   - `Composite Deck Volume`
+
+  Default matching ignores letter case and repeated spaces but not spelling.
+  A schedule spelled `Material Classification, ...` is not pre-checked
+  because its export worksheet name would not match the workbook's query.
+  The user can still check any schedule manually.
 - Export workbook selected by file picker. The picker states that its existing
   `DYN Out - ...` worksheets will be replaced. Both workbook pickers accept
   `.xlsx` and `.xlsm` files. For a disk-hosted model,
@@ -57,8 +74,21 @@ The tool prompts every run. It does not save paths or run an unattended job.
 - The `Export` worksheet has this chart contract:
   - Column A: stable category/source name.
   - Column B: required positive GWP value in `kgCO₂e`.
-  - Column C: required positive material-volume value in `CF`.
+  - Column C: optional positive material-volume value in `CF`.
   - Columns D and E are not read by the command and may be removed.
+- Column C support:
+  - Present with at least one positive value: both charts are drawn; rows with
+    a blank or invalid volume are skipped and reported individually.
+  - Absent or blank in every row, as in the Dynamo-era
+    `Revit Material and GWP Quantification Post-Processing_v2.xlsx` (Export
+    `A1:B4` only): the GWP chart is drawn and placed alone. The report and a
+    completion warning state that the Volume chart was skipped because the
+    workbook has no column C volume data, and that upgrading to a template
+    whose Export sheet provides column C draws it.
+  - Present but with no positive values: the GWP chart is drawn alone; the
+    report lists each skipped volume row and the warning names the cause.
+  - GWP with no positive values still stops the command before any Revit
+    change, whatever column C contains.
 
 The GWP and material-volume charts independently skip and report rows with a
 blank name or blank, nonnumeric, zero, negative, or non-finite value for their
@@ -111,6 +141,14 @@ post-processing workbook, so it does not overwrite a user-created file or a
 previous run's evidence.
 Existing `Carbon Pie.JMP` parameter values are not read, changed, or cleared.
 
+When the Volume chart is skipped, an existing managed Volume chart image is
+not reloaded, moved, or deleted: the command never removes chart content
+without fresh data to replace it. A read-only ownership check detects that
+image; the report and completion warning then state that it was left
+unchanged, still shows an earlier run's values, may be stale or overlap the
+GWP chart, and can be deleted manually. Ambiguous managed Volume images are
+reported the same way instead of stopping the GWP update.
+
 The schedule export and Excel reads do not change the Revit model. Rendering
 happens before the Revit transaction, so a render/import/reload failure leaves
 the existing managed chart intact.
@@ -124,6 +162,8 @@ The pyRevit output window reports:
   post-processing workbook was saved after refresh and calculation.
 - Exported worksheet names.
 - Target sheet and whether each managed chart was created or updated.
+- When the Volume chart is skipped: the reason, any existing managed Volume
+  chart left unchanged, and skipped volume rows when column C has values.
 - GWP and material-volume chart slices as row, source, material, and a
   two-decimal amount in the chart's native unit.
 - Skipped Excel rows as row, source, material, and reason.
@@ -165,7 +205,8 @@ The pyRevit output window reports:
   before rerunning when either chart exceeds that readable rendering limit.
 - Does not validate that the exported schedule workbook and post-processing workbook are formula-linked correctly.
 - Stops before Revit changes if the target sheet or `Export` worksheet is missing,
-  if the target sheet is not active, or if either chart has no positive values.
+  if the target sheet is not active, or if the GWP chart has no positive
+  values. Missing material-volume data skips only the Volume chart.
 - Requires live Revit validation for image import, sheet placement, rerun reload,
   worksharing permissions, model reopening, and undo behavior.
 
@@ -182,6 +223,8 @@ The pyRevit output window reports:
   undo, or the native dialogs.
 - Before release acceptance, validate with a trusted `.xlsx` and `.xlsm`
   fixture: first run, rerun, no-data, same-workbook rejection, cancelled picker,
+  A:B-only `Post-Processing_v2` workbook (GWP chart only, with and without an
+  existing managed Volume chart), Dynamo-named schedule pre-check,
   workbook refresh failure, persisted post-processing values after Excel
   closes, read-only/locked file refusal, sheet placement, worksharing, undo,
   reopen, and
@@ -195,6 +238,7 @@ The pyRevit output window reports:
 | `v0.1` | `0.0.9` | 10.01.2026 | Delivered the revised DevSandbox workflow with managed GWP/material-volume charts, refresh guards, Material Accuracy reporting, and chart placement/retention safeguards. | `d7185d2` |
 | `v1.0` | `0.0.10` | 10.05.2026 | Delivered production-panel promotion with explicit raw Excel COM support, refined refresh/workbook safeguards, chart placement, and retained generated PNGs. | `0dcb4d3`, `c7ca2f9` |
 | `v1.1` | `0.0.13` | 10.22.2026 | Excel assembly compatibility and saving of successfully refreshed post-processing workbooks. | `2026d02`; main result tracked in delivery ledger. |
+| `v1.2` | `Unreleased` | 12.14.2026 | Planned: draw the GWP chart alone for A:B-only post-processing templates and pre-check the Dynamo `Material Classfication, Area, and Volume` schedule before the `z_Project Material Takeoff` fallback. | `dev.carbon-template-compat` branch commit; pending next main delivery. |
 
 Versions follow meaningful changes between adjacent mainline release snapshots,
 including the listed version inputs. Earlier development iterations are grouped
@@ -214,6 +258,18 @@ Disposable smoke passes are recorded above; Carbon workflow acceptance remains p
   compatibility changes. Live Revit/Excel acceptance remains separately
   required.
 - `0.0.9-beta` — Delivered the revised DevSandbox chart workflow.
+
+## Open questions
+
+- Should a correctly spelled `Material Classification, Area, and Volume`
+  schedule be pre-checked and exported under the workbook's expected
+  `DYN Out - Material Classficatio` worksheet name? v1.2 does not alias
+  spellings because that would silently rename an export worksheet.
+- Should a stale managed Volume chart be removed automatically when the
+  Volume chart is skipped? v1.2 leaves it and warns.
+- Owner decisions raised by the Dynamo `v1.01.0` parity review and not
+  changed here: the `Carbon Pie` family is no longer updated; schedule-title
+  cleanup edge cases for `)` and `=`; remembering workbook paths between runs.
 
 ## Backlog
 

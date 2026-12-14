@@ -4,6 +4,7 @@ from lib.carbon_gwp.workflow import (
     DEFAULT_SCHEDULE_NAMES,
     clean_schedule_title,
     has_exportable_cells,
+    initial_schedule_selection,
     safe_text,
     uniquify_worksheet_names,
     worksheet_name_for_schedule,
@@ -15,24 +16,67 @@ from lib.carbon_gwp.chart import (
     chart_percent,
     chart_slices_from_export_rows,
     chart_total,
+    evaluate_export_contract,
     fallback_chart_color,
     format_chart_amount,
     format_chart_detail,
     format_chart_label,
     format_chart_table_amount,
+    volume_skip_reason,
 )
 
 
 class CarbonGwpWorkflowTests(unittest.TestCase):
-    def test_default_schedules_include_project_material_takeoff(self):
+    def test_default_schedules_use_dynamo_material_schedule_name(self):
         self.assertEqual(
             [
-                'z_Project Material Takeoff',
+                'Material Classfication, Area, and Volume',
                 '2x Wood Wall Volume',
                 'Composite Deck Volume',
             ],
             DEFAULT_SCHEDULE_NAMES,
         )
+
+    def test_dynamo_material_schedule_exports_to_power_query_sheet_name(self):
+        self.assertEqual(
+            'DYN Out - Material Classficatio',
+            worksheet_name_for_schedule(DEFAULT_SCHEDULE_NAMES[0]))
+
+    def test_initial_selection_prefers_dynamo_material_schedule(self):
+        self.assertEqual(
+            [
+                'Material Classfication, Area, and Volume',
+                '2x Wood Wall Volume',
+                'Composite Deck Volume',
+            ],
+            initial_schedule_selection([
+                'Composite Deck Volume',
+                'z_Project Material Takeoff',
+                'Material Classfication, Area, and Volume',
+                '2x Wood Wall Volume',
+                'Other Schedule',
+            ]))
+
+    def test_initial_selection_falls_back_to_project_material_takeoff(self):
+        self.assertEqual(
+            ['z_Project Material Takeoff', 'Composite Deck Volume'],
+            initial_schedule_selection([
+                'Composite Deck Volume',
+                'z_Project Material Takeoff',
+            ]))
+
+    def test_initial_selection_ignores_case_and_spacing_not_spelling(self):
+        self.assertEqual(
+            ['material classfication,  area, and volume'],
+            initial_schedule_selection([
+                'material classfication,  area, and volume',
+            ]))
+        self.assertEqual(
+            [],
+            initial_schedule_selection([
+                'Material Classification, Area, and Volume',
+            ]))
+        self.assertEqual([], initial_schedule_selection(None))
 
     def test_has_exportable_cells_requires_a_structural_cell(self):
         self.assertFalse(has_exportable_cells([]))
@@ -150,6 +194,91 @@ class CarbonGwpWorkflowTests(unittest.TestCase):
         self.assertEqual(4.75, chart_canvas_height_inches(6))
         self.assertEqual(5.40, chart_canvas_height_inches(7))
         self.assertEqual(6.70, chart_canvas_height_inches(9))
+
+
+
+class CarbonGwpExportContractTests(unittest.TestCase):
+    def test_a_to_b_template_draws_gwp_and_skips_volume_without_row_noise(self):
+        # Mirrors the Dynamo-era Post-Processing_v2 Export sheet (A1:B4).
+        contract = evaluate_export_contract([
+            ['ConcreteGWP', 3690747.8371497993],
+            ['MasonryGWP', 1667.8351059029128],
+            ['SteelGWP', 76917.097509907981],
+            ['WoodGWP', 182224.39088414941],
+        ])
+
+        self.assertTrue(contract['gwp_valid'])
+        self.assertEqual(4, len(contract['gwp_slices']))
+        self.assertEqual('no_column', contract['volume_status'])
+        self.assertEqual([], contract['volume_slices'])
+        self.assertEqual([], contract['volume_skipped'])
+        reason = volume_skip_reason(contract['volume_status'])
+        self.assertIn('column C', reason)
+        self.assertIn('Upgrade the workbook', reason)
+
+    def test_blank_column_c_is_treated_as_absent(self):
+        contract = evaluate_export_contract([
+            ['ConcreteGWP', 10, ''],
+            ['SteelGWP', 5, None],
+        ])
+
+        self.assertEqual('no_column', contract['volume_status'])
+
+    def test_a_to_c_template_draws_both_charts(self):
+        contract = evaluate_export_contract([
+            ['ConcreteGWP', 10, 200],
+            ['SteelGWP', 5, 20],
+        ])
+
+        self.assertTrue(contract['gwp_valid'])
+        self.assertEqual('ok', contract['volume_status'])
+        self.assertEqual([200.0, 20.0],
+                         [item['value'] for item in contract['volume_slices']])
+        self.assertEqual('', volume_skip_reason(contract['volume_status']))
+
+    def test_partially_blank_column_c_draws_volume_and_skips_blank_rows(self):
+        contract = evaluate_export_contract([
+            ['ConcreteGWP', 10, 200],
+            ['SteelGWP', 5, ''],
+            ['WoodGWP', 3],
+        ])
+
+        self.assertEqual('ok', contract['volume_status'])
+        self.assertEqual(['ConcreteGWP'],
+                         [item['source_name'] for item in contract['volume_slices']])
+        self.assertEqual(
+            [(2, 'blank material volume value'),
+             (3, 'blank material volume value')],
+            [(item['row'], item['reason']) for item in contract['volume_skipped']])
+        self.assertEqual(3, len(contract['gwp_slices']))
+
+    def test_non_positive_column_c_skips_volume_with_row_reasons(self):
+        contract = evaluate_export_contract([
+            ['ConcreteGWP', 10, 0],
+            ['SteelGWP', 5, -1],
+        ])
+
+        self.assertTrue(contract['gwp_valid'])
+        self.assertEqual('no_positive', contract['volume_status'])
+        self.assertEqual(2, len(contract['volume_skipped']))
+        self.assertIn('no positive', volume_skip_reason(contract['volume_status']))
+
+    def test_both_measures_invalid_marks_gwp_invalid(self):
+        contract = evaluate_export_contract([
+            ['ConcreteGWP', 0, ''],
+            ['SteelGWP', 'n/a'],
+        ])
+
+        self.assertFalse(contract['gwp_valid'])
+        self.assertEqual([], contract['gwp_slices'])
+        self.assertEqual(2, len(contract['gwp_skipped']))
+        self.assertEqual('no_column', contract['volume_status'])
+
+    def test_gwp_invalid_with_valid_volume_is_still_gwp_invalid(self):
+        contract = evaluate_export_contract([['ConcreteGWP', '', 200]])
+
+        self.assertFalse(contract['gwp_valid'])
+        self.assertEqual('ok', contract['volume_status'])
 
 
 if __name__ == '__main__':

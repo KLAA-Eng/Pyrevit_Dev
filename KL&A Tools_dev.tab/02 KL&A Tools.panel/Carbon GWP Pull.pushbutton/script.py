@@ -2,7 +2,7 @@
 from __future__ import print_function
 
 __title__ = 'Carbon\nGWP Pull'
-__version__ = 'v1.1'
+__version__ = 'v1.2'
 
 # ╦╔╦╗╔═╗╔═╗╦═╗╔╦╗╔═╗
 # ║║║║╠═╝║ ║╠╦╝ ║ ╚═╗
@@ -99,9 +99,9 @@ from excel_com import (
 )
 from carbon_gwp.workflow import (
     DEFAULT_EXPORT_CONTAINER_PATH,
-    DEFAULT_SCHEDULE_NAMES,
     EXPORT_WORKSHEET_NAME,
     has_exportable_cells,
+    initial_schedule_selection,
     normalize_grid,
     safe_text as _safe_text,
     uniquify_worksheet_names,
@@ -110,14 +110,18 @@ from carbon_gwp.workflow import (
 from carbon_gwp.chart import (
     GWP_CHART_UNIT,
     VOLUME_CHART_UNIT,
-    chart_slices_from_export_rows,
+    VOLUME_STATUS_NO_COLUMN,
+    VOLUME_STATUS_OK,
     chart_total,
+    evaluate_export_contract,
     format_chart_amount,
     format_chart_table_amount,
+    volume_skip_reason,
 )
 from carbon_gwp.revit_chart import (
     create_or_reload_chart,
     image_bottom_left,
+    managed_chart_exists,
     render_chart_png,
     titleblock_top_right,
 )
@@ -213,7 +217,8 @@ def _select_schedules(document):
         forms.alert('No schedules were found in the active model.', title=COMMAND_TITLE, warn_icon=True)
         return None
     # Select source schedules. Pre-select the standard Carbon schedules when
-    # their names exist in the active project.
+    # their names exist in the active project; the material schedule prefers
+    # the Dynamo name and falls back to z_Project Material Takeoff.
     selected = select_from_dict(
         options,
         title=COMMAND_TITLE,
@@ -221,7 +226,7 @@ def _select_schedules(document):
         button_name='Use Schedules',
         version=__version__,
         SelectMultiple=True,
-        initial_checked_names=DEFAULT_SCHEDULE_NAMES,
+        initial_checked_names=initial_schedule_selection(list(options.keys())),
     )
     # Normalize the selection. The form can return one object or a list; the
     # length check and export loop need one consistent list shape.
@@ -777,8 +782,9 @@ def _read_export_rows(workbook_path, include_material_accuracy_check=False):
             call_method(workbook, 'UpdateLink', link_sources)
         call_method(excel, 'CalculateUntilAsyncQueriesDone')
         call_method(excel, 'CalculateFullRebuild')
-        # Read the workbook contract. The Export tab's first three columns map
-        # source names to the GWP and material-volume chart values to render.
+        # Read the workbook contract. Export column A names each source, B
+        # holds GWP, and optional C holds material volume; older A:B templates
+        # return a two-column used range.
         worksheet = _worksheet_by_name(workbook, EXPORT_WORKSHEET_NAME)
         if worksheet is None:
             raise ValueError('Worksheet not found: {}'.format(EXPORT_WORKSHEET_NAME))
@@ -948,6 +954,18 @@ def _print_report(output, metadata, exports, chart_results, material_accuracy_ch
         output.print_table(
             [[item['schedule_name'], item['worksheet_name'], item['rows'], item['columns']] for item in exports],
             columns=['Schedule', 'Worksheet', 'Rows', 'Columns'])
+    if metadata.get('volume_skip_reason'):
+        output.print_md('## Material Volume Chart')
+        output.print_md('Skipped: {}'.format(metadata['volume_skip_reason']))
+        if metadata.get('existing_volume_chart'):
+            output.print_md(metadata['existing_volume_chart'])
+        if metadata.get('volume_skipped'):
+            output.print_md('### Skipped Volume Rows')
+            output.print_table(
+                [[item.get('row'), item.get('source_name', ''),
+                  item.get('display_label', ''), item.get('reason')]
+                 for item in metadata['volume_skipped']],
+                columns=['Row', 'Source', 'Material', 'Reason'])
     for chart in chart_results:
         output.print_md('## {} Chart'.format(chart['name']))
         output.print_md('Chart slices: {}'.format(len(chart['slices'])))
@@ -1073,9 +1091,7 @@ def main():
         post_processing_workbook, include_material_accuracy_check=True)
     output.print_md('Saved refreshed post-processing workbook: {}'.format(
         post_processing_workbook))
-    gwp_slices, gwp_skipped = chart_slices_from_export_rows(export_rows, 1, 'GWP')
-    volume_slices, volume_skipped = chart_slices_from_export_rows(
-        export_rows, 2, 'material volume')
+    contract = evaluate_export_contract(export_rows)
 
     metadata = {
         'export_workbook': export_workbook,
@@ -1088,22 +1104,34 @@ def main():
             'name': 'Embodied Carbon',
             'caption': 'Total GWP',
             'unit': GWP_CHART_UNIT,
-            'slices': gwp_slices,
-            'skipped': gwp_skipped,
-        },
-        {
-            'kind': 'volume',
-            'name': 'Material Volume',
-            'caption': 'Total Volume',
-            'unit': VOLUME_CHART_UNIT,
-            'slices': volume_slices,
-            'skipped': volume_skipped,
+            'slices': contract['gwp_slices'],
+            'skipped': contract['gwp_skipped'],
         },
     ]
-    for chart in chart_results:
-        chart['total'] = chart_total(chart['slices'])
-    missing_charts = [chart['name'] for chart in chart_results if not chart['slices']]
-    if missing_charts:
+    volume_chart = {
+        'kind': 'volume',
+        'name': 'Material Volume',
+        'caption': 'Total Volume',
+        'unit': VOLUME_CHART_UNIT,
+        'slices': contract['volume_slices'],
+        'skipped': contract['volume_skipped'],
+    }
+    # GWP is required. Material volume (Export column C) is optional so the
+    # Dynamo-era A:B post-processing template still produces the GWP chart.
+    draw_volume = contract['volume_status'] == VOLUME_STATUS_OK
+    if not contract['gwp_valid']:
+        missing_charts = ['Embodied Carbon (GWP)']
+        if not draw_volume:
+            missing_charts.append('Material Volume')
+        # Report volume rows alongside the GWP failure, unless column C is
+        # absent, where a single skip reason replaces per-row noise.
+        if contract['volume_status'] == VOLUME_STATUS_NO_COLUMN:
+            metadata['volume_skip_reason'] = volume_skip_reason(
+                contract['volume_status'])
+        else:
+            chart_results.append(volume_chart)
+        for chart in chart_results:
+            chart['total'] = chart_total(chart['slices'])
         _print_report(
             output, metadata, exports, chart_results, material_accuracy_check)
         _show_material_accuracy_warning(
@@ -1114,6 +1142,28 @@ def main():
             title=COMMAND_TITLE,
             warn_icon=True)
         return
+    if draw_volume:
+        chart_results.append(volume_chart)
+    else:
+        metadata['volume_skip_reason'] = volume_skip_reason(
+            contract['volume_status'])
+        metadata['volume_skipped'] = contract['volume_skipped']
+        # A previously placed managed volume chart is left unchanged: the
+        # command never deletes chart content without fresh data to replace
+        # it. Detection is read-only and only drives the stale-chart warning.
+        try:
+            if managed_chart_exists(document, target_sheet, DB, 'volume'):
+                metadata['existing_volume_chart'] = (
+                    'An existing managed Volume chart on {} was left unchanged. '
+                    'It still shows values from an earlier run and may be stale '
+                    'or overlap the GWP chart; delete it manually if it is no '
+                    'longer wanted.'.format(TARGET_SHEET_NAME))
+        except ValueError as error:
+            metadata['existing_volume_chart'] = (
+                'Existing managed Volume chart images were left unchanged and '
+                'may be stale: {}'.format(error))
+    for chart in chart_results:
+        chart['total'] = chart_total(chart['slices'])
 
     oversized_charts = _chart_slice_limit_exceeded(chart_results)
     if oversized_charts:
@@ -1138,11 +1188,10 @@ def main():
         image_paths[chart['kind']] = image_path
         render_chart_png(chart['slices'], image_path, chart['caption'], chart['unit'])
     # INVARIANT: Import/reload is the only Revit model mutation. Revit rolls
-    # this transaction back if either image placement or reload cannot complete.
+    # this transaction back if any image placement or reload cannot complete.
     output.print_md('Updating managed charts on {}...'.format(TARGET_SHEET_NAME))
     with revit.Transaction('Carbon GWP Pull - Update Managed Charts'):
         gwp_chart = chart_results[0]
-        volume_chart = chart_results[1]
         titleblock_point = titleblock_top_right(document, target_sheet, DB)
         chart_action, image_instance = create_or_reload_chart(
             document, target_sheet, titleblock_point,
@@ -1150,13 +1199,21 @@ def main():
         gwp_chart['action'] = chart_action
         gwp_chart['instance_id'] = _element_id_value(image_instance.Id)
         gwp_image_instance = image_instance
-        chart_action, image_instance = create_or_reload_chart(
-            document, target_sheet, image_bottom_left(
-                gwp_image_instance, target_sheet, DB),
-            image_paths[volume_chart['kind']], DB, volume_chart['kind'])
-        volume_chart['action'] = chart_action
-        volume_chart['instance_id'] = _element_id_value(image_instance.Id)
+        if draw_volume:
+            chart_action, image_instance = create_or_reload_chart(
+                document, target_sheet, image_bottom_left(
+                    gwp_image_instance, target_sheet, DB),
+                image_paths[volume_chart['kind']], DB, volume_chart['kind'])
+            volume_chart['action'] = chart_action
+            volume_chart['instance_id'] = _element_id_value(image_instance.Id)
     _print_report(output, metadata, exports, chart_results, material_accuracy_check)
+    if metadata.get('volume_skip_reason'):
+        message = 'The GWP chart was {}. {}'.format(
+            chart_results[0].get('action', 'updated'),
+            metadata['volume_skip_reason'])
+        if metadata.get('existing_volume_chart'):
+            message += '\n\n' + metadata['existing_volume_chart']
+        forms.alert(message, title=COMMAND_TITLE, warn_icon=True)
     _show_material_accuracy_warning(material_accuracy_check)
 
 

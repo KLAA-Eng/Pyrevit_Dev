@@ -628,6 +628,24 @@ class CarbonGwpCommandTests(unittest.TestCase):
             [[2, 'MasonryGWP', 'Masonry', 'non-positive GWP value']],
             output.tables[1][0])
 
+    def test_report_explains_skipped_volume_chart_and_stale_image(self):
+        command = load_command_module()
+        output = FakeOutput()
+
+        command._print_report(output, {
+            'export_workbook': 'container.xlsx',
+            'post_processing_workbook': 'post.xlsx',
+            'target_sheet': 'SYNC TO CENTRAL',
+            'volume_skip_reason': 'no column C material-volume data',
+            'existing_volume_chart': 'existing managed Volume chart left unchanged',
+            'volume_skipped': [],
+        }, [], [])
+
+        self.assertIn('## Material Volume Chart', output.markdown)
+        self.assertIn('Skipped: no column C material-volume data', output.markdown)
+        self.assertIn('existing managed Volume chart left unchanged', output.markdown)
+        self.assertEqual([], output.tables)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -5,15 +5,17 @@ title:
 
 tooltip:
   en_us: |
-    Version: v1.1
-    Date: 10.22.2026
+    Version: v1.2
+    Date: 12.14.2026
+    Status: Unreleased
     _____________________________________________________________________
     Description:
 
     Export three material schedules to Excel, refresh and save the selected
     post-processing workbook, read its GWP and material-volume values, and
     create or update charts on the active
-    SYNC TO CENTRAL sheet. Requires Microsoft Excel on this workstation.
+    SYNC TO CENTRAL sheet. Workbooks without Export column C volume data
+    draw only the GWP chart. Requires Microsoft Excel on this workstation.
     _____________________________________________________________________
     How-to:
 
@@ -24,6 +26,6 @@ tooltip:
     _____________________________________________________________________
     Last update:
 
-    - [10.22.2026] v1.1 - Excel compatibility and post-processing workbook persistence correction.
+    - [12.14.2026] v1.2 - Planned support for A:B-only post-processing templates (GWP chart only) and Dynamo default schedule pre-check.
 
 author: KL&A
