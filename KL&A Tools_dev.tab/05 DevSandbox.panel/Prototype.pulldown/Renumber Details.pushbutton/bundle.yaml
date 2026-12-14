@@ -1,0 +1,24 @@
+title: Renumber Details
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.14.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Prototype: renumbers Detail Numbers on selected sheets in KL&A reading
+  order (lower right first, up each column, right to left; columns joined
+  by a wide detail read row by row). Only viewports whose type shows a
+  title are renumbered. Changes Detail Number values after a preview and
+  confirmation; ambiguous layouts are flagged for review.
+  _____________________________________________________________________
+  How-to:
+
+  -> Click the button; the active sheet is pre-checked if one is open.
+  -> Check the sheets to renumber and click Preview Renumbering.
+  -> Review the old -> new table and flagged sheets in the output window.
+  -> Confirm to write, or cancel to leave the model unchanged.
+  _____________________________________________________________________
+  Last update:
+  - [12.14.2026] v0.0 - Planned pyRevit conversion of the Renumber Details on Sheet Dynamo graph.
