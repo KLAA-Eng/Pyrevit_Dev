@@ -9,6 +9,17 @@ from __future__ import unicode_literals
 
 _LAUNCHERS = (
     {
+        'id': 'kla-beam-rxn-checker',
+        'category': 'KL&A custom',
+        'title': 'Beam Rxn Checker',
+        'relative_path': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Beam Rxn Checker.pushbutton/BeamRxnDialog.xaml',
+        'called_by': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Beam Rxn Checker.pushbutton/script.py BeamRxnDialog',
+        'description': 'DevSandbox plan-view, design-method and connection picker for reaction-tag checks.',
+        'uses_seed_data': False,
+        'sample_data_label': 'Host/model data required',
+        'can_launch': False,
+    },
+    {
         'id': 'kla-compiled-alert',
         'category': 'Compiled add-in',
         'title': 'KL&A compiled alert',

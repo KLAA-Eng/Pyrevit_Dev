@@ -1,0 +1,23 @@
+title: Beam Rxn Checker
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.14.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Prototype: checks Start/End reaction tags in chosen plan views against the KL&A typical shear tab, single angle or double angle schedules (LRFD or ASD). Finds each beam's supporting girder or column from location lines, assigns the cope, and colors the tag blue (within schedule), orange (no single support found) or red (custom connection). Converted from the Beam Rxn Checker Dynamo graphs; one command for Revit 2024-2026. Changes tag graphic overrides only.
+  _____________________________________________________________________
+  How-to:
+
+  -> Click the button; views of the "_Dynamo" view type are pre-checked when it exists.
+  -> Adjust the checked plan views, pick LRFD or ASD and the TYP connection.
+  -> Run Check colors the tags and lists every orange or red tag with its reason.
+  -> Reset Tag Colors clears overrides on reaction tags in the checked views.
+  _____________________________________________________________________
+  Last update:
+  - [12.14.2026] v0.0 - Planned DevSandbox conversion of the Beam Rxn Checker Dynamo graphs.
+min_revit_version: 2024
+engine:
+  clean: true
