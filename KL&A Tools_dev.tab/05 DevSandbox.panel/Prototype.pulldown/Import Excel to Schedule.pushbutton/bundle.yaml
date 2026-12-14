@@ -1,0 +1,26 @@
+title: Import Excel to Schedule
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.14.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Prototype: fills a Revit key schedule from an Excel worksheet. The first
+  worksheet row holds schedule parameter names; each following row creates
+  or updates one key, matched by Key Name so re-imports do not duplicate rows.
+  Values are checked against each parameter's type before any change.
+  _____________________________________________________________________
+  How-to:
+
+  -> Pick the key schedule, then the Excel workbook (and worksheet if several).
+  -> Review the column mapping in the output window and choose how rows match keys.
+  -> Optionally remove keys missing from Excel; deletion is listed and confirmed.
+  -> Confirm the summary; problem cells are reported, and Ctrl+Z undoes the import.
+  _____________________________________________________________________
+  Last update:
+  - [12.14.2026] v0.0 - Planned conversion of the Import Excel to Revit Dynamo graph.
+min_revit_version: 2024
+engine:
+  clean: true
