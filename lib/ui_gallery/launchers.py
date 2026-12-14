@@ -166,6 +166,19 @@ _LAUNCHERS = (
         'can_launch': True,
     },
     {
+        'id': 'kla-risa-beam-import',
+        'category': 'KL&A custom',
+        'title': 'Import RISA Beam Data settings',
+        'relative_path': ('KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/'
+                          'Import RISA Beam Data.pushbutton/RisaImportDialog.xaml'),
+        'called_by': ('KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/'
+                      'Import RISA Beam Data.pushbutton/script.py ImportDialog'),
+        'description': 'DevSandbox RISA import settings: workbook, families, plan views and D/C colors.',
+        'uses_seed_data': False,
+        'sample_data_label': 'Host/model data required',
+        'can_launch': False,
+    },
+    {
         'id': 'kla-select-from-dict',
         'category': 'KL&A custom',
         'title': 'KL&A list selection',

@@ -1,0 +1,24 @@
+title: Import RISA Beam Data
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.14.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Prototype: imports a RISA A-beam export workbook, matches rows to
+  structural framing by Mark, sets each beam's type from the shape column
+  and writes studs, camber, reactions, torsion and the D/C flag. Draws
+  colored filled regions behind D/C-flagged beam tags in chosen plan views.
+  Re-runs replace this tool's earlier highlights. Requires Microsoft Excel.
+  _____________________________________________________________________
+  How-to:
+
+  -> Click the button and pick the workbook, sheet and header rows.
+  -> Choose the framing family, tag family, filled region type, plan views
+     and D/C colors, then click Import.
+  -> Confirm the summary and review the pyRevit report.
+  _____________________________________________________________________
+  Last update:
+  - [12.14.2026] v0.0 - Planned DevSandbox conversion of the Dynamo graph.
