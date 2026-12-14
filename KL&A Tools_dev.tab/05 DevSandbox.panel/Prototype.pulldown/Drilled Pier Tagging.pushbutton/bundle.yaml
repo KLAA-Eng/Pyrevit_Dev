@@ -1,0 +1,26 @@
+title: Drilled Pier Tagging
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.14.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Prototype: numbers drilled piers flagged "Import Loads from RAM SS" in
+  analysis-program order (bottom-left, up then over), writes compression,
+  tension, and shear loads from the drilled pier spreadsheet's "Drilled Pier
+  Dynamo Import" tab, and tags the piers in a chosen plan view. Previews
+  matched, unmatched, and ambiguous piers before changing the model.
+  Revit 2024+; Excel required.
+  _____________________________________________________________________
+  How-to:
+
+  -> Renumber foundations in RAM SS, RAM Concept, or ETABS and fill the spreadsheet.
+  -> Click the button, pick the spreadsheet, the analysis program, and the tag view.
+  -> Review the preview in the output window, then choose Write to model.
+  -> Compare the analysis map in the plan with the analysis model.
+  _____________________________________________________________________
+  Last update:
+  - [12.14.2026] v0.0 - Planned pyRevit conversion of the Drilled Pier Tagging Dynamo graph.
+min_revit_version: 2024
