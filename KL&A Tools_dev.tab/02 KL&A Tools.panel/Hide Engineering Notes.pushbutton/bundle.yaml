@@ -5,23 +5,25 @@ title:
 
 tooltip:
   en_us: |
-    Version: v1.1
-    Date: 10.05.2026
+    Version: v1.2
+    Date: 12.14.2026
+    Status: Unreleased
     _____________________________________________________________________
     Description:
 
-    Hide or unhide matching KL&A engineering-note text in supported views
-    and sheets that appear in the Sheet List. Changes visibility only.
+    Hide or unhide matching KL&A engineering-note text and URL_KLAA_17GA
+    engineer-note symbols in supported views and sheets that appear in the
+    Sheet List. Changes visibility only.
     _____________________________________________________________________
     How-to:
 
     -> Click the button and choose Hide or Unhide.
-    -> Review changed, already, skipped, and failed results in the output.
+    -> Review changed, already, skipped, and failed results per kind
+       (notes and symbols) in the output.
     -> Hold Shift while clicking for detailed diagnostics.
     _____________________________________________________________________
     Last update:
 
-    - [10.05.2026] v1.1 - 0.0.10: Delivered broader supported views and dependent-view handling; plain pushbutton with changed/already/skipped/failed output reporting.
-    - [07.16.2026] v1.0 - 0.0.0.beta: Delivered hide/unhide engineering-note text with eligible-sheet/view filtering, type-name normalization, action dialog, and diagnostics.
+    - [12.14.2026] v1.2 - Planned: also hides/unhides URL_KLAA_17GA engineer-note symbols, reported separately from notes.
 
 author: KL&A

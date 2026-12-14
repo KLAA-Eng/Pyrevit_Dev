@@ -1,13 +1,27 @@
 # -*- coding: utf-8 -*-
 
 __title__ = "Hide/Unhide\nEng Notes"
-__version__ = "v1.1"
+__version__ = "v1.2"
 
 from pyrevit import revit, DB, forms, script
 import clr
 
 clr.AddReference("System")
 from System.Collections.Generic import List
+
+from engineering_notes import (
+    KIND_NOTE,
+    KIND_SYMBOL,
+    NORMALIZED_NOTE_PREFIX,
+    NORMALIZED_SYMBOL_NAME,
+    SYMBOL_NAME,
+    is_engineer_note_type,
+    is_engineer_symbol,
+    new_kind_counts,
+    report_lines,
+    total_changed,
+    total_count,
+)
 from Autodesk.Revit.UI import (
     TaskDialog,
     TaskDialogCommandLinkId,
@@ -30,8 +44,6 @@ try:
 except NameError:
     pass
 
-TEXTNOTE_TYPE_PREFIX = u"KLAA - ENGINEER'S NOTE"
-
 TARGET_VIEW_TYPES = {
     DB.ViewType.EngineeringPlan,
     DB.ViewType.Legend,
@@ -46,26 +58,6 @@ TARGET_VIEW_TYPES = {
     DB.ViewType.Section,
     DB.ViewType.Elevation,
 }
-
-
-def normalize_name(s):
-    """Return a comparable engineering-note type name.
-
-    Args:
-        s: Text note type name, or ``None`` when the type cannot be read.
-
-    Returns:
-        A trimmed, uppercase unicode string with apostrophe and nonbreaking
-        space variants normalized.
-    """
-    if s is None:
-        return u""
-    s = s.replace(u"\u2019", u"'").replace(u"\u2018", u"'")  # curly -> straight
-    s = s.replace(u"\u00a0", u" ")                            # nbsp -> space
-    return s.strip().upper()
-
-
-NORMALIZED_PREFIX = normalize_name(TEXTNOTE_TYPE_PREFIX)
 
 
 def get_elementid_value(eid):
@@ -105,6 +97,46 @@ def get_textnote_type_name(note):
     if p and p.HasValue:
         return p.AsString()
     return note_type.Name
+
+
+def get_symbol_names(instance):
+    """Return a generic annotation instance's type and family names.
+
+    Args:
+        instance: Revit generic annotation instance in ``doc``.
+
+    Returns:
+        ``(type_name, family_name)``; either value is ``None`` when it cannot
+        be read.
+    """
+    symbol = doc.GetElement(instance.GetTypeId())
+    if symbol is None:
+        return None, None
+
+    type_name = None
+    try:
+        p = symbol.get_Parameter(DB.BuiltInParameter.SYMBOL_NAME_PARAM)
+        if p and p.HasValue:
+            type_name = p.AsString()
+    except Exception:
+        type_name = None
+    if not type_name:
+        try:
+            type_name = DB.Element.Name.__get__(symbol)
+        except Exception:
+            type_name = None
+
+    family_name = None
+    try:
+        family_name = symbol.FamilyName
+    except Exception:
+        family_name = None
+    if not family_name:
+        try:
+            family_name = symbol.Family.Name
+        except Exception:
+            family_name = None
+    return type_name, family_name
 
 
 def is_dependent_view(view):
@@ -184,9 +216,7 @@ def collect_matching_textnotes(document):
         type_name = get_textnote_type_name(note)
         key = type_name if type_name is not None else u"<unnamed / no type>"
 
-        is_match = bool(
-            type_name and normalize_name(type_name).startswith(NORMALIZED_PREFIX)
-        )
+        is_match = is_engineer_note_type(type_name)
 
         if key not in census:
             census[key] = [0, is_match]
@@ -195,6 +225,40 @@ def collect_matching_textnotes(document):
         if is_match:
             matches.append(note)
 
+    return matches, census
+
+
+def collect_matching_symbols(document):
+    """Collect generic annotations that are the engineer-note symbol.
+
+    Args:
+        document: Active Revit project document.
+
+    Returns:
+        A tuple of matching instances and a census mapping each matched
+        ``family : type`` label to its instance count. An instance matches
+        when its type name or family name equals ``SYMBOL_NAME`` after
+        normalization. The function only reads the document.
+    """
+    instances = (
+        DB.FilteredElementCollector(document)
+        .OfCategory(DB.BuiltInCategory.OST_GenericAnnotation)
+        .WhereElementIsNotElementType()
+        .ToElements()
+    )
+
+    matches = []
+    census = {}
+    for instance in instances:
+        try:
+            type_name, family_name = get_symbol_names(instance)
+        except Exception:
+            continue
+        if not is_engineer_symbol(type_name, family_name):
+            continue
+        label = u"{} : {}".format(family_name or u"?", type_name or u"?")
+        census[label] = census.get(label, 0) + 1
+        matches.append(instance)
     return matches, census
 
 
@@ -300,21 +364,23 @@ def get_placed_dependents(document, view, placed_view_ids, target_view_dict):
     return placed
 
 
-def build_view_note_map(document, target_views, matching_notes,
+def build_view_note_map(document, target_views, matching_targets,
                         allowed_sheet_ids, placed_view_ids, diag):
-    """Map eligible engineering notes to the views where visibility will change.
+    """Map eligible notes and symbols to the views where visibility will change.
 
     Args:
         document: Active Revit project document.
         target_views: Supported, non-template Revit views.
-        matching_notes: TextNote instances whose type matches the prefix.
+        matching_targets: ``(element, kind)`` pairs for matching text notes
+            (``KIND_NOTE``) and engineer-note symbols (``KIND_SYMBOL``).
         allowed_sheet_ids: Integer IDs for sheets in the Sheet List.
         placed_view_ids: Integer IDs for views placed on eligible sheets.
         diag: Diagnostics dictionary updated with exclusions and eligibility.
 
     Returns:
-        A mapping of integer view IDs to their View object and note ElementIds.
-        This function reads visibility eligibility but does not change it.
+        A mapping of integer view IDs to their View object and
+        ``(ElementId, kind)`` items. This function reads visibility
+        eligibility but does not change it.
     """
     target_view_dict = {}
     for v in target_views:
@@ -325,17 +391,18 @@ def build_view_note_map(document, target_views, matching_notes,
     view_note_map = {}
     dependent_view_keys = set()
 
-    def add_note_to_view(key, view, note_id, via_dependent=False):
-        """Add one note ID to a target view without duplicates."""
+    def add_note_to_view(key, view, note_id, kind, via_dependent=False):
+        """Add one element ID to a target view without duplicates."""
         if key not in view_note_map:
-            view_note_map[key] = {"view": view, "ids": []}
+            view_note_map[key] = {"view": view, "ids": [], "seen": set()}
             if via_dependent:
                 dependent_view_keys.add(key)
-        # avoid duplicate ids per view
-        if note_id not in view_note_map[key]["ids"]:
-            view_note_map[key]["ids"].append(note_id)
+        id_key = get_elementid_value(note_id)
+        if id_key not in view_note_map[key]["seen"]:
+            view_note_map[key]["seen"].add(id_key)
+            view_note_map[key]["ids"].append((note_id, kind))
 
-    for note in matching_notes:
+    for note, kind in matching_targets:
         owner_view_id = note.OwnerViewId
         if owner_view_id == DB.ElementId.InvalidElementId:
             diag["notes_no_owner_view"] += 1
@@ -385,23 +452,25 @@ def build_view_note_map(document, target_views, matching_notes,
 
         try:
             if not note.CanBeHidden(view):
-                diag["notes_skipped_not_hideable"] += 1
+                diag["kinds"][kind]["not_hideable"] += 1
                 continue
         except Exception as ex:
+            diag["kinds"][kind]["failed"] += 1
             diag["state_check_failures"].append(
-                u"View '{}': CanBeHidden failed: {}".format(view.Name, ex))
+                u"View '{}', {} {}: CanBeHidden failed: {}".format(
+                    view.Name, kind, get_elementid_value(note.Id), ex))
             continue
 
-        diag["notes_eligible"] += 1
+        diag["kinds"][kind]["eligible"] += 1
 
         # Apply the owner-view change first. Revit may propagate it to
         # dependents, but each placed dependent is evaluated independently.
-        add_note_to_view(key, view, note.Id)
+        add_note_to_view(key, view, note.Id, kind)
 
         # Target placed dependents explicitly so their visibility is evaluated
         # even when primary-view propagation does not apply.
         for dkey, dv in placed_dependents:
-            add_note_to_view(dkey, dv, note.Id, via_dependent=True)
+            add_note_to_view(dkey, dv, note.Id, kind, via_dependent=True)
 
     diag["dependent_views_targeted"] = len(dependent_view_keys)
     return view_note_map
@@ -417,7 +486,8 @@ def ask_hide_or_unhide():
     dlg = TaskDialog("Hide Engineering Notes")
     dlg.TitleAutoPrefix = False
     dlg.MainInstruction = "Choose action"
-    dlg.MainContent = "Select whether to hide or unhide engineer notes."
+    dlg.MainContent = ("Select whether to hide or unhide engineer notes "
+                       "and {} symbols.".format(SYMBOL_NAME))
     dlg.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, "Hide engineer notes")
     dlg.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, "Unhide engineer notes")
     dlg.CommonButtons = TaskDialogCommonButtons.Cancel
@@ -432,6 +502,7 @@ def ask_hide_or_unhide():
 
 
 def print_diagnostics(diag, census, target_views, matching_notes,
+                      symbol_census, matching_symbols,
                       allowed_sheet_ids, placed_view_ids, view_note_map):
     """Print the Shift-click diagnostic report to pyRevit output.
 
@@ -440,6 +511,8 @@ def print_diagnostics(diag, census, target_views, matching_notes,
         census: Text note type-name census from ``collect_matching_textnotes``.
         target_views: Supported views inspected by the command.
         matching_notes: Notes whose type names match the configured prefix.
+        symbol_census: Matched symbol census from ``collect_matching_symbols``.
+        matching_symbols: Generic annotations matching ``SYMBOL_NAME``.
         allowed_sheet_ids: Eligible Sheet List IDs.
         placed_view_ids: Views placed on eligible sheets.
         view_note_map: Eligible notes grouped by target view.
@@ -457,7 +530,8 @@ def print_diagnostics(diag, census, target_views, matching_notes,
 
     lines.append(u"")
     lines.append(u"--- STAGE 1: Text note type names found in model ---")
-    lines.append(u"Prefix filter (normalized): {}".format(repr(NORMALIZED_PREFIX)))
+    lines.append(u"Prefix filter (normalized): {}".format(
+        repr(NORMALIZED_NOTE_PREFIX)))
     if not census:
         lines.append(u"  !! No TextNote instances exist in this model at all.")
     for name in sorted(census.keys()):
@@ -467,6 +541,17 @@ def print_diagnostics(diag, census, target_views, matching_notes,
     lines.append(u"  Matching note instances: {}".format(len(matching_notes)))
     if not matching_notes:
         lines.append(u"  >> ROOT CAUSE LIKELY HERE: no type name matched the prefix.")
+
+    lines.append(u"")
+    lines.append(u"--- STAGE 1b: Engineer-note symbols (generic annotations) ---")
+    lines.append(u"Type or family name equals (normalized): {}".format(
+        repr(NORMALIZED_SYMBOL_NAME)))
+    if not symbol_census:
+        lines.append(u"  No matching generic annotation instances in model.")
+    for name in sorted(symbol_census.keys()):
+        lines.append(u"  [MATCH] x{:<4} {}".format(
+            symbol_census[name], repr(name)))
+    lines.append(u"  Matching symbol instances: {}".format(len(matching_symbols)))
 
     lines.append(u"")
     lines.append(u"--- STAGE 2: Target views ---")
@@ -499,7 +584,7 @@ def print_diagnostics(diag, census, target_views, matching_notes,
         lines.append(u"  !! Sheet scan error: {}".format(e))
 
     lines.append(u"")
-    lines.append(u"--- STAGE 4: Why matching notes were excluded ---")
+    lines.append(u"--- STAGE 4: Why matching notes/symbols were excluded ---")
     lines.append(u"  No owner view: {}".format(diag["notes_no_owner_view"]))
     if diag["notes_owner_not_target"]:
         lines.append(u"  Owner view type NOT in TARGET_VIEW_TYPES:")
@@ -514,24 +599,28 @@ def print_diagnostics(diag, census, target_views, matching_notes,
         diag["notes_view_not_placed"]))
     lines.append(u"  Qualified ONLY via placed dependent views: {}".format(
         diag["notes_qualified_via_dependents"]))
-    lines.append(u"  Skipped (not hideable): {}".format(
-        diag["notes_skipped_not_hideable"]))
-    lines.append(u"  ELIGIBLE notes surviving all filters: {}".format(
-        diag["notes_eligible"]))
+    notes = diag["kinds"][KIND_NOTE]
+    symbols = diag["kinds"][KIND_SYMBOL]
+    lines.append(u"  Skipped (not hideable): notes {}, symbols {}".format(
+        notes["not_hideable"], symbols["not_hideable"]))
+    lines.append(u"  ELIGIBLE surviving all filters: notes {}, symbols {}".format(
+        notes["eligible"], symbols["eligible"]))
 
     lines.append(u"")
     lines.append(u"--- STAGE 5: Hide/Unhide execution ---")
-    lines.append(u"  Views/sheets with eligible notes: {}".format(len(view_note_map)))
+    lines.append(u"  Views/sheets with eligible items: {}".format(len(view_note_map)))
     lines.append(u"  Dependent views explicitly targeted: {}".format(
         diag["dependent_views_targeted"]))
-    lines.append(u"  Skipped (already in requested state): {}".format(
-        diag["notes_already_in_state"]))
+    lines.append(u"  Skipped (already in requested state): notes {}, symbols {}".format(
+        notes["already"], symbols["already"]))
     lines.append(u"  Failed state checks: {}".format(
         len(diag["state_check_failures"])))
-    lines.append(u"  Changed in views: {}".format(diag["view_notes_changed"]))
-    lines.append(u"    ...of which in dependent views: {}".format(
-        diag["dependent_notes_changed"]))
-    lines.append(u"  Changed on sheets: {}".format(diag["sheet_notes_changed"]))
+    lines.append(u"  Changed in views: notes {}, symbols {}".format(
+        notes["view_changed"], symbols["view_changed"]))
+    lines.append(u"    ...of which in dependent views: notes {}, symbols {}".format(
+        notes["dependent_changed"], symbols["dependent_changed"]))
+    lines.append(u"  Changed on sheets: notes {}, symbols {}".format(
+        notes["sheet_changed"], symbols["sheet_changed"]))
     for failure in diag["state_check_failures"][:10]:
         lines.append(u"  !! STATE CHECK FAILED: {}".format(failure))
     for f in diag["hide_failures"]:
@@ -561,23 +650,23 @@ diag = {
     "notes_sheet_not_in_list": 0,
     "notes_view_not_placed": 0,
     "notes_qualified_via_dependents": 0,
-    "notes_skipped_not_hideable": 0,
     "state_check_failures": [],
-    "notes_eligible": 0,
-    "notes_already_in_state": 0,
-    "view_notes_changed": 0,
-    "dependent_notes_changed": 0,
-    "sheet_notes_changed": 0,
+    "kinds": new_kind_counts(),
     "dependent_views_targeted": 0,
     "hide_failures": [],
 }
 
 target_views = collect_target_views(doc)
 matching_notes, type_census = collect_matching_textnotes(doc)
+matching_symbols, symbol_census = collect_matching_symbols(doc)
+matching_targets = (
+    [(note, KIND_NOTE) for note in matching_notes] +
+    [(symbol, KIND_SYMBOL) for symbol in matching_symbols]
+)
 allowed_sheet_ids, placed_view_ids = \
     collect_allowed_sheet_ids_and_placed_view_ids(doc, diag)
 view_note_map = build_view_note_map(
-    doc, target_views, matching_notes,
+    doc, target_views, matching_targets,
     allowed_sheet_ids, placed_view_ids, diag
 )
 
@@ -588,30 +677,36 @@ if view_note_map:
             ids_for_view = item["ids"]
             view_is_dependent = is_dependent_view(view)
             valid_ids = []
+            valid_kinds = []
+            kinds = diag["kinds"]
 
-            for eid in ids_for_view:
+            for eid, kind in ids_for_view:
                 el = doc.GetElement(eid)
                 if el is None:
+                    kinds[kind]["failed"] += 1
                     diag["state_check_failures"].append(
-                        u"View '{}': note {} no longer exists.".format(
-                            view.Name, get_elementid_value(eid)))
+                        u"View '{}': {} {} no longer exists.".format(
+                            view.Name, kind, get_elementid_value(eid)))
                     continue
                 try:
                     if hide_elements:
                         if el.IsHidden(view):
-                            diag["notes_already_in_state"] += 1
+                            kinds[kind]["already"] += 1
                         elif el.CanBeHidden(view):
                             valid_ids.append(eid)
+                            valid_kinds.append(kind)
                         else:
-                            diag["notes_skipped_not_hideable"] += 1
+                            kinds[kind]["not_hideable"] += 1
                     elif el.IsHidden(view):
                         valid_ids.append(eid)
+                        valid_kinds.append(kind)
                     else:
-                        diag["notes_already_in_state"] += 1
+                        kinds[kind]["already"] += 1
                 except Exception as ex:
+                    kinds[kind]["failed"] += 1
                     diag["state_check_failures"].append(
-                        u"View '{}', note {}: {}".format(
-                            view.Name, get_elementid_value(eid), ex))
+                        u"View '{}', {} {}: {}".format(
+                            view.Name, kind, get_elementid_value(eid), ex))
 
             if not valid_ids:
                 continue
@@ -623,51 +718,46 @@ if view_note_map:
                 else:
                     view.UnhideElements(net_ids)
 
-                if view.ViewType == DB.ViewType.DrawingSheet:
-                    diag["sheet_notes_changed"] += len(valid_ids)
-                else:
-                    diag["view_notes_changed"] += len(valid_ids)
-                    if view_is_dependent:
-                        diag["dependent_notes_changed"] += len(valid_ids)
+                for kind in valid_kinds:
+                    if view.ViewType == DB.ViewType.DrawingSheet:
+                        kinds[kind]["sheet_changed"] += 1
+                    else:
+                        kinds[kind]["view_changed"] += 1
+                        if view_is_dependent:
+                            kinds[kind]["dependent_changed"] += 1
             except Exception as ex:
+                for kind in valid_kinds:
+                    kinds[kind]["failed"] += 1
                 diag["hide_failures"].append(
-                    u"View '{}': {}".format(view.Name, ex))
+                    u"View '{}' ({} item(s)): {}".format(
+                        view.Name, len(valid_ids), ex))
 
         doc.Regenerate()
 
 if DEBUG:
     print_diagnostics(diag, type_census, target_views, matching_notes,
+                      symbol_census, matching_symbols,
                       allowed_sheet_ids, placed_view_ids, view_note_map)
-
-total_changed = diag["view_notes_changed"] + diag["sheet_notes_changed"]
-failed_count = len(diag["state_check_failures"]) + len(diag["hide_failures"])
 
 output.print_md("# Hide Engineering Notes")
 output.print_md("**Action:** {}".format(action_label))
-output.print_md("**Changed in views:** {}".format(
-    diag["view_notes_changed"]))
-output.print_md("**Changed on sheets:** {}".format(
-    diag["sheet_notes_changed"]))
-output.print_md("**Already {}:** {}".format(
-    action_word, diag["notes_already_in_state"]))
-output.print_md("**Skipped (not hideable):** {}".format(
-    diag["notes_skipped_not_hideable"]))
-output.print_md("**Failed (state/write error):** {}".format(failed_count))
+for line in report_lines(diag["kinds"], action_word, bool(matching_symbols)):
+    output.print_md(line)
 
-if total_changed == 0:
-    if not matching_notes:
+if total_changed(diag["kinds"]) == 0:
+    if not matching_targets:
         reason = (u"No text notes matched the type prefix. Hold Shift while "
                   u"clicking to review the type-name census.")
     elif diag["notes_owner_not_target"]:
         worst = max(diag["notes_owner_not_target"].items(),
                     key=lambda kv: kv[1])
-        reason = (u"Matching notes exist, but their owner views are not "
+        reason = (u"Matching items exist, but their owner views are not "
                   u"supported (most common: {}).").format(worst[0])
     elif len(allowed_sheet_ids) == 0 and diag["sheets_total"] > 0:
         reason = (u"No sheets qualified via 'Appears In Sheet List' "
                   u"({} sheets scanned).").format(diag["sheets_total"])
-    elif diag["notes_already_in_state"]:
-        reason = u"All eligible notes were already {}.".format(action_word)
+    elif total_count(diag["kinds"], "already"):
+        reason = u"All eligible items were already {}.".format(action_word)
     else:
         reason = u"Review the reported skips and failures before retrying."
     output.print_md("## Nothing changed")
