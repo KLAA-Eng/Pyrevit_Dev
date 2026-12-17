@@ -74,15 +74,6 @@
                 <Button x:Name="UI_main_button" Click="button_run" Content="Rename" Width="216" Height="32"
                         FontSize="14" Margin="0,8,0,16" HorizontalAlignment="Center"
                         Style="{StaticResource KLCodeActionButton}"/>
-                <Border x:Name="result_panel" Visibility="Collapsed" Margin="5,0,5,8"
-                        BorderBrush="{StaticResource border_green_dark}" BorderThickness="1"
-                        CornerRadius="10" Padding="10">
-                    <StackPanel>
-                        <TextBlock x:Name="result_summary" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                        <TextBox x:Name="result_details" Height="140" IsReadOnly="True"
-                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
-                    </StackPanel>
-                </Border>
             </StackPanel>
         </StackPanel>
 
@@ -97,7 +88,7 @@
                            RequestNavigate="Hyperlink_RequestNavigate"
                            Style="{StaticResource KLCodeFooterLink}">Prototype</Hyperlink>
             </TextBlock>
-            <TextBlock x:Name="footer_version" Grid.Column="1" Text="Version: 1.0"
+            <TextBlock x:Name="footer_version" Grid.Column="1"
                        Style="{StaticResource KLCodeFooterVersion}"/>
             <TextBlock Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0">
                 <Hyperlink NavigateUri="https://forms.microsoft.com/Pages/ResponsePage.aspx?id=Bfmd9K3MFkqVWdMqprbPvvfxx29Ur-NGhLTDKxuFAqVUMU1OMUpRWDRKUDBMNEFEMlQ2SEJJNFdCUi4u"

@@ -92,7 +92,8 @@ def get_selected_rooms(uidoc=uidoc, exitscript = True):
 
 
 #>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> GET VIEWS
-def get_selected_views(given_uidoc = uidoc, exit_if_none = False, title = '__title__', version = 'Version: _'):
+def get_selected_views(given_uidoc = uidoc, exit_if_none = False, title = '__title__',
+                       version = 'Version: _', initial_checked_names = None):
     """Function to get selected views. If none selected give a menu for a user to select views.
     ALL_VIEW_TYPES = [ViewPlan, ViewSection, View3D , ViewSchedule, View, ViewDrafting]
     LastUpdates:
@@ -110,7 +111,9 @@ def get_selected_views(given_uidoc = uidoc, exit_if_none = False, title = '__tit
     if not selected_views:
         all_views = FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Views).WhereElementIsNotElementType().ToElements()
         dict_views = {view.Name:view for view in all_views}
-        selected_views = select_from_dict(dict_views, title=title, label = 'Select Views', button_name='Select', version=version)
+        selected_views = select_from_dict(dict_views, title=title, label='Select Views',
+                                          button_name='Select', version=version,
+                                          initial_checked_names=initial_checked_names)
 
     # EXIT IF STILL NONE SELECTED
     if not selected_views and exit_if_none:
