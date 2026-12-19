@@ -1,0 +1,15 @@
+title:
+  en_us: Steel Weight Breakdown
+tooltip:
+  en_us: |-
+    Version: v0.0
+    Status: Unreleased
+    Date: 12.18.2026
+    Description:
+    Export a CSV of steel girder, joist, and column counts, lengths, and US short tons by size.
+    How-to:
+    - Run with the project open and choose where to save the CSV.
+    - Review any unclassified framing and missing lengths or weights in the CSV.
+    Last update:
+    - [12.18.2026] v0.0 - Initial steel weight breakdown export.
+author: KL&A
