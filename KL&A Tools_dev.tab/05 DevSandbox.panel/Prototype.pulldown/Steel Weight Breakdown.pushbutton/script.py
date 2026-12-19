@@ -3,16 +3,13 @@
 __title__ = 'Steel Weight Breakdown'
 __version__ = 'v0.0'
 
-import os
-import tempfile
-
 from System import Exception as DotNetException
-from System.IO import File
 from pyrevit import DB, forms, revit
+from pyrevit.revit.db.query import get_name
 
+from steel_weight.drafting import write_drafting_tables
 from steel_weight.takeoff import (
-    GROUPS, member_group, positive_quantity, summarize_members,
-    wide_flange_lb_per_foot, write_breakdown,
+    UNCLASSIFIED, member_group, positive_quantity, summarize_members, wide_flange_lb_per_foot,
 )
 
 
@@ -68,18 +65,17 @@ def _weight_per_foot(element, symbol, size):
     for owner in (element, symbol):
         value = _linear_weight(owner.get_Parameter(nominal))
         if value is not None:
-            return value, 'Revit nominal weight'
+            return value
     for owner in (element, symbol):
         for name in ('Weight per Foot', 'Weight per Length', 'Weight per Unit Length',
                      'Nominal Weight', 'Linear Weight', 'Mass per Unit Length', 'Weight'):
             for parameter in owner.GetParameters(name):
                 value = _linear_weight(parameter)
                 if value is not None:
-                    return value, 'Revit linear weight'
-    value = wide_flange_lb_per_foot(size)
-    if value is not None:
-        return value, 'AISC W designation'
-    return None, None
+                    return value
+    if size.upper() == '2L5X5X3/8':
+        return 24.6  # Published nominal weight for two L5x5x3/8 angles.
+    return wide_flange_lb_per_foot(size)
 
 
 def _members(doc):
@@ -96,51 +92,37 @@ def _members(doc):
             if element.StructuralMaterialType != DB.Structure.StructuralMaterialType.Steel:
                 continue
             symbol = element.Symbol
-            size = DB.Element.Name.GetValue(symbol).strip() or 'Unspecified'
+            size = get_name(symbol).strip() or 'Unspecified'
             usage = '' if is_column else element.StructuralUsage.ToString()
             group = member_group(is_column, usage, symbol.FamilyName, size)
             if group is not None:
-                weight, basis = _weight_per_foot(element, symbol, size)
-                yield group, size, _length_ft(doc, element, is_column), weight, basis
-
-
-def _save_csv(path, summaries):
-    handle, temporary_path = tempfile.mkstemp(suffix='.tmp', dir=os.path.dirname(path))
-    os.close(handle)
-    try:
-        write_breakdown(temporary_path, summaries)
-        if File.Exists(path):
-            File.Replace(temporary_path, path, None)
-        else:
-            File.Move(temporary_path, path)
-    finally:
-        if File.Exists(temporary_path):
-            File.Delete(temporary_path)
+                weight = _weight_per_foot(element, symbol, size) if group in ('Girders', 'Columns') else None
+                yield group, size, _length_ft(doc, element, is_column), weight
 
 
 def main():
     doc = revit.doc
     if doc is None or doc.IsFamilyDocument:
-        forms.alert('Open a Revit project to export its steel members.', title=__title__)
+        forms.alert('Open a Revit project to create steel weight tables.', title=__title__)
         return
     summaries = summarize_members(_members(doc))
-    if not summaries:
-        forms.alert('No eligible steel framing or columns were found in the host model.', title=__title__)
-        return
-    path = forms.save_file(files_filter='CSV files (*.csv)|*.csv',
-                           default_name='Steel Weight Breakdown.csv', title=__title__)
-    if not path:
-        return
     try:
-        _save_csv(path, summaries)
-    except (IOError, OSError, DotNetException) as error:
-        forms.alert('The CSV could not be saved.\n\n{}'.format(error), title=__title__)
+        views = write_drafting_tables(doc, summaries)
+    except (ValueError, DotNetException) as error:
+        forms.alert('The drafting tables could not be updated.\n\n{}'.format(error), title=__title__)
         return
-    review = sum(row['count'] for row in summaries if row['group'] == GROUPS[3])
-    missing_weight = sum(row['missing_weight'] for row in summaries)
-    message = ('Saved the steel weight breakdown to:\n{}\n\n'
-               'Unclassified framing: {}\nMembers without computed weight: {}')
-    forms.alert(message.format(path, review, missing_weight), title=__title__)
+    reported = [row for row in summaries if row['group'] != UNCLASSIFIED]
+    unclassified = sum(row['count'] for row in summaries if row['group'] == UNCLASSIFIED)
+    missing_length = sum(row['missing_length'] for row in reported)
+    missing_weight = sum(row['missing_weight'] for row in reported)
+    message = 'Updated these drafting views:\n' + '\n'.join(view.Name for view in views)
+    if unclassified:
+        message += '\n\nUnclassified framing outside the tables: {}'.format(unclassified)
+    if missing_length or missing_weight:
+        message += ('\n\nMembers without length: {}\nGirders or columns without weight: {}'
+                    '\nAn asterisk marks a partial total. A dash marks an unavailable quantity.'
+                    ).format(missing_length, missing_weight)
+    forms.alert(message, title=__title__)
 
 
 if __name__ == '__main__':

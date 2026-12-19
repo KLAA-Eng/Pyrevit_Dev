@@ -1,20 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Roll up modeled steel quantities for the size breakdown CSV."""
+"""Classify and summarize steel quantities for the drafting tables."""
 from __future__ import unicode_literals
 
-import codecs
-import csv
 import math
 import re
-import sys
+from decimal import Decimal, ROUND_HALF_UP
 
 
-GROUPS = ('Girders', 'Joists', 'Columns', 'Review - unclassified framing')
-CSV_HEADER = (
-    'Group', 'Size', 'Element Count', 'Known Length (ft)',
-    'Known Weight (US short tons)', 'Members Missing Length',
-    'Members Missing Weight', 'Weight Basis',
-)
+TABLE_GROUPS = ('Girders', 'Joists', 'Columns')
+UNCLASSIFIED = 'Review - unclassified framing'
+GROUPS = TABLE_GROUPS + (UNCLASSIFIED,)
 
 _JOIST_GIRDER = re.compile(r'\bjoist[\s_-]+girder\b', re.I)
 _JOIST_NAME = re.compile(r'\bjoist\b|^\s*\d+\s*(?:K|LH|DLH)\s*\d+[A-Z]?\s*$', re.I)
@@ -34,7 +29,7 @@ def member_group(is_column, usage, family, size):
         return GROUPS[1]
     if _GIRDER_NAME.search(label):
         return GROUPS[0]
-    return GROUPS[3]
+    return UNCLASSIFIED
 
 
 def positive_quantity(value):
@@ -53,7 +48,7 @@ def wide_flange_lb_per_foot(size):
 
 def summarize_members(members):
     summaries = {}
-    for group, size, length_ft, weight_per_ft, weight_basis in members:
+    for group, size, length_ft, weight_per_ft in members:
         shape = _US_W_SHAPE.match(size)
         size_key = ('W', int(shape.group(1)), float(shape.group(2))) if shape else size.upper()
         key = (group, size_key)
@@ -61,7 +56,6 @@ def summarize_members(members):
             summaries[key] = {
                 'group': group, 'size': size, 'count': 0, 'length': 0.0,
                 'weight_lb': 0.0, 'missing_length': 0, 'missing_weight': 0,
-                'weight_bases': set(),
             }
         row = summaries[key]
         row['count'] += 1
@@ -69,35 +63,53 @@ def summarize_members(members):
             row['missing_length'] += 1
         else:
             row['length'] += length_ft
-        if length_ft is None or weight_per_ft is None:
-            row['missing_weight'] += 1
-        else:
-            row['weight_lb'] += length_ft * weight_per_ft
-            row['weight_bases'].add(weight_basis)
-    return sorted(summaries.values(), key=lambda row: (GROUPS.index(row['group']), row['size'].upper()))
+        if group in ('Girders', 'Columns'):
+            if length_ft is None or weight_per_ft is None:
+                row['missing_weight'] += 1
+            else:
+                row['weight_lb'] += length_ft * weight_per_ft
+    return sorted(summaries.values(), key=_size_sort_key)
 
 
-def _csv_row(row):
-    length_ft = row['length']
-    weight_tons = row['weight_lb'] / 2000.0
-    size = row['size']
-    if size.lstrip().startswith(('=', '+', '-', '@')) or size.startswith(('\t', '\r', '\n')):
-        size = "'" + size
-    return (
-        row['group'], size, str(row['count']),
-        '{:.3f}'.format(length_ft) if row['missing_length'] < row['count'] else '',
-        '{:.4f}'.format(weight_tons) if row['missing_weight'] < row['count'] else '',
-        str(row['missing_length']), str(row['missing_weight']),
-        ', '.join(sorted(row['weight_bases'])),
+def _size_sort_key(row):
+    tokens = re.split(r'([0-9]+)', row['size'].upper())
+    size_key = tuple(int(token) if index % 2 else token
+                     for index, token in enumerate(tokens))
+    return GROUPS.index(row['group']), size_key
+
+
+def table_headers(group):
+    headers = ('SIZE', 'COUNT', 'LENGTH (FT)')
+    return headers if group == 'Joists' else headers + ('WEIGHT (TONS)',)
+
+
+def _quantity_text(value, count, missing, places):
+    if count and missing == count:
+        return '-'
+    unit = Decimal(1).scaleb(-places)
+    rounded = Decimal(str(value)).quantize(unit, rounding=ROUND_HALF_UP)
+    text = '{:,.0f}'.format(float(rounded)) if places == 0 else '{:,.1f}'.format(float(rounded))
+    return text + '*' if missing else text
+
+
+def _table_row(group, row):
+    count = row['count']
+    values = (
+        row['size'], '{:,d}'.format(count),
+        _quantity_text(row['length'], count, row['missing_length'], 0),
     )
+    if group != 'Joists':
+        weight = _quantity_text(row['weight_lb'] / 2000.0, count, row['missing_weight'], 1)
+        values += (weight,)
+    return values
 
 
-def write_breakdown(path, summaries):
-    rows = [CSV_HEADER] + [_csv_row(summary) for summary in summaries]
-    if sys.version_info[0] < 3:
-        with open(path, 'wb') as stream:
-            stream.write(codecs.BOM_UTF8)
-            csv.writer(stream).writerows([value.encode('utf-8') for value in row] for row in rows)
-    else:
-        with open(path, 'w', encoding='utf-8-sig', newline='') as stream:
-            csv.writer(stream).writerows(rows)
+def table_rows(group, summaries):
+    """Return headings, formatted size rows, and totals rounded after summation."""
+    rows = [row for row in summaries if row['group'] == group]
+    total = {'size': 'TOTAL', 'count': sum(row['count'] for row in rows),
+             'length': math.fsum(row['length'] for row in rows),
+             'weight_lb': math.fsum(row['weight_lb'] for row in rows),
+             'missing_length': sum(row['missing_length'] for row in rows),
+             'missing_weight': sum(row['missing_weight'] for row in rows)}
+    return [table_headers(group)] + [_table_row(group, row) for row in rows + [total]]

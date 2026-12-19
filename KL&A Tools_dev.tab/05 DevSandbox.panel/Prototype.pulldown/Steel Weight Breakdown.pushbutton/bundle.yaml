@@ -6,10 +6,10 @@ tooltip:
     Status: Unreleased
     Date: 12.18.2026
     Description:
-    Export a CSV of steel girder, joist, and column counts, lengths, and US short tons by size.
+    Create or refresh drafting tables of steel girder, joist, and column quantities by size.
     How-to:
-    - Run with the project open and choose where to save the CSV.
-    - Review any unclassified framing and missing lengths or weights in the CSV.
+    - Run with the project open and find the three Steel Weight Breakdown views in the Project Browser.
+    - Review the completion message for unclassified framing and missing quantities.
     Last update:
-    - [12.18.2026] v0.0 - Initial steel weight breakdown export.
+    - [12.18.2026] v0.0 - Create or refresh three drafting-view quantity tables.
 author: KL&A
