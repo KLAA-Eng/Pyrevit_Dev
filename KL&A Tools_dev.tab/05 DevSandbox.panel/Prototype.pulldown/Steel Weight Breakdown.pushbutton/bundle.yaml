@@ -4,12 +4,13 @@ tooltip:
   en_us: |-
     Version: v0.0
     Status: Unreleased
-    Date: 12.18.2026
+    Date: 12.21.2026
     Description:
-    Create or refresh drafting tables of steel girder, joist, and column quantities by size.
+    Create or refresh steel quantity drafting tables and optionally export separate Beams and Columns CSVs.
     How-to:
     - Run with the project open and find the three Steel Weight Breakdown views in the Project Browser.
+    - Choose a folder for both CSVs or cancel to keep only the drafting tables.
     - Review the completion message for unclassified framing and missing quantities.
     Last update:
-    - [12.18.2026] v0.0 - Create or refresh three drafting-view quantity tables.
+    - [12.21.2026] v0.0 - Add separate Beams and Columns CSVs to the drafting-table workflow.
 author: KL&A

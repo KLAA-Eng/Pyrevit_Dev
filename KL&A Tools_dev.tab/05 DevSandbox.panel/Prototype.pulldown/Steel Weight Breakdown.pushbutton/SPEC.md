@@ -17,6 +17,15 @@ size, a count, and a length rounded to whole feet. Girders and columns also
 show weight in US short tons rounded to one decimal place. Each table ends
 with a total row calculated from the unrounded values.
 
+After the views update, choose one folder for two optional CSVs.
+`Steel Weight Breakdown - Beams.csv` contains the Girders table data.
+`Steel Weight Breakdown - Columns.csv` contains the Columns table data.
+Each file has size rows, counts, and a group total. Numeric values retain
+three decimal places for feet and four for US short tons. Separate columns
+count members with missing quantities, and cells with no available quantity
+are blank. The command prompts before replacing existing exports. Cancelling
+the export keeps the updated views.
+
 The tables use editable Revit text and detail lines styled after
 `051200-TD16-TYP HSS COL SPLICE`. Projects without its KL&A styles use their
 default annotation styles. Run the command again to refresh the three tables.
@@ -52,9 +61,11 @@ Revit 2024+ is the design target. For manual acceptance, run the button in
 Omaha Hotel and verify the three existing views still occupy their sheet
 viewports. Check row counts, rounded totals, and the joist table's three
 columns. Run it again to verify the tables refresh without duplication.
+Save both CSVs and compare each file's rows and total to its drafting table
+at the respective display precision.
 
 ## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.18.2026 | Create and refresh steel weight drafting tables by member group and size. | `f811467` initial prototype; drafting output pending development commit. |
+| `v0.0` | Unreleased | 12.21.2026 | Create and refresh drafting tables by member group and size, with separate optional Beams and Columns CSVs. | `9cd181f` drafting output; CSV update pending development commit. |

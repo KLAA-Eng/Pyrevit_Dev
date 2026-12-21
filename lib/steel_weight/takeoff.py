@@ -1,15 +1,23 @@
 # -*- coding: utf-8 -*-
-"""Classify and summarize steel quantities for the drafting tables."""
+"""Classify and summarize steel quantities for the drafting tables and CSV."""
 from __future__ import unicode_literals
 
+import codecs
+import csv
 import math
 import re
+import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 
 TABLE_GROUPS = ('Girders', 'Joists', 'Columns')
+WEIGHT_GROUPS = ('Girders', 'Columns')
 UNCLASSIFIED = 'Review - unclassified framing'
 GROUPS = TABLE_GROUPS + (UNCLASSIFIED,)
+_CSV_HEADER = (
+    'Group', 'Size', 'Element Count', 'Known Length (ft)', 'Known Weight (US short tons)',
+    'Members Missing Length', 'Members Missing Weight',
+)
 
 _JOIST_GIRDER = re.compile(r'\bjoist[\s_-]+girder\b', re.I)
 _JOIST_NAME = re.compile(r'\bjoist\b|^\s*\d+\s*(?:K|LH|DLH)\s*\d+[A-Z]?\s*$', re.I)
@@ -63,7 +71,7 @@ def summarize_members(members):
             row['missing_length'] += 1
         else:
             row['length'] += length_ft
-        if group in ('Girders', 'Columns'):
+        if group in WEIGHT_GROUPS:
             if length_ft is None or weight_per_ft is None:
                 row['missing_weight'] += 1
             else:
@@ -104,12 +112,41 @@ def _table_row(group, row):
     return values
 
 
-def table_rows(group, summaries):
-    """Return headings, formatted size rows, and totals rounded after summation."""
+def _rows_with_total(group, summaries):
     rows = [row for row in summaries if row['group'] == group]
     total = {'size': 'TOTAL', 'count': sum(row['count'] for row in rows),
              'length': math.fsum(row['length'] for row in rows),
              'weight_lb': math.fsum(row['weight_lb'] for row in rows),
              'missing_length': sum(row['missing_length'] for row in rows),
              'missing_weight': sum(row['missing_weight'] for row in rows)}
-    return [table_headers(group)] + [_table_row(group, row) for row in rows + [total]]
+    return rows + [total]
+
+
+def table_rows(group, summaries):
+    """Return headings, formatted size rows, and totals rounded after summation."""
+    return [table_headers(group)] + [_table_row(group, row)
+                                    for row in _rows_with_total(group, summaries)]
+
+
+def _csv_row(group, row):
+    size = row['size']
+    if size.lstrip().startswith(('=', '+', '-', '@')) or size.startswith(('\t', '\r', '\n')):
+        size = "'" + size
+    count = row['count']
+    missing_length = row['missing_length']
+    missing_weight = row['missing_weight']
+    length = '' if count and count == missing_length else '{:.3f}'.format(row['length'])
+    weight = '' if count and count == missing_weight else '{:.4f}'.format(row['weight_lb'] / 2000.0)
+    return group, size, str(count), length, weight, str(missing_length), str(missing_weight)
+
+
+def write_breakdown_csv(path, group, summaries):
+    """Write one member group and its total in an Excel-readable UTF-8 CSV."""
+    rows = [_CSV_HEADER] + [_csv_row(group, row) for row in _rows_with_total(group, summaries)]
+    if sys.version_info[0] < 3:
+        with open(path, 'wb') as stream:
+            stream.write(codecs.BOM_UTF8)
+            csv.writer(stream).writerows([value.encode('utf-8') for value in row] for row in rows)
+    else:
+        with open(path, 'w', encoding='utf-8-sig', newline='') as stream:
+            csv.writer(stream).writerows(rows)

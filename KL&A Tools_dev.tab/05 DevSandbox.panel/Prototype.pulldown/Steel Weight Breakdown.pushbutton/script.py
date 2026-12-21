@@ -3,13 +3,18 @@
 __title__ = 'Steel Weight Breakdown'
 __version__ = 'v0.0'
 
+import os
+import tempfile
+
 from System import Exception as DotNetException
+from System.IO import File
 from pyrevit import DB, forms, revit
 from pyrevit.revit.db.query import get_name
 
 from steel_weight.drafting import write_drafting_tables
 from steel_weight.takeoff import (
-    UNCLASSIFIED, member_group, positive_quantity, summarize_members, wide_flange_lb_per_foot,
+    UNCLASSIFIED, WEIGHT_GROUPS, member_group, positive_quantity, summarize_members,
+    wide_flange_lb_per_foot, write_breakdown_csv,
 )
 
 
@@ -96,8 +101,50 @@ def _members(doc):
             usage = '' if is_column else element.StructuralUsage.ToString()
             group = member_group(is_column, usage, symbol.FamilyName, size)
             if group is not None:
-                weight = _weight_per_foot(element, symbol, size) if group in ('Girders', 'Columns') else None
+                weight = _weight_per_foot(element, symbol, size) if group in WEIGHT_GROUPS else None
                 yield group, size, _length_ft(doc, element, is_column), weight
+
+
+def _save_csv(path, group, summaries, overwrite):
+    # Publish a complete file so a write failure leaves any existing export intact.
+    handle, temporary_path = tempfile.mkstemp(suffix='.tmp', dir=os.path.dirname(path))
+    os.close(handle)
+    try:
+        write_breakdown_csv(temporary_path, group, summaries)
+        if overwrite and File.Exists(path):
+            File.Replace(temporary_path, path, None)
+        else:
+            File.Move(temporary_path, path)
+    finally:
+        if File.Exists(temporary_path):
+            File.Delete(temporary_path)
+
+
+def _export_csvs(summaries):
+    folder = forms.pick_folder(title='Choose a folder for the Beams and Columns CSVs')
+    if not folder:
+        return []
+
+    exports = (
+        ('Girders', os.path.join(folder, 'Steel Weight Breakdown - Beams.csv')),
+        ('Columns', os.path.join(folder, 'Steel Weight Breakdown - Columns.csv')),
+    )
+    existing = set(path for group, path in exports if File.Exists(path))
+    if existing:
+        names = '\n'.join(os.path.basename(path) for group, path in exports if path in existing)
+        replace = forms.alert('Replace these CSV files?\n\n' + names, title=__title__,
+                              ok=False, yes=True, no=True)
+        if not replace:
+            return []
+
+    messages = []
+    for group, path in exports:
+        try:
+            _save_csv(path, group, summaries, overwrite=path in existing)
+            messages.append('Saved {}'.format(path))
+        except (IOError, OSError, DotNetException) as error:
+            messages.append('Could not save {}.\n{}'.format(path, error))
+    return messages
 
 
 def main():
@@ -122,7 +169,7 @@ def main():
         message += ('\n\nMembers without length: {}\nGirders or columns without weight: {}'
                     '\nAn asterisk marks a partial total. A dash marks an unavailable quantity.'
                     ).format(missing_length, missing_weight)
-    forms.alert(message, title=__title__)
+    forms.alert('\n\n'.join([message] + _export_csvs(summaries)), title=__title__)
 
 
 if __name__ == '__main__':
