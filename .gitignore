@@ -58,8 +58,10 @@ coverage.xml
 /src/**/obj/
 /src/**/TestResults/
 
-# Local Visual Studio workspace state
+# Local IDE workspace state
 /.vs/
+.idea/
+*.sln.iml
 
 # Local logs
 *.log

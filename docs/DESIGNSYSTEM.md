@@ -756,11 +756,12 @@ Materially changed tool behavior also requires its adjacent SPEC update.
 ## WPF Studio and Gallery
 
 The sibling `.dev.KLCodeWPF` workspace is the Windows XAML editing and preview
-environment. Its README owns the complete workflow. Open `KLCodeWPF.sln` in
-Visual Studio, build x64, then use the designer or F5 preview picker. Views are
-editable working copies; generated handlers and preview attributes belong only
-to the workspace. Designer samples and interactive previews use fictional data,
-not an Autodesk model.
+environment. Open `KLCodeWPF.sln` in Rider, select **Debug | x64**, and run
+**Gallery** for the interactive preview picker or **Verify Gallery** for the
+automated checks. The [Studio setup guide](../../.dev.KLCodeWPF/README.md)
+covers Rider, Visual Studio, and the .NET Framework 4.8 Build Tools. Views are
+editable working copies. Generated handlers and preview attributes belong only
+to the workspace. Designer samples and interactive previews use fictional data.
 
 1. Save edits in Studio. Run Check before Apply.
 2. Apply validates the batch, detects concurrent source edits, protects existing
@@ -771,9 +772,9 @@ not an Autodesk model.
    generated C# scaffolding into production XAML.
 
 The six shared families have named JSONC setups under DesignerSamples. The
-designer's active setup and F5's chosen setup are separate selections. Gallery
-retains its own fixtures. Message, Selection and Rename previews instantiate
-actual shared factories/controllers; their actions remain simulations.
+designer's active setup and Preview Picker's chosen setup are separate
+selections. Gallery retains its own fixtures. Message, Selection and Rename
+previews instantiate actual shared factories/controllers, with simulated actions.
 
 UI Gallery groups shared families with Variant beside State. Selection has
 Sheets, Revisions, Open Documents, List Single and List Multiple. Message has
