@@ -138,7 +138,7 @@ independently of release or promotion.
 
 Use the [design-system validation guide](../DESIGNSYSTEM.md#validation),
 [range-adoption verification commands](modernwpf-component-adoption-tasks.md#verification-commands),
-and [Studio build and Gallery guide](../../../.dev.KLCodeWPF/README.md)
+and [Studio build and Gallery guide](https://github.com/MadKLAA/KLCodeWPF/blob/main/README.md#gallery-f5-walkthrough)
 as entry points. Verify caller scope against the
 [UI Gallery](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>),
 [Family Studio](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md>),

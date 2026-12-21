@@ -86,10 +86,10 @@ remain the record of that delivery.
 ## Source references
 
 - [KLCode design system](../DESIGNSYSTEM.md) · [Existing Studio Gallery plan](klcode-wpf-gallery-v1.md)
-- [Studio F5 and build instructions](../../../.dev.KLCodeWPF/README.md)
+- [Studio F5 and build instructions](https://github.com/MadKLAA/KLCodeWPF/blob/main/README.md#gallery-f5-walkthrough)
 - [Resource contract tests](../../src/KLCode.Wpf/Tests/KLCode.Wpf.Source.Tests/DesignSystemResourceContractTests.cs) · [Revit UI Gallery specification](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>)
-- [ModernWPF Slider](../../../ref.ModernWpf/ModernWpf.Gallery/Pages/WpfGallery/BasicInput/SliderPage.xaml) · [ProgressBar](../../../ref.ModernWpf/ModernWpf.Gallery/Pages/WpfGallery/StatusAndInfo/ProgressBarPage.xaml) · [NumberBox](../../../ref.ModernWpf/test/ModernWpfTestApp/NumberBoxPage.xaml) · [InfoBar](../../../ref.ModernWpf/ModernWpf.Controls/InfoBar/InfoBar.xaml)
-- [Stock ProgressBar source audit](../../../ref.ModernWpf/docs/stock-progressbar-wpf-fluent-source-audit.md) · [ModernWPF license](../../../ref.ModernWpf/LICENSE)
+- [ModernWPF Slider](https://github.com/Kinnara/ModernWpf/blob/23555a6c00623b2f80e67f20d7f1df49a1d28ad8/ModernWpf.Gallery/Pages/WpfGallery/BasicInput/SliderPage.xaml) · [ProgressBar](https://github.com/Kinnara/ModernWpf/blob/23555a6c00623b2f80e67f20d7f1df49a1d28ad8/ModernWpf.Gallery/Pages/WpfGallery/StatusAndInfo/ProgressBarPage.xaml) · [NumberBox](https://github.com/Kinnara/ModernWpf/blob/23555a6c00623b2f80e67f20d7f1df49a1d28ad8/test/ModernWpfTestApp/NumberBoxPage.xaml) · [InfoBar](https://github.com/Kinnara/ModernWpf/blob/23555a6c00623b2f80e67f20d7f1df49a1d28ad8/ModernWpf.Controls/InfoBar/InfoBar.xaml)
+- [Stock ProgressBar source audit](https://github.com/Kinnara/ModernWpf/blob/23555a6c00623b2f80e67f20d7f1df49a1d28ad8/docs/stock-progressbar-wpf-fluent-source-audit.md) · [ModernWPF license](https://github.com/Kinnara/ModernWpf/blob/23555a6c00623b2f80e67f20d7f1df49a1d28ad8/LICENSE)
 
 ## Approval record
 

@@ -100,7 +100,7 @@ assemble shared visual parts instead of copying their formatting.
 
 | Layer | Plain-English job | Code owner |
 | --- | --- | --- |
-| Shared values | Names for sizes, gaps, fonts and state colors | [KLCodeFoundationTokens.xaml](../../../../lib/GUI/Resources/KLCodeFoundationTokens.xaml) |
+| Shared values | Names for sizes, gaps, fonts and state colors | [KLCodeFoundationTokens.xaml](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/7e01901ec77eb457b456bc67ba4db4335bc0f696/lib/GUI/Resources/KLCodeFoundationTokens.xaml) |
 | Shared parts/frame | Styles format controls; templates draw their inner pieces/states; `KlaWindowShell` supplies header/footer around a body | [Foundation](../../../../lib/GUI/Resources/KLCodeFoundation.xaml) and [Components](../../../../lib/GUI/Resources/KLCodeComponents.xaml) |
 | Window body | The tool's arrangement of search, fields, lists and actions | [Current shared Selection guide](../../../../lib/GUI/dialogs/README.md#selection-and-collectors) and each tool's own XAML |
 | Assembly/events | Load the resources/body and connect Close, dragging and footer navigation | [window_chrome.py](../../../../lib/GUI/window_chrome.py) |

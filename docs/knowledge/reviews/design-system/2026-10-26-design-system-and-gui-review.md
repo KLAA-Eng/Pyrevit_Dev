@@ -95,8 +95,8 @@ entered offset, resulting model value, and reset behavior.
 
 ### GUI26-02 — P2: Match Recall mixes a white surface with inherited light text
 
-**Evidence:** [clipboard_content.xaml:3](../../../../lib/GUI/_future/match/clipboard_content.xaml)
-sets `Background="White"`. [clipboard.py:457](../../../../lib/GUI/_future/match/clipboard.py)
+**Evidence:** [clipboard_content.xaml:3](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/a487f28c395020797973cd663a28ae5844670efc/lib/match/clipboard_content.xaml)
+sets `Background="White"`. [clipboard.py:457](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/a487f28c395020797973cd663a28ae5844670efc/lib/match/clipboard.py)
 loads shared dark resources for Recall and inserts this UserControl into
 `content_host`. An isolated WPF composition reproduced `#E5E4E2` text inherited
 from the outer resources on white, approximately **1.27:1 contrast**.
@@ -117,7 +117,7 @@ checkboxes, disabled paste actions, and long parameter/value text.
 places a ScrollViewer inside a vertical StackPanel in a fixed 440 x 300 window.
 The current in-memory long-message probe observed a 191-unit body slot, a message
 parent about 4,847 units tall, `ExtentHeight=4820`, `ViewportHeight=4820`, and
-`ScrollableHeight=0`. [CustomAlert.xaml:57](../../../../lib/GUI/CustomAlert.xaml)
+`ScrollableHeight=0`. [CustomAlert.xaml:57](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/a487f28c395020797973cd663a28ae5844670efc/lib/GUI/CustomAlert.xaml)
 has an unbounded wrapping message with no ScrollViewer in a fixed 440 x 255 window.
 
 **Trigger/impact:** long errors, paths, or multiple refresh issues can extend
@@ -312,7 +312,7 @@ state; verify no preview invokes document-changing production handlers.
 
 **Evidence:** historical `lib/GUI/Resources/WPF_styles.xaml:6`
 defines legacy brushes locally. The compiled adapter uses
-[KLCode_palette.xaml](../../../../lib/GUI/Resources/KLCode_palette.xaml).
+[KLCode_palette.xaml](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/a487f28c395020797973cd663a28ae5844670efc/lib/GUI/Resources/KLCode_palette.xaml).
 Common color values match, but the legacy dictionary also has `window_background`,
 which the palette lacks. The [C# contract test:79](../../../../src/KLCode.Wpf/Tests/KLCode.Wpf.Source.Tests/DesignSystemResourceContractTests.cs)
 requires a canonical palette merge and zero local SolidColorBrush definitions.
@@ -330,7 +330,7 @@ the C# source-contract suite, and representative host windows.
 
 ### GUI26-15 — P3: Create From Rooms silently discards invalid input
 
-**Evidence:** [CreateFromRooms.py:148](../../../../lib/GUI/_future/CreateFromRooms.py)
+**Evidence:** [CreateFromRooms.py:148](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/a487f28c395020797973cd663a28ae5844670efc/lib/GUI/Tools/CreateFromRooms.py)
 filters typed characters without validating a complete numeric value. Submission
 closes the window before converting the offset or confirming selection; a broad
 exception path sets `offset = 0`. Malformed decimal strings can pass the filter.

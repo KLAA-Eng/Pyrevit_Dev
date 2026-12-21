@@ -91,7 +91,7 @@ Inspected examples:
 - [Family Studio](2026-10-29-gui-architecture-windows-evidence/compiled-family-studio.png)
   and [Startup source picker](2026-10-29-gui-architecture-windows-evidence/compiled-source-picker.png),
   including the toolbar segments, single search outline and outlined Cancel.
-- [Close at 4x](2026-10-29-gui-architecture-windows-evidence/close-control-4x.png)
+- [Close at 4x](2026-10-28-components-evidence/close-control-4x.png)
   and [horizontal/vertical overflow](2026-10-29-gui-architecture-windows-evidence/scrollbars-overflow.png).
 
 ## Owner's live Revit checklist
