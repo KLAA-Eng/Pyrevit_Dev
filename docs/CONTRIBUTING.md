@@ -19,22 +19,15 @@ owner; never push directly to `main`. See the
 
 ## Day-to-day change flow
 
-1. Start from current `master-dev` and create a short-lived topic branch.
-2. Make one focused change. Read the affected command's `SPEC.md` and
-   `bundle.yaml` before changing a command.
-3. Update `SPEC.md` for every new or materially changed user-facing command.
-   Record meaningful development work as the next planned tool version. During
-   release preparation, convert it to the matching main-delivery version,
-   tooltip date, and SPEC history row together.
-4. Run the narrowest relevant automated or static checks, then record the
-   result in the pull request.
-5. Record relevant live Revit evidence and remaining acceptance limits for
-   changed behavior. Beta releases may retain documented limits; stable promotion
-   requires relevant live acceptance as defined in the release workflow.
-6. Open a pull request into `master-dev`. State the affected tools, user impact,
-   evidence, known limits, and rollback considerations.
-7. The technical owner or backup reviewer reviews and merges the approved pull
-   request into `master-dev`.
+Follow the [development merge runbook](../docs.ai/DEV_MERGE.md) to prepare a
+topic branch, submit evidence, and hand off the PR to a different authorized
+reviewer for approval and merge.
+
+Before changing a command, read its adjacent `SPEC.md` and `bundle.yaml`.
+For a new DevSandbox command, follow the
+[prototype creation runbook](processes/create-prototype-tool.md). For placement
+in a production ribbon panel, follow the
+[prototype promotion runbook](processes/promote-prototype-tool.md).
 
 ## Revit support and validation
 

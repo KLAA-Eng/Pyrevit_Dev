@@ -758,7 +758,7 @@ Materially changed tool behavior also requires its adjacent SPEC update.
 The sibling `.dev.KLCodeWPF` workspace is the Windows XAML editing and preview
 environment. Open `KLCodeWPF.sln` in Rider, select **Debug | x64**, and run
 **Gallery** for the interactive preview picker or **Verify Gallery** for the
-automated checks. The [Studio setup guide](../../.dev.KLCodeWPF/README.md)
+automated checks. The [Studio setup guide](https://github.com/MadKLAA/KLCodeWPF)
 covers Rider, Visual Studio, and the .NET Framework 4.8 Build Tools. Views are
 editable working copies. Generated handlers and preview attributes belong only
 to the workspace. Designer samples and interactive previews use fictional data.

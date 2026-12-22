@@ -176,19 +176,12 @@ tags, validation evidence, and in-Revit verification are defined in
 [Release workflow](docs.ai/RELEASING.md). Published release notes live in
 [CHANGELOG.md](CHANGELOG.md).
 
-## Prototype promotion roadmap
+## DevSandbox prototypes
 
-Dev-Sandbox prototypes are candidates for promotion only when their operational
-contract is stable and they have been validated in the intended Revit context.
-Before moving a prototype into a primary panel:
-
-1. Confirm its `SPEC.md` describes inputs, exclusions, outputs, and model/file
-   effects accurately.
-2. Test a representative Revit fixture, including empty or cancelled input.
-3. Verify transactions, native dialogs, Excel COM behavior, and external file
-   outputs when the command uses them.
-4. Resolve or document compatibility limits and failure reporting.
-5. Keep host-independent logic covered by focused tests where practical.
+Use the [prototype creation runbook](docs/processes/create-prototype-tool.md)
+to start a tool in DevSandbox and the
+[prototype promotion runbook](docs/processes/promote-prototype-tool.md) to
+move an evaluated prototype into a regular ribbon panel.
 
 ## Repository layout
 
@@ -213,27 +206,12 @@ it can be tested without Revit.
 
 ## Contributing
 
-Before changing a command:
-
-1. For ordinary contributions, create a short-lived topic branch from `master-dev`.
-   The release owner may prepare releases and the next development cycle directly
-   on `master-dev`; releases reach `main` only through the owner-merged release PR.
-2. Read its adjacent `SPEC.md` and `bundle.yaml`. For a new command, start with
-   the hidden DevSandbox template and give the command a stable Tool ID.
-3. Preserve the established pyRevit bundle hierarchy and command metadata.
-4. Keep command-path Python compatible with the pyRevit engine unless the
-   command explicitly opts into CPython.
-5. Put reusable, host-independent behavior in `lib/` and cover it with a
-   focused test when practical.
-6. Keep script titles/versions, bundle metadata, and the SPEC synchronized;
-   follow [tool version rules](docs.ai/TOOL_VERSIONING.md).
-7. Check the final diff, record the applicable automated and live-Revit
-   validation, and open a pull request into `master-dev`. The technical owner
-   or backup reviewer reviews and merges it.
-
-For the complete team workflow, see
-[Contributing](docs/CONTRIBUTING.md), [Release workflow](docs.ai/RELEASING.md),
-[team documentation](docs/README.md), and [agent documentation](docs.ai/README.md).
+Read the [contributor guide](docs/CONTRIBUTING.md) and the affected command's
+adjacent `SPEC.md` and `bundle.yaml`. The
+[development merge runbook](docs.ai/DEV_MERGE.md) covers topic PRs into
+`master-dev`. The [release workflow](docs.ai/RELEASING.md) covers delivery
+to `main` and publication. Find code and design references in the
+[team documentation](docs/README.md).
 
 ## Test locally
 

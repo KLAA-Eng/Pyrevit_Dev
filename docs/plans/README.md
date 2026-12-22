@@ -28,3 +28,11 @@ by the selected authority. Preserve prior evidence. Handoffs belong in
 | [UI Gallery standalone coverage](ui-gallery-coverage.md) | Approved Gallery implementation, local evidence, pending live acceptance, and deferred compiled previews. |
 | [Compiled-tools acceptance](compiled-tools-acceptance.md) | Task authority for re-establishing current evidence and completing Family Studio/Startup Importer host acceptance. |
 | [Historical plans](archive/README.md) | Prior V1 and green-window plans; retained for rationale and provenance, not independent completion tracking. |
+
+## Proposed and deferred work
+
+| Plan | Role |
+| --- | --- |
+| [Excel COM reliability](excel-com-reliability.md) | Proposed connection design and affected-host evidence checklist. |
+| [KLCode WPF control adoption](klcode-wpf-control-adoption.md) | Draft control adoption sequence for future review. |
+| [Agent navigation cleanup](agent-navigation-cleanup.md) | Deferred agent index correction and scoped ICM navigation work. |
