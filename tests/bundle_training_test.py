@@ -13,9 +13,9 @@ CATALOG_HEADER = (
     '| Type | pyRevit profile | Allowed parent | Teaching payload | '
     'Generic starter |'
 )
-BASELINE_TYPES = {
-    '.tab', '.panel', '.pushbutton', '.urlbutton', '.pulldown', '.stack',
-    '.splitbutton', '.splitpushbutton', '.smartbutton', '.combobox',
+UI_TYPES = {'.tab', '.panel', '.pulldown', '.stack', '.splitbutton', '.splitpushbutton'}
+BASELINE_TYPES = UI_TYPES | {
+    '.pushbutton', '.urlbutton', '.smartbutton', '.combobox',
     '.panelbutton', '.nobutton', '.content', '.invokebutton', '.linkbutton',
 }
 VERSIONED_TYPES = {'.checkbox'}
@@ -27,17 +27,18 @@ class BundleTrainingTests(unittest.TestCase):
         self.assertTrue(CATALOG.is_file(), 'Bundle training catalog is missing')
         lines = CATALOG.read_text(encoding='utf-8').splitlines()
         self.assertIn(CATALOG_HEADER, lines)
-        first_row = lines.index(CATALOG_HEADER) + 2
-
         entries = {}
-        for line in lines[first_row:]:
-            if not line.startswith('| '):
-                break
-            cells = tuple(cell.strip() for cell in line.strip('|').split('|'))
-            self.assertEqual(len(cells), 5, line)
-            bundle_type = self.read_code_cell(cells[0])
-            self.assertNotIn(bundle_type, entries, 'Duplicate catalog type')
-            entries[bundle_type] = cells[1:]
+        for index, header in enumerate(lines):
+            if header != CATALOG_HEADER:
+                continue
+            for line in lines[index + 2:]:
+                if not line.startswith('| '):
+                    break
+                cells = tuple(cell.strip() for cell in line.strip('|').split('|'))
+                self.assertEqual(len(cells), 5, line)
+                bundle_type = self.read_code_cell(cells[0])
+                self.assertNotIn(bundle_type, entries, 'Duplicate catalog type')
+                entries[bundle_type] = cells[1:]
         return entries
 
     def read_code_cell(self, cell):
@@ -48,7 +49,8 @@ class BundleTrainingTests(unittest.TestCase):
         value = self.read_path_link(cell)
         path = PurePosixPath(value)
         self.assertEqual(path.as_posix(), value)
-        self.assertEqual(path.parts[:1], ('_Templates',))
+        group = 'UI' if bundle_type in UI_TYPES else 'Commands'
+        self.assertEqual(path.parts[:2], ('_Templates', group))
         self.assertNotIn('..', path.parts)
         self.assertNotIn('\\', value)
         self.assertEqual(path.suffix, bundle_type)
@@ -110,7 +112,7 @@ class BundleTrainingTests(unittest.TestCase):
         self.assertEqual(self.read_layout(tab / 'example.panel'), [])
 
     def test_all_snippet_topics_are_indexed(self):
-        snippets = CATALOG.parent / '_Snippets'
+        snippets = BUNDLES / '_Snippets'
         index = (snippets / 'README.md').read_text(encoding='utf-8')
         topics = {'pyRevit_Template.py', 'Filtered_Element_Collector.py',
                   'API_Selection.py', 'API_Parameters.py', 'API_Transactions.py',

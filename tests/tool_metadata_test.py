@@ -160,9 +160,14 @@ class CommandState(object):
         self.assertEqual(1, len(bundles))
         self.assertIn('05 DevSandbox.panel', bundles[0])
 
-    def test_canonical_template_conforms(self):
-        path = os.path.join(ROOT, 'bundles', '_Templates', '_Template.pushbutton')
-        self.assertEqual([], checker.validate_bundle(path))
+    def test_pushbutton_templates_conform(self):
+        templates = os.path.join(ROOT, 'bundles', '_Templates', 'Commands')
+        for name, has_config in (('_Template.pushbutton', False),
+                                 ('config.pushbutton', True)):
+            with self.subTest(template=name):
+                path = os.path.join(templates, name)
+                self.assertEqual([], checker.validate_bundle(path))
+                self.assertEqual(has_config, os.path.isfile(os.path.join(path, 'config.py')))
 
 
 if __name__ == '__main__':

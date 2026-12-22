@@ -1,8 +1,9 @@
 # pyRevit bundle starter catalog
 
 Use this catalog to choose a bundle type and find its starter. Paths are
-relative to bundles/. See the [example tab](../Example.tab/README.md)
-for the reference layout.
+relative to `bundles/`. The `UI/` and `Commands/` folders organize the
+starter library. Copy a starter into the appropriate position in your
+extension. See the [example tab](../Example.tab/README.md) for a layout reference.
 
 ## Coverage and payload
 
@@ -11,24 +12,36 @@ label records the version checked for this library. The checkbox requires
 pyRevit 7.2.0 or later. Every starter uses `bundle.yaml` and the three
 documents below. The payload column shows what else to supply or configure.
 
+### UI bundles
+
+Ribbon containers and command groups.
+
 | Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
 | --- | --- | --- | --- | --- |
-| `.tab` | 7.0 baseline | UI extension root | Panels and their `layout` order | [`_Templates/Name.tab`](Name.tab/README.md) |
-| `.panel` | 7.0 baseline | Tab | Commands or groups and their `layout` order | [`_Templates/Name.panel`](Name.panel/README.md) |
-| `.pushbutton` | 7.0 baseline | Panel, stack, or command group | `script.py` or another supported script entry point. Optional matching `config` for Shift-click | [`_Templates/_Template.pushbutton`](_Template.pushbutton/README.md) |
-| `.urlbutton` | 7.0 baseline | Panel, stack, or command group | `hyperlink` in YAML | [`_Templates/Name.urlbutton`](Name.urlbutton/README.md) |
-| `.pulldown` | 7.0 baseline | Panel or stack | Command children, ordered through `layout` | [`_Templates/Name.pulldown`](Name.pulldown/README.md) |
-| `.stack` | 7.0 baseline | Panel | Two or three ribbon items, including supported commands or command groups | [`_Templates/Name.stack`](Name.stack/README.md) |
-| `.splitbutton` | 7.0 baseline | Panel or stack | Ordered commands. The last-used command becomes the primary action | [`_Templates/Name.splitbutton`](Name.splitbutton/README.md) |
-| `.splitpushbutton` | 7.0 baseline | Panel or stack | Ordered commands. The first command stays the primary action | [`_Templates/Name.splitpushbutton`](Name.splitpushbutton/README.md) |
-| `.smartbutton` | 7.0 baseline | Panel, stack, or command group | Python entry point with `__selfinit__` and a click action | [`_Templates/Name.smartbutton`](Name.smartbutton/README.md) |
-| `.combobox` | 7.0 baseline | Panel, directly in the 7.0 C# ribbon builder | `members` in YAML, with optional Python initialization and event handlers | [`_Templates/Name.combobox`](Name.combobox/README.md) |
-| `.panelbutton` | 7.0 baseline | Panel, directly | Script entry point for the panel configuration launcher | [`_Templates/Name.panelbutton`](Name.panelbutton/README.md) |
-| `.nobutton` | 7.0 baseline | Panel for the training example | Script entry point discoverable through pyRevit Search, with no ribbon item | [`_Templates/Name.nobutton`](Name.nobutton/README.md) |
-| `.content` | 7.0 baseline | Panel, stack, or command group | Compatible original `.rfa` referenced by YAML `content` | [`_Templates/Name.content`](Name.content/README.md) |
-| `.invokebutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class`, plus the built assembly | [`_Templates/Name.invokebutton`](Name.invokebutton/README.md) |
-| `.linkbutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class` targeting an already-loaded add-in | [`_Templates/Name.linkbutton`](Name.linkbutton/README.md) |
-| `.checkbox` | 7.2.0+ | Panel or a stack of checkboxes | YAML `checked` default and optional Python callbacks | [`_Templates/Name.checkbox`](Name.checkbox/README.md) |
+| `.tab` | 7.0 baseline | UI extension root | Panels and their `layout` order | [`_Templates/UI/Name.tab`](UI/Name.tab/README.md) |
+| `.panel` | 7.0 baseline | Tab | Commands or groups and their `layout` order | [`_Templates/UI/Name.panel`](UI/Name.panel/README.md) |
+| `.pulldown` | 7.0 baseline | Panel or stack | Command children, ordered through `layout` | [`_Templates/UI/Name.pulldown`](UI/Name.pulldown/README.md) |
+| `.stack` | 7.0 baseline | Panel | Two or three ribbon items, including supported commands or command groups | [`_Templates/UI/Name.stack`](UI/Name.stack/README.md) |
+| `.splitbutton` | 7.0 baseline | Panel or stack | Ordered commands. The last-used command becomes the primary action | [`_Templates/UI/Name.splitbutton`](UI/Name.splitbutton/README.md) |
+| `.splitpushbutton` | 7.0 baseline | Panel or stack | Ordered commands. The first command stays the primary action | [`_Templates/UI/Name.splitpushbutton`](UI/Name.splitpushbutton/README.md) |
+
+### Command bundles
+
+Commands and advanced controls. Combo boxes and checkboxes are
+individual ribbon controls, so their starters are stored here.
+
+| Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
+| --- | --- | --- | --- | --- |
+| `.pushbutton` | 7.0 baseline | Panel, stack, or command group | `script.py` or another supported script entry point. Optional matching `config` for Shift-click | [`_Templates/Commands/_Template.pushbutton`](Commands/_Template.pushbutton/README.md) |
+| `.urlbutton` | 7.0 baseline | Panel, stack, or command group | `hyperlink` in YAML | [`_Templates/Commands/Name.urlbutton`](Commands/Name.urlbutton/README.md) |
+| `.smartbutton` | 7.0 baseline | Panel, stack, or command group | Python entry point with `__selfinit__` and a click action | [`_Templates/Commands/Name.smartbutton`](Commands/Name.smartbutton/README.md) |
+| `.combobox` | 7.0 baseline | Panel, directly in the 7.0 C# ribbon builder | `members` in YAML, with optional Python initialization and event handlers | [`_Templates/Commands/Name.combobox`](Commands/Name.combobox/README.md) |
+| `.panelbutton` | 7.0 baseline | Panel, directly | Script entry point for the panel configuration launcher | [`_Templates/Commands/Name.panelbutton`](Commands/Name.panelbutton/README.md) |
+| `.nobutton` | 7.0 baseline | Panel for the training example | Script entry point discoverable through pyRevit Search, with no ribbon item | [`_Templates/Commands/Name.nobutton`](Commands/Name.nobutton/README.md) |
+| `.content` | 7.0 baseline | Panel, stack, or command group | Compatible original `.rfa` referenced by YAML `content` | [`_Templates/Commands/Name.content`](Commands/Name.content/README.md) |
+| `.invokebutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class`, plus the built assembly | [`_Templates/Commands/Name.invokebutton`](Commands/Name.invokebutton/README.md) |
+| `.linkbutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class` targeting an already-loaded add-in | [`_Templates/Commands/Name.linkbutton`](Commands/Name.linkbutton/README.md) |
+| `.checkbox` | 7.2.0+ | Panel or a stack of checkboxes | YAML `checked` default and optional Python callbacks | [`_Templates/Commands/Name.checkbox`](Commands/Name.checkbox/README.md) |
 
 Command groups are pulldowns, split buttons, and split-push buttons. The parent
 column describes ribbon placement. The parser can discover some
@@ -45,12 +58,13 @@ non-hidden folder for every copy, including copies of `_Template.pushbutton`.
 | `AGENTS.md` | What should I change when copying the bundle, and what should I recheck? |
 | `SPEC.md` | Which files, loader entry points, prerequisites, and verification evidence define the contract? |
 
-- [Tab starter](Name.tab/README.md)
-- [Panel starter](Name.panel/README.md)
-- [Canonical pushbutton starter](_Template.pushbutton/README.md)
-- [Shared command script format](_Template.pushbutton/README.md#script-format)
-- [Shared bundle metadata format](_Template.pushbutton/README.md#bundle-format)
-- [Original API snippets](_Snippets/README.md)
+- [Tab starter](UI/Name.tab/README.md)
+- [Panel starter](UI/Name.panel/README.md)
+- [Default pushbutton starter](Commands/_Template.pushbutton/README.md)
+- [Pushbutton starter with Shift-click settings](Commands/config.pushbutton/README.md)
+- [Shared command script format](Commands/_Template.pushbutton/README.md#script-format)
+- [Shared bundle metadata format](Commands/_Template.pushbutton/README.md#bundle-format)
+- [Original API snippets](../_Snippets/README.md)
 
 ## Loader evidence
 
@@ -73,5 +87,5 @@ Use the current references for bundle-specific payloads and the newer checkbox.
 
 [Example panel](../Example.tab/example.panel/README.md) contains legacy
 placeholders and older advanced examples. The generic tree also retains the
-earlier dynamo_script-xx, OpenProjectFolder-xx, and with_config-xx
-pushbuttons and the invoke_dll_button-xx sample.
+earlier dynamo_script-xx and OpenProjectFolder-xx pushbuttons and the
+invoke_dll_button-xx sample.

@@ -1,0 +1,98 @@
+# title: ribbon label. String, or a map of locale codes (next tab).
+#   "\n" breaks it onto two lines, and only works inside double quotes.
+#   default: folder name without suffix ("Renumber")
+title: "Pushbutton Template"
+
+# tooltip: hover text. Describe what happens when the button runs.
+#   default: none. With a bundle.yaml present the script docstring is NOT used.
+tooltip: |
+  Version: v2.3
+  Date: 10.02.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Fictional example for reviewing door marks. The starter itself prints
+  the shortcut for opening its source folder.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open the sample floor plan and select two doors.
+  2. Click Pushbutton Template to preview the door review list.
+  3. Check the preview for missing door marks.
+  _____________________________________________________________________
+  Last Updates:
+  - [10.02.2026] v2.3 - Highlighted doors with missing marks.
+  - [09.18.2026] v2.2 - Grouped doors by level in the preview.
+  - [09.04.2026] v2.1 - Added a preview of selected doors.
+
+# author / authors: shown at the bottom of the tooltip. authors takes a list.
+#   default: none
+author: Avery Northstar
+authors:
+  - Avery Northstar
+  - Rowan Exampleton
+
+# help_url: opened by F1 while hovering the button.
+#   help.html is the bundled example for file-based help.
+help_url: "https://example.com/renumber"
+
+# highlight: "new" or "updated". Orange marker on the button and tooltip border (Revit 2018+).
+#   default: none
+highlight: new
+
+# context controls when the ribbon command is enabled.
+# selection requires at least one selected element.
+context: selection
+
+# To change availability, replace the context line above with one example below.
+# Omit the context key to use Revit's default availability.
+#
+# One condition that checks for an open family document.
+# context: doc-family
+#
+# Require both a project document and a selection.
+# context:
+#   - doc-project
+#   - selection
+#
+# Require at least one selected door or wall.
+# context:
+#   any:
+#     - OST_Doors
+#     - OST_Walls
+#
+# Values you can use as a single condition or as an item in a list or group.
+#   Basic: selection, zero-doc (works even with no document open).
+#   Documents: doc-project, doc-workshared, doc-cloud, doc-family.
+#   Views: active-drafting-view, active-detail-view, active-plan-view,
+#     active-floor-plan, active-rcp-plan, active-structural-plan,
+#     active-area-plan, active-elevation-view, active-section-view,
+#     active-3d-view, active-sheet, active-legend, active-schedule,
+#     active-panel-schedule, active-column-schedule.
+#   Browser focus in newer pyRevit versions:
+#     active-project-browser, active-system-browser.
+#   Categories: use a built-in identifier like OST_Doors or a category name like Doors.
+#
+# For groups, use any for one or more matches, all for every listed condition,
+# or exact to match only the listed set. Use not_any, not_all, or not_exact
+# to invert the corresponding group.
+# The legacy Python parser also accepts a raw expression under a rule key.
+# See https://docs.pyrevitlabs.io/latest/build-extensions/bundles/context/
+
+# min_revit_version / max_revit_version: the bundle is not loaded outside this range.
+#   default: no limit
+min_revit_version: 2024
+max_revit_version: 2027
+
+# is_beta: true loads the bundle only when "Load beta tools" is on in pyRevit settings.
+#   default: false
+is_beta: false
+
+# engine: IronPython engine options.
+engine:
+  clean: false        # true: new engine every run instead of the cached one. default: false
+  full_frame: false   # true: full frame stack, needed by packages like requests. default: false
+  persistent: false   # true: keep globals after the run (modeless windows). default: false
+  mainthread: false   # read by the loader, not covered in the docs. default: false
+

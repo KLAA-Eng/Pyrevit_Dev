@@ -1,0 +1,46 @@
+# title sets the ribbon label. Keep the English title in sync with script.py.
+title:
+  en_us: "Pushbutton with Config"
+  fr_fr: Bouton avec configuration
+  ru: Кнопка с конфигурацией
+  chinese_s: Pushbutton with config
+  es_es: Botón con configuración
+  de_de: Pushbutton mit Konfiguration
+  pt_br: Botão com Configuração
+# tooltip describes normal click and the separate Shift-click action.
+tooltip:
+  en_us: |
+    Version: v0.0
+    Date: 12.21.2026
+    Status: Unreleased
+    _____________________________________________________________________
+    Description:
+
+    Report the selected project name, project number, and warning count.
+    _____________________________________________________________________
+    How-to:
+
+    1. Open a Revit project.
+    2. Shift-click and choose the checks to include.
+    3. Click Pushbutton with Config to view the report.
+
+    Shift-click opens Model Check Settings. Save Checks applies your choices.
+    Cancel preserves the previous settings.
+    _____________________________________________________________________
+    Last Updates:
+    - [12.21.2026] v0.0 - Formatted the config starter and corrected preference handling.
+  fr_fr: "Contrôle qualité, utilisez shift click pour configurer les tests"
+  ru: Контроль качества, используйте shift+click для настройки тестов
+  chinese_s: 质量控制，使用 shift+click 配置测试
+  es_es: "Control de calidad, usa shift+click para configurar las pruebas"
+  de_de: Qualitätskontrolle, verwenden Sie shift+click, um die Tests zu konfigurieren
+  pt_br: Controle de qualidade use shift+clique para configurar os testes
+
+# author appears in the ribbon tooltip.
+author: KL&A
+
+# A bundled help.html supplies file-based help. Set help_url to use online help.
+
+# context controls availability. doc-project requires an open project.
+# See the default pushbutton starter for the supported context forms.
+context: doc-project
