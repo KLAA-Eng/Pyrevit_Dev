@@ -1,64 +1,65 @@
-# Command Name
+# Pushbutton starter contract
 
 ## Identity
 
 | Field | Value |
 | --- | --- |
-| Bundle path | `KL&A Tools.tab/.../Command.pushbutton` |
-| Tool ID | replace-with-stable-command-id |
-| Path aliases | Record current path and any previous bundle paths. |
-| Version inputs | `bundle.yaml`; `script.py`; list owned/shared helpers. |
-| Maturity | Prototype, Beta, or Core |
+| Bundle path | `bundles/_Templates/_Template.pushbutton` |
+| Tool ID | `replace-with-stable-command-id` |
+| Path aliases | `bundles/_Templates/_Template.pushbutton`, formerly `KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton` |
+| Version inputs | `bundle.yaml`, `script.py` |
+| Maturity | Starter for an unreleased prototype |
 | Tool version | `v0.0` |
-| Status/origin | KL&A DevSandbox prototype; identify original source if imported. |
-| Maintainer | Name or team |
-| Revit versions live-tested | List exact tested versions |
+| Status/origin | Unreleased training starter derived from the KL&A DevSandbox template credited to Erik Frits and KL&A |
+| Maintainer | KL&A |
+| Revit versions live-tested | Pending future host review |
 
 ## Purpose and workflow
 
-State the user problem, intended users, and the result this command provides.
-Describe the normal user workflow in plain language, including any choices,
-confirmation points, and where users should review the result.
+The `.pushbutton` suffix defines a clickable pyRevit command. A normal click
+invokes `script.py`. The starter prints `Pushbutton starter ran.` and then
+returns. Copy it to a named bundle and adapt the metadata and action to the
+new command. See the [copy workflow](README.md).
 
-## Inputs and prerequisites
+## Loader and files
 
-- Active Revit context, selected elements, sheets, views, files, or schedules.
-- Required model conditions and user permissions.
-- Required workstation software, packages, configuration, and external files.
+| Path | Contract |
+| --- | --- |
+| `script.py` | Python entry point. Emits one line and returns. The script has no imports and requires no active model or selection. |
+| `bundle.yaml` | Button title, author, and versioned tooltip. The title and tooltip version match `__title__` and `__version__`. |
+| `icon.png`, `icon.dark.png` | Existing light- and dark-theme icons. |
+| `config.py` | Optional sibling entry point for a copied button. Shift-click runs it if supplied and otherwise runs `script.py`. |
+| `README.md`, `AGENTS.md`, `SPEC.md` | Copy instructions, agent guidance, and technical contract. |
 
-## Outputs and effects
+The loader discovers named `.pushbutton` bundles in panels, compatible stacks,
+and command groups. The canonical starter lives outside the UI extension tree.
+For ribbon execution, copy it to an eligible parent in an existing UI extension.
+Use a stem that starts with neither `.` nor `_` and include it in the parent's
+layout when applicable. [pyRevit 7.0 bundle files](https://docs.pyrevitlabs.io/7.0/extensions/#bundle-files)
 
-Describe pyRevit output, dialogs, model changes, graphics overrides, files,
-workbooks, launched applications, and external services. State what the command
-does not change and how cancellation avoids partial work.
+## Effects and compatibility
 
-## Limits and compatibility
-
-List exclusions, unsupported cases, known limits, Revit compatibility, and
-error or skip reporting. Revit 2024 and later is the design target; only exact
-versions with live evidence may be claimed as supported.
+The sample's effect is limited to one message in the pyRevit output window.
+It exits immediately after printing and requires no cancellation or rollback.
+The baseline is installed pyRevit 7.0.0.26278. The script uses syntax common
+to the installed IronPython engines. Model or settings operations, prerequisites,
+and failure paths belong to the command that replaces this sample.
 
 ## Validation evidence
 
-| Date | Extension release | Revit version | Scenario | Result | Evidence link or location |
-| --- | --- | --- | --- | --- | --- |
-| YYYY-MM-DD | `0.0.0-beta` | 2024 | Representative workflow | Pass or fail | Link or path |
-
-Record focused automated/static checks separately from live Revit acceptance.
-Automated checks do not prove Revit transactions, native dialogs, Excel COM,
-file outputs, or user workflow.
+The focused training and command metadata tests passed. Installed IronPython
+2.7.12 and 3.4.2 both compiled and ran `script.py` outside Revit, producing the
+expected line. Live ribbon verification awaits a future disposable host. For a
+copied command, record the exact Revit version, scenario, result, and evidence
+for each live test. [Task 4](../../../docs/plans/pyrevit-bundle-training-tasks.md#task-4)
 
 ## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 10.02.2026 | Planned prototype template baseline; replace with actual command evidence. | Template example; replace with development commit evidence. |
+| `v0.0` | Unreleased | 10.02.2026 | Planned DevSandbox starter baseline. | `d6e85ac` records the move of the canonical template. |
 
-Follow `docs.ai/TOOL_VERSIONING.md`. Use meaningful user-facing Git
-milestones; promote a maintained DevSandbox command to production at `v1.0`.
-Keep extension release evidence above separate from the independent tool version.
-
-## Backlog
-
-- Planned feature or improvement.
-- Known issue or validation still needed.
+When copying the starter, replace the placeholder ID, path aliases, version
+inputs, maintainer, and version history with evidence for the copied command.
+Keep extension release evidence separate from the independent tool version.
+[Repository tool versioning](../../../docs.ai/TOOL_VERSIONING.md)

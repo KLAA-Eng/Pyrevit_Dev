@@ -1,42 +1,17 @@
-## Tab UI Bundle
+# Drawing Review Lab
 
-This bundle creates a Tab in the Ribbon with the bundle name. The rest of the required and optional components are identical to **All UI Bundles**
+Drawing Review Lab is a fictional Revit ribbon tab for learning how pyRevit
+bundles fit together. Its examples show the files a tool needs, where the tool
+appears on the ribbon, and what it does before you run it.
 
-```
-extension: .tab
-can_contain: Only .panel bundles; all other bundles will be ignored
-```
+- [Review panel](Review.panel/README.md) groups drawing inspection commands.
+- [Sheet Summary](Review.panel/Sheet%20Summary.pushbutton/README.md) lists model
+  sheets and counts placeholders in the active project.
 
-## All UI Bundles
+The registered panel and command have passed static checks. Live use requires
+a later disposable pyRevit extension and a training project for the report.
 
-The requirements and conventions below are shared among all UI bundles
-
-
-requires:
-    - bundle.yaml         # includes bundle metadata e.g. tooltip message
-
-optional:
-    - icon.png            # for Revit UI icons
-    - icon.dark.png       # for Revit UI icons in **Dark mode**
-    - lib/                # can include a lib/ directory that hosts modules required by the commands inside this bundle
-    - bin/                # can include a bin/ directory that hosts binaries required by the commands inside this bundle
-
-### Bundle Layout Directives
-
-UI bundles can provide directives on how the child bundles should be ordered in Revit UI. Since pyRevit 4.7, the primary method to provide these directives is to use the Bundle File. These directives are defined in the bundle file and are limited to UI bundles only.
-
-<aside>
-<img src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/24882e62-94af-420b-a5ee-d45bba735534/ic_01_idea.png" alt="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/24882e62-94af-420b-a5ee-d45bba735534/ic_01_idea.png" width="40px" /> See Bundle Layout for  more information about layout directives
-
-</aside>
-
-**Example**
-
-# layout directives are listed in order under `layout` key
-layout:
-  - Logs
-  - -----
-  - Unit Tests
-  - Bundle Tests
-  - Misc Tests[title:Third-Party\nUnit Tests]
-  - Debug Dialog Config
+Use the [starter catalog](../_Templates/README.md) to find reusable templates
+and their fictional counterparts. See the [tab contract](SPEC.md) for the
+bundle inventory and the [task checklist](../../docs/plans/pyrevit-bundle-training-tasks.md)
+for delivery status.

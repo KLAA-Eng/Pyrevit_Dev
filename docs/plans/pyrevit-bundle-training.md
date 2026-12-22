@@ -10,7 +10,7 @@ The owner confirmed complete UI and command bundle coverage, version labels for 
 
 ## Baseline and boundaries
 
-- The rearranged baseline is `20cf3e6` on `dev.GUI-Clean`. [`bundles/_Templates/`](../../bundles/_Templates/) contains the canonical starter and several older examples. [`bundles/Example.tab/`](../../bundles/Example.tab/) contains placeholder directories and partial examples. The installed loader skips dot-prefixed and underscore-prefixed names. Replace teaching placeholders with named bundles and real parent-child placements.
+- The rearranged baseline is `20cf3e6` on `dev.GUI-Clean`. [`bundles/_Templates/`](../../bundles/_Templates/) contains the canonical starter and several older examples. [`bundles/Example.tab/`](../../bundles/Example.tab/) contains placeholder directories and partial examples. The installed Python parser skips dot-prefixed and underscore-prefixed names. Replace teaching placeholders with named bundles and real parent-child placements.
 - The working baseline is the installed pyRevit 7.0 build. Use its parser and the matching documentation to establish the baseline. Put the minimum pyRevit version for newer examples in the catalog and bundle documents. Keep version-dependent execution status separate from structural completeness. [pyRevit 7.0 extension reference](https://docs.pyrevitlabs.io/7.0/extensions/) · [Current version-specific bundle documentation](https://docs.pyrevitlabs.io/latest/extensions/)
 - Keep the production ribbon, the retired bundles in `bundles/_archive/`, KLCodeWPF, existing project guides, and the Obsidian and Notion sources outside the implementation diff. The existing production metadata scan stays restricted to the development and release tabs. A targeted test may change where it locates or validates the canonical starter. [Command metadata scanner](../../scripts/check_tool_metadata.py) · [Canonical template test](../../tests/tool_metadata_test.py)
 - Preserve the current example assets until migration or retirement has a documented disposition. The legacy `.rfa` files and sample DLL have no verified reuse grant for this training set. Use original assets or reproducible source for the new examples.
@@ -102,4 +102,4 @@ The [task checklist](pyrevit-bundle-training-tasks.md) is the single status ledg
 
 - Design decisions confirmed by the owner in the interview.
 - Plan Revision 1 approved by the owner in chat before task breakdown.
-- [Task checklist](pyrevit-bundle-training-tasks.md) Revision 1 awaits approval. It owns task and checkpoint status.
+- [Task checklist](pyrevit-bundle-training-tasks.md) Revision 1 was approved by the owner in chat. It owns task and checkpoint status.

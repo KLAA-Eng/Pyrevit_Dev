@@ -1,8 +1,8 @@
 # pyRevit bundle training task checklist
 
-Revision 1 · Draft for approval · `dev.GUI-Clean`
+Revision 1 · Approved · `dev.GUI-Clean`
 
-The [approved plan](pyrevit-bundle-training.md) owns scope and design. This checklist owns task and checkpoint status. The owner approved plan Revision 1 in chat. **Checklist approval is pending.** Begin implementation only after that approval. At each checkpoint, present the focused evidence and obtain review before starting the next group.
+The [approved plan](pyrevit-bundle-training.md) owns scope and design. This checklist owns task and checkpoint status. The owner approved both documents at Revision 1 in chat and authorized completion through Task 47. Verify each milestone, record its evidence, and commit the verified changes locally before continuing.
 
 ## Working agreements
 
@@ -37,8 +37,8 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Small
 
-- [ ] **Acceptance** · List all 16 agreed types, their parent rules, minimum version where applicable, expected payload, and generic and fictional locations. Seed a static check for the approved catalog and register completed pairs as each is delivered.
-- [ ] **Verification** · Run the training check. Compare the matrix with installed pyRevit 7.0 and official documentation for newer types. Check that current production discovery still covers only its existing tabs.
+- [x] **Acceptance** · List all 16 agreed types, their parent rules, minimum version where applicable, expected payload, and generic and fictional locations. Seed a static check for the approved catalog and register completed pairs as each is delivered.
+- [x] **Verification** · Run the training check. Compare the matrix with installed pyRevit 7.0 and official documentation for newer types. Check that current production discovery still covers only its existing tabs.
 
 <a id="task-2"></a>
 
@@ -50,8 +50,8 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Supply its document trio and bundle.yaml. Explain panel-only children, layout order, and how to choose a real tab name when copying.
-- [ ] **Verification** · Run the training check and verify the suggested YAML parses.
+- [x] **Acceptance** · Supply its document trio and bundle.yaml. Explain panel-only children, layout order, and how to choose a real tab name when copying.
+- [x] **Verification** · Run the training check and verify the suggested YAML parses.
 
 <a id="task-3"></a>
 
@@ -63,15 +63,27 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Supply its document trio and bundle.yaml. Describe eligible command and group children, the panel layout, and the panel configuration button.
-- [ ] **Verification** · Run the training check and compare containment with the 7.0 loader.
+- [x] **Acceptance** · Supply its document trio and bundle.yaml. Describe eligible command and group children, the panel layout, and the panel configuration button.
+- [x] **Verification** · Run the training check and compare containment with the 7.0 loader.
 
 <a id="checkpoint-coverage-contract"></a>
 
 ### Checkpoint — Tasks 1–3
 
-- [ ] Review the versioned type matrix, the document roles, and the named tab/panel starter contracts against the installed loader.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the versioned type matrix, the document roles, and the named tab/panel starter contracts against the installed loader.
+- [x] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+
+The owner approved Tasks 1–3 in chat. The [catalog](../../bundles/_Templates/README.md)
+links to both starters. Source inspection matched 15 suffixes and tab/panel
+containment to installed pyRevit `7.0.0.26278`. The checkbox row uses the
+documented 7.2.0+ profile. The catalog and later split-push lessons reflect the
+7.0 loader's fixed primary action.
+
+The training tests (2), tool metadata tests (15), and Gallery caller tests (12)
+passed. The production scanner checked 32 visible commands with zero errors.
+`git diff --check`, local links, both starter YAML files, and both documented
+layout examples passed static checks. Live ribbon verification awaits a future
+disposable host, and checkbox execution awaits a compatible pyRevit host.
 
 <a id="task-4"></a>
 
@@ -83,8 +95,8 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Supply the document trio and a minimal script with no missing custom print helper. Keep the starter test resolving the chosen path and describe how to add optional config.py.
-- [ ] **Verification** · Run the training check and existing tool metadata tests. Parse the script with the supported IronPython syntax check.
+- [x] **Acceptance** · Supply the document trio and a minimal script with no missing custom print helper. Keep the starter test resolving the chosen path and describe how to add optional config.py.
+- [x] **Verification** · Run the training check and existing tool metadata tests. Parse the script with the supported IronPython syntax check.
 
 <a id="task-5"></a>
 
@@ -96,15 +108,36 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Give Drawing Review Lab its human, agent, and coding index. Name the planned Review panel in the documents and register it in YAML when the panel exists.
-- [ ] **Verification** · Verify the tab metadata and registered entries when the first panel lands.
+- [x] **Acceptance** · Give Drawing Review Lab its human, agent, and coding index. Name the planned Review panel in the documents and register it in YAML when the panel exists.
+- [x] **Verification** · Verify the tab metadata and the empty layout at this checkpoint. Task 6 verifies the first registered panel entry.
 
 <a id="checkpoint-starter-review"></a>
 
 ### Checkpoint — Tasks 4–5
 
-- [ ] Review the canonical starter and the fictional tab before adding the first runnable command. Agree on the approach for original family and C# assets.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the canonical starter and the fictional tab before adding the first runnable command. Agree on the approach for original family and C# assets.
+- [x] Record focused check results and the pending host prerequisites.
+
+Review the [canonical pushbutton starter](../../bundles/_Templates/_Template.pushbutton/README.md)
+and the [Drawing Review Lab tab](../../bundles/Example.tab/README.md). The
+training, tool metadata, and Gallery caller tests passed. The starter compiled
+and printed the expected message in standalone IronPython 2.7.12 and 3.4.2.
+Both YAML files and the local documentation links passed static checks. The
+tab keeps `layout: []` until Task 6 adds `Review.panel`. Ribbon verification
+awaits a future disposable host.
+
+Fixture approach approved by the owner in chat
+
+- Author one original, non-hosted `Training Marker.rfa` from Revit 2026.5's
+  Metric Generic Model template. Use a single 100 × 100 × 25 mm extrusion and
+  reference the file explicitly in the content bundle. Record template and
+  version provenance. [Autodesk family template guide](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Customize/files/GUID-228D213B-9497-48A6-AAE1-4E54F7834931.htm)
+- Build one `TrainingCommands.dll` from a `net10.0-windows` project against the
+  installed Revit 2026.5 API. Share one read-only command between invoke and
+  link. Invoke reads the DLL from the bundle's `lib/`. Link needs the same
+  assembly already loaded before ribbon creation in a future disposable host.
+  [Autodesk 2026.5 runtime guidance](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Compatibility-and-performance-considerations-when-running-different-versions-of-Revit-together.html) ·
+  [pyRevit advanced bundles](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/)
 
 <a id="task-6"></a>
 
@@ -116,8 +149,8 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the panel document trio and bundle.yaml. Register the Review panel in the tab layout and add the first tool entry when its bundle is complete.
-- [ ] **Verification** · Verify the first panel resolves from Example.tab. Run the training check on parent and child names.
+- [x] **Acceptance** · Provide the panel document trio and bundle.yaml. Register the Review panel in the tab layout and add the first tool entry when its bundle is complete.
+- [x] **Verification** · Verify the first panel resolves from Example.tab. Run the training check on parent and child names.
 
 <a id="task-7"></a>
 
@@ -129,15 +162,21 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Complete the document trio, metadata, and script. Report sheet information and handle a missing document without a transaction or KL&A production helpers. Register the finished command in the panel layout.
-- [ ] **Verification** · Parse the script with the supported IronPython syntax check. Validate metadata and resolve its tab and panel entries.
+- [x] **Acceptance** · Complete the document trio, metadata, and script. Report sheet information and handle a missing document without a transaction or KL&A production helpers. Register the finished command in the panel layout.
+- [x] **Verification** · Parse the script with the supported IronPython syntax check. Validate metadata and resolve its tab and panel entries.
 
 <a id="checkpoint-first-slice"></a>
 
 ### Checkpoint — Tasks 6–7
 
-- [ ] Review the first complete generic-to-fictional pair, tab discoverability, and zero-write workflow. Attach static verification results.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Verify the first complete generic-to-fictional pair, tab discoverability, and zero-write workflow.
+- [x] Record focused check results and the pending host prerequisites.
+
+The tab and panel layouts resolve `Review` and `Sheet Summary` to their direct
+children. The sheet command compiled under installed IronPython 2.7.12.
+Simulated invocations passed without a document, with a family, with an empty
+project, with placeholders only, and with a mixed sheet list. The metadata check
+passed for the command. Live ribbon and Revit model evidence remain pending.
 
 ## Stage 2 — Core placement and groups
 
@@ -223,7 +262,7 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Include its document trio and YAML. Explain the sticky action choice and how the layout names select commands.
+- [ ] **Acceptance** · Include its document trio and YAML. Explain how the layout orders commands and keeps the first command as the primary action.
 - [ ] **Verification** · Check metadata and distinguish its runtime role from the split button.
 
 <a id="checkpoint-group-starters"></a>
@@ -361,7 +400,7 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Add the document trio and YAML for the two actions, register the group, and explain sticky selection.
+- [ ] **Acceptance** · Add the document trio and YAML for the two actions, register the group, and explain why the first command stays the primary action after selecting the other command.
 - [ ] **Verification** · Validate layout references, group type, and the full training panel tree.
 
 <a id="checkpoint-sticky-actions"></a>
@@ -768,4 +807,4 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 ## Approval record
 
 - Plan Revision 1 approved by the owner in chat.
-- Task checklist Revision 1 awaiting owner approval.
+- Task checklist Revision 1 approved by the owner in chat. The owner authorized Tasks 1–3 for the first checkpoint.
