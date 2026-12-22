@@ -3,7 +3,7 @@
 Revision 1 · Approved · `dev.GUI-Clean`
 
 This record describes the Drawing Review Lab at commit 1f9b6bd. The
-current [example tab](../../bundles/Example.tab/README.md) is a reference
+current [example tab](../../examples/Example.tab/README.md) is a reference
 layout with one panel.
 
 ## Outcome
@@ -14,7 +14,7 @@ The owner confirmed complete UI and command bundle coverage, version labels for 
 
 ## Baseline and boundaries
 
-- The rearranged baseline is `20cf3e6` on `dev.GUI-Clean`. [`bundles/_Templates/`](../../bundles/_Templates/) contains the canonical starter and several older examples. [`bundles/Example.tab/`](../../bundles/Example.tab/) contains placeholder directories and partial examples. The installed Python parser skips dot-prefixed and underscore-prefixed names. Replace teaching placeholders with named bundles and real parent-child placements.
+- The rearranged baseline is `20cf3e6` on `dev.GUI-Clean`. [`bundles/_Templates/`](../../examples/_Templates/) contains the canonical starter and several older examples. [`bundles/Example.tab/`](../../examples/Example.tab/) contains placeholder directories and partial examples. The installed Python parser skips dot-prefixed and underscore-prefixed names. Replace teaching placeholders with named bundles and real parent-child placements.
 - The working baseline is the installed pyRevit 7.0 build. Use its parser and the matching documentation to establish the baseline. Put the minimum pyRevit version for newer examples in the catalog and bundle documents. Keep version-dependent execution status separate from structural completeness. [pyRevit 7.0 extension reference](https://docs.pyrevitlabs.io/7.0/extensions/) · [Current version-specific bundle documentation](https://docs.pyrevitlabs.io/latest/extensions/)
 - Keep the production ribbon, the retired bundles in `bundles/_archive/`, KLCodeWPF, existing project guides, and the Obsidian and Notion sources outside the implementation diff. The existing production metadata scan stays restricted to the development and release tabs. A targeted test may change where it locates or validates the canonical starter. [Command metadata scanner](../../scripts/check_tool_metadata.py) · [Canonical template test](../../tests/tool_metadata_test.py)
 - Preserve the current example assets until migration or retirement has a documented disposition. The legacy `.rfa` files and sample DLL have no verified reuse grant for this training set. Use original assets or reproducible source for the new examples.

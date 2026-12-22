@@ -61,8 +61,8 @@ appropriate model before project use.
 | URL Button | Dev-Sandbox > Prototypes | Open the configured Microsoft Forms trial link. | Prototype | No |
 | UI Gallery | Dev-Sandbox > Prototypes | Open safe, seeded previews of supported dialog families. | Prototype | No |
 
-Start new commands from the [pushbutton template](bundles/_Templates/Commands/template.pushbutton/README.md).
-The [bundle catalog](bundles/_Templates/README.md) lists the UI and command starters.
+Start new commands from the [pushbutton template](examples/_Templates/Commands/template.pushbutton/README.md).
+The [bundle catalog](examples/_Templates/README.md) lists the UI and command starters.
 
 Each user-facing command has a neighboring `SPEC.md` that documents its
 inputs, outputs, exclusions, and validation boundary. For example:

@@ -3,7 +3,7 @@
 Revision 1 · Approved · `dev.GUI-Clean`
 
 This record describes the Drawing Review Lab at commit 1f9b6bd. The
-current [example tab](../../bundles/Example.tab/README.md) is a reference
+current [example tab](../../examples/Example.tab/README.md) is a reference
 layout with one panel.
 
 The [approved plan](pyrevit-bundle-training.md) owns scope and design. This checklist owns task and checkpoint status. The owner approved both documents at Revision 1 in chat and authorized completion through Task 47. Verify each milestone, record its evidence, and commit the verified changes locally before continuing.
@@ -77,7 +77,7 @@ Use an available IronPython-compatible syntax check for entry points. A CPython 
 - [x] Review the versioned type matrix, the document roles, and the named tab/panel starter contracts against the installed loader.
 - [x] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
 
-The owner approved Tasks 1–3 in chat. The [catalog](../../bundles/_Templates/README.md)
+The owner approved Tasks 1–3 in chat. The [catalog](../../examples/_Templates/README.md)
 links to both starters. Source inspection matched 15 suffixes and tab/panel
 containment to installed pyRevit `7.0.0.26278`. The checkbox row uses the
 documented 7.2.0+ profile. The catalog and later split-push lessons reflect the
@@ -122,7 +122,7 @@ disposable host, and checkbox execution awaits a compatible pyRevit host.
 - [x] Review the canonical starter and the fictional tab before adding the first runnable command. Agree on the approach for original family and C# assets.
 - [x] Record focused check results and the pending host prerequisites.
 
-Review the [canonical pushbutton starter](../../bundles/_Templates/Commands/template.pushbutton/README.md)
+Review the [canonical pushbutton starter](../../examples/_Templates/Commands/template.pushbutton/README.md)
 and the Drawing Review Lab tab at commit 1f9b6bd. The
 training, tool metadata, and Gallery caller tests passed. The starter compiled
 and printed the expected message in standalone IronPython 2.7.12 and 3.4.2.
@@ -834,7 +834,7 @@ Both static profiles passed. The 7.0 profile excludes checkbox execution, and th
 - [x] Verify the complete teaching tree, both walkthroughs, and the documented host prerequisites.
 - [x] Record focused check results and the pending host work.
 
-All 47 tasks are complete. The [catalog](../../bundles/_Templates/README.md)
+All 47 tasks are complete. The [catalog](../../examples/_Templates/README.md)
 links 16 generic starters and 16 matching fictional examples. The tab contains
 21 fictional bundles in total and the reference library indexes nine original
 snippets. Legacy placeholders and binaries are documented and retained.

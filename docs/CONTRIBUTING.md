@@ -53,7 +53,7 @@ non-developer feedback is encouraged but is not a mandatory release gate.
 Use the adjacent `SPEC.md` as the team-facing command contract. It explains
 the workflow, inputs, effects, limitations, requirements, compatibility,
 validation evidence, release history, and backlog. Use the
-[pushbutton template](../bundles/_Templates/Commands/template.pushbutton/README.md)
+[pushbutton template](../examples/_Templates/Commands/template.pushbutton/README.md)
 when adding a pushbutton. All visible commands, including DevSandbox, must
 record Tool ID, Path aliases, Version inputs, Tool version, Status/origin, and
 a history with Version, Main delivery, Date, Meaningful change, and Git

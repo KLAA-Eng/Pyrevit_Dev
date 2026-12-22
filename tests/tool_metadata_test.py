@@ -161,7 +161,7 @@ class CommandState(object):
         self.assertIn('05 DevSandbox.panel', bundles[0])
 
     def test_command_and_ribbon_control_templates_conform(self):
-        templates = os.path.join(ROOT, 'bundles', '_Templates')
+        templates = os.path.join(ROOT, 'examples', '_Templates')
         for group in ('Commands', 'Ribbon Controls'):
             for entry in sorted(os.scandir(os.path.join(templates, group)),
                                 key=lambda item: item.name):
@@ -170,7 +170,7 @@ class CommandState(object):
                         self.assertEqual([], checker.validate_bundle(entry.path))
 
     def test_example_commands_and_ribbon_controls_conform(self):
-        panel = os.path.join(ROOT, 'bundles', 'Example.tab', 'example.panel')
+        panel = os.path.join(ROOT, 'examples', 'Example.tab', 'example.panel')
         suffixes = checker.COMMAND_SUFFIXES + (
             '.combobox', '.checkbox', '.panelbutton', '.nobutton',
         )
@@ -182,7 +182,7 @@ class CommandState(object):
                     self.assertEqual([], checker.validate_bundle(path))
 
     def test_pushbutton_config_entry_points(self):
-        templates = os.path.join(ROOT, 'bundles', '_Templates', 'Commands')
+        templates = os.path.join(ROOT, 'examples', '_Templates', 'Commands')
         default = os.path.join(templates, 'template.pushbutton', 'config.py')
         configured = os.path.join(templates, 'template.config.pushbutton', 'config.py')
         self.assertFalse(os.path.exists(default))

@@ -97,7 +97,7 @@ For a released command, use the main-delivery date and omit
 `Status: Unreleased`. For URL and compiled commands without `script.py`,
 use the SPEC tool version in the tooltip.
 
-The [pushbutton template](../bundles/_Templates/Commands/template.pushbutton/README.md)
+The [pushbutton template](../examples/_Templates/Commands/template.pushbutton/README.md)
 uses fictional names, versions, and workflow steps to show this format.
 Replace the sample values with the new command’s metadata and Git-backed
 history when making a copy.

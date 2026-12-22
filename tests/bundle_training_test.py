@@ -7,8 +7,8 @@ from urllib.parse import unquote
 from xml.etree import ElementTree
 
 
-BUNDLES = Path(__file__).resolve().parents[1] / 'bundles'
-CATALOG = BUNDLES / '_Templates' / 'README.md'
+EXAMPLES = Path(__file__).resolve().parents[1] / 'examples'
+CATALOG = EXAMPLES / '_Templates' / 'README.md'
 CATALOG_HEADER = (
     '| Type | pyRevit profile | Allowed parent | Teaching payload | '
     'Generic starter |'
@@ -65,7 +65,7 @@ class BundleTrainingTests(unittest.TestCase):
         self.assertIsNotNone(link, cell)
         path, target = link.groups()
         self.assertEqual((CATALOG.parent / unquote(target)).resolve(),
-                         (BUNDLES / path / 'README.md').resolve())
+                         (EXAMPLES / path / 'README.md').resolve())
         return path
 
     def test_catalog_lists_the_approved_bundle_types_and_profiles(self):
@@ -82,7 +82,7 @@ class BundleTrainingTests(unittest.TestCase):
                 self.assert_starter_path(starter, bundle_type)
 
     def test_every_catalog_type_has_a_complete_starter(self):
-        starters = {BUNDLES / self.read_path_link(cells[-1])
+        starters = {EXAMPLES / self.read_path_link(cells[-1])
                     for cells in self.read_catalog().values()}
         for group in ('UI', 'Commands'):
             starters.update(path for path in (CATALOG.parent / group).iterdir()
@@ -113,7 +113,7 @@ class BundleTrainingTests(unittest.TestCase):
         return entries
 
     def test_example_tab_has_one_reference_panel(self):
-        tab = BUNDLES / 'Example.tab'
+        tab = EXAMPLES / 'Example.tab'
         panels = sorted(path.name for path in tab.iterdir()
                         if path.is_dir() and path.name.endswith('.panel'))
         self.assertEqual(panels, ['example.panel'])
@@ -124,7 +124,7 @@ class BundleTrainingTests(unittest.TestCase):
                     self.assertTrue((container / filename).is_file())
 
     def test_example_panel_shows_all_bundle_types_in_layout(self):
-        tab = BUNDLES / 'Example.tab'
+        tab = EXAMPLES / 'Example.tab'
         panel = tab / 'example.panel'
         layouts = {
             panel: [
@@ -171,7 +171,7 @@ class BundleTrainingTests(unittest.TestCase):
         self.assertEqual(visible_types | {'.nobutton'}, BASELINE_TYPES | VERSIONED_TYPES)
 
     def test_all_snippet_topics_are_indexed(self):
-        snippets = BUNDLES / '_Snippets'
+        snippets = EXAMPLES / '_Snippets'
         index = (snippets / 'README.md').read_text(encoding='utf-8')
         topics = {'pyRevit_Template.py', 'Filtered_Element_Collector.py',
                   'API_Selection.py', 'API_Parameters.py', 'API_Transactions.py',
