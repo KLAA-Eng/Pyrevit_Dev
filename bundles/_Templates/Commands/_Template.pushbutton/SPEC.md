@@ -21,7 +21,8 @@
 | [script.py](script.py) | Reads the active document and prints the Alt-click source-folder shortcut. |
 | [bundle.yaml](bundle.yaml) | Declares the title, authors, tooltip, version range, and availability. `context: selection` requires at least one selected element. The title and tooltip version match the script metadata. |
 | [help.html](help.html) | Local example help page with the fictional door-review workflow and the actions available in the starter. The bundle has a separate example `help_url`. |
-| `icon.png`, `icon.dark.png` | Existing light and dark ribbon artwork. |
+| `icon.png` | Light ribbon icon and fallback when the dark variant is absent. |
+| `icon.dark.png` | Dark ribbon icon. See [ribbon icons](README.md#ribbon-icons). |
 | [README.md](README.md), [AGENTS.md](AGENTS.md) | Copy workflow and implementation guidance. |
 
 The canonical bundle lives outside the UI extension tree. To run a copy in

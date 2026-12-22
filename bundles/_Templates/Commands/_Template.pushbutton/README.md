@@ -1,41 +1,51 @@
 # Pushbutton Template
 
-A copyable pyRevit pushbutton with an example tooltip and local help page.
-In the starter, clicking the button prints the Alt-click shortcut for
-opening the source folder.
+## When to use it
+
+Use this starter to create a pyRevit ribbon button that runs a command when
+clicked. The starter prints a reminder that Alt-click opens the source
+folder. The door-review walkthrough in the tooltip and help page is a
+fictional example you can replace with your own workflow.
 
 ## Copy the starter
 
-1. Copy `_Template.pushbutton` to a panel or compatible stack or command group
-   in your UI extension. Give it a discoverable name such as
-   `Review Status.pushbutton` and add `Review Status` to the parent's
-   `layout` if the parent uses one.
-2. Set the command title and version in [script.py](script.py). Add the matching
-   title, tooltip, attribution, and availability in [bundle.yaml](bundle.yaml).
-   Replace the fictional workflow and authors in the metadata and the example
-   content in [help.html](help.html).
-3. Fill in the copied [SPEC.md](SPEC.md) with the real command contract and
-   version evidence. Use an active Revit document and select an element to try
-   the starter before adapting it.
+1. Copy the entire `_Template.pushbutton` folder into a panel or a compatible
+   stack or button group in your pyRevit extension.
+2. Rename the copy, for example to `Review Status.pushbutton`. If the parent
+   lists its children in `layout`, add `Review Status` to that list.
+3. Reload pyRevit to load the copied button.
 
-## Script format
+## Try it in Revit
 
-Start with the UTF-8 declaration, any required future imports, and the title
-and version assignments. Give each divider a plain-text label between its
-equals-sign and hyphen lines. Replace the starter's `[Subtitle]` placeholders
-with labels that describe what the code does. Import only the modules the
-command uses. See the [script layout](../../../../docs/knowledge/python-pyrevit.md#script-layout)
-and [divider format](../../../../docs/knowledge/python-comments.md#ascii-art-section-dividers).
+Open a project and select an element. Click the copied button and check the
+pyRevit output for the Alt-click reminder. To see the bundled help, hover
+over the button and press F1.
 
-## Bundle format
+## What to customize
 
-Keep the tooltip, author attribution, and help URL in `bundle.yaml`. Use
-numbered steps in `How-to` and show the three most recent updates in
-`Last Updates`, newest first. The starter illustrates the format with a
-fictional workflow and three fictional updates. For a new command, use the
-updates that have evidence in its own SPEC. Choose one of the `context`
-forms shown in the YAML comments to control when the button is available.
-[Repository metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+<a name="script-format"></a>
+<a name="bundle-format"></a>
 
-For a command with a separate settings action, use the
-[config-enabled starter](../config.pushbutton/README.md).
+- [script.py](script.py) is where you write the command action and set its
+  title and version. [Python script guide](../../../../docs/knowledge/python-pyrevit.md#script-layout)
+- [bundle.yaml](bundle.yaml) sets the ribbon label, tooltip, author, and
+  when the button is available. Replace the sample authors, numbered
+  instructions, and update entries. [Bundle metadata guide](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+- [SPEC.md](SPEC.md) records what the copied command does and how to verify it.
+
+<a name="ribbon-icons"></a>
+
+## Help and ribbon icons
+
+Update [help.html](help.html) with instructions for your command. F1 opens
+this local page by default. Set `help_url` in `bundle.yaml` when you have a
+web help page.
+
+Replace the cone artwork with icons for your command. pyRevit uses `icon.png`
+on the light ribbon and `icon.dark.png` on the dark ribbon. If you supply
+only `icon.png`, pyRevit uses it in both themes. [pyRevit ribbon icon documentation](https://docs.pyrevitlabs.io/7.0/theming/#ribbon-icons)
+
+## Related template
+
+Use [Pushbutton with Config](../config.pushbutton/README.md) when your command
+needs a separate Shift-click settings action.
