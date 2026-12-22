@@ -55,8 +55,8 @@ Example.tab/
 
 The [panel metadata](bundle.yaml) orders immediate children by folder stem.
 Each group orders its own children. Earlier reference folders and assets
-live in the [archive](../../_archive/_Legacy/). See [SPEC.md](SPEC.md) for the layout contract and
-[AGENTS.md](AGENTS.md) for editing guidance.
+live in the [archive](../../_archive/_Legacy/). See [SPEC.md](SPEC.md) for the
+layout contract and [AGENTS.md](AGENTS.md) for editing guidance.
 
 ## Related templates
 

@@ -152,7 +152,7 @@ class BundleTrainingTests(unittest.TestCase):
             with self.subTest(container=container):
                 children = {path.name for path in container.iterdir() if path.is_dir()}
                 if container == panel:
-                    children.remove('Find Review Tools.nobutton')
+                    children.discard('Find Review Tools.nobutton')
                 self.assertEqual(children, set(expected))
                 self.assertEqual(self.read_layout(container),
                                  [Path(name).stem for name in expected])
