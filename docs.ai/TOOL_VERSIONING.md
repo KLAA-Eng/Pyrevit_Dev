@@ -97,7 +97,7 @@ For a released command, use the main-delivery date and omit
 `Status: Unreleased`. For URL and compiled commands without `script.py`,
 use the SPEC tool version in the tooltip.
 
-The [pushbutton template](../bundles/_Templates/Commands/_Template.pushbutton/README.md)
+The [pushbutton template](../bundles/_Templates/Commands/template.pushbutton/README.md)
 uses fictional names, versions, and workflow steps to show this format.
 Replace the sample values with the new command’s metadata and Git-backed
 history when making a copy.
@@ -131,7 +131,7 @@ summary rather than a duplicate tool history.
 Run `python scripts/check_tool_metadata.py`. It scans visible command bundle
 directories in `KL&A Tools_dev.tab` or `KL&A Tools.tab`, including DevSandbox.
 Underscore-prefixed directories are excluded because pyRevit hides templates.
-The canonical `_Templates/Commands/_Template.pushbutton` is checked separately by the
+The canonical `_Templates/Commands/template.pushbutton` is checked separately by the
 focused tests so new commands start with conforming metadata.
 
 The check verifies title equality, pure tool versions, matching tooltip and

@@ -31,4 +31,4 @@ only `icon.png` is supplied, pyRevit uses it in both themes.
 ## Related templates
 
 - [Split-push button template](../template.splitpushbutton/README.md) keeps the first command primary.
-- [Pushbutton template](../../Commands/_Template.pushbutton/README.md) adds an action to the group.
+- [Pushbutton template](../../Commands/template.pushbutton/README.md) adds an action to the group.

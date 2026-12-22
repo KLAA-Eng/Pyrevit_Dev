@@ -29,21 +29,21 @@ Ribbon containers and command groups.
 
 | Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
 | --- | --- | --- | --- | --- |
-| `.pushbutton` | 7.0 baseline | Panel, stack, or command group | `script.py` or another supported script entry point. Optional matching `config` for Shift-click | [`_Templates/Commands/_Template.pushbutton`](Commands/_Template.pushbutton/README.md) |
-| `.urlbutton` | 7.0 baseline | Panel, stack, or command group | `hyperlink` in YAML | [`_Templates/Commands/Name.urlbutton`](Commands/Name.urlbutton/README.md) |
-| `.smartbutton` | 7.0 baseline | Panel, stack, or command group | Python entry point with `__selfinit__` and a click action | [`_Templates/Commands/Name.smartbutton`](Commands/Name.smartbutton/README.md) |
-| `.panelbutton` | 7.0 baseline | Panel, directly | Script entry point for the panel configuration launcher | [`_Templates/Commands/Name.panelbutton`](Commands/Name.panelbutton/README.md) |
-| `.nobutton` | 7.0 baseline | Panel for the training example | Script entry point discoverable through pyRevit Search, with no ribbon item | [`_Templates/Commands/Name.nobutton`](Commands/Name.nobutton/README.md) |
-| `.content` | 7.0 baseline | Panel, stack, or command group | Compatible original `.rfa` referenced by YAML `content` | [`_Templates/Commands/Name.content`](Commands/Name.content/README.md) |
-| `.invokebutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class`, plus the built assembly | [`_Templates/Commands/Name.invokebutton`](Commands/Name.invokebutton/README.md) |
-| `.linkbutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class` targeting an already-loaded add-in | [`_Templates/Commands/Name.linkbutton`](Commands/Name.linkbutton/README.md) |
+| `.pushbutton` | 7.0 baseline | Panel, stack, or command group | `script.py` or another supported script entry point. Optional matching `config` for Shift-click | [`_Templates/Commands/template.pushbutton`](Commands/template.pushbutton/README.md) |
+| `.urlbutton` | 7.0 baseline | Panel, stack, or command group | `hyperlink` in YAML | [`_Templates/Commands/template.urlbutton`](Commands/template.urlbutton/README.md) |
+| `.smartbutton` | 7.0 baseline | Panel, stack, or command group | Python entry point with `__selfinit__` and a click action | [`_Templates/Commands/template.smartbutton`](Commands/template.smartbutton/README.md) |
+| `.panelbutton` | 7.0 baseline | Panel, directly | Script entry point for the panel configuration launcher | [`_Templates/Commands/template.panelbutton`](Commands/template.panelbutton/README.md) |
+| `.nobutton` | 7.0 baseline | Panel for the training example | Script entry point discoverable through pyRevit Search, with no ribbon item | [`_Templates/Commands/template.nobutton`](Commands/template.nobutton/README.md) |
+| `.content` | 7.0 baseline | Panel, stack, or command group | Compatible original `.rfa` referenced by YAML `content` | [`_Templates/Commands/template.content`](Commands/template.content/README.md) |
+| `.invokebutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class`, plus the built assembly | [`_Templates/Commands/template.invokebutton`](Commands/template.invokebutton/README.md) |
+| `.linkbutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class` targeting an already-loaded add-in | [`_Templates/Commands/template.linkbutton`](Commands/template.linkbutton/README.md) |
 
 Command groups are pulldowns, split buttons, and split-push buttons. The parent
 column describes ribbon placement. The parser can discover some
 children that contribute no ribbon item. Preserve the type suffix when copying,
 choose a real folder stem, and use that exact stem in the parent's `layout`.
-The installed Python parser skips names beginning with `.` or `_`. Use a named,
-non-hidden folder for every copy, including copies of `_Template.pushbutton`.
+Starter folders use `template.<bundle-type>`. The settings and Dynamo
+pushbuttons use `template.config.pushbutton` and `template.dyn.pushbutton`.
 
 ### Ribbon Controls
 
@@ -54,8 +54,8 @@ event callbacks for pyRevit 7.2.0 and later.
 
 | Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
 | --- | --- | --- | --- | --- |
-| `.combobox` | 7.0 baseline | Panel, directly in the 7.0 C# ribbon builder | `members` in YAML, with optional Python initialization and event handlers | [`_Templates/Ribbon Controls/Name.combobox`](Ribbon%20Controls/Name.combobox/README.md) |
-| `.checkbox` | 7.2.0+ | Panel or a stack of checkboxes | YAML `checked` default and optional Python callbacks | [`_Templates/Ribbon Controls/Name.checkbox`](Ribbon%20Controls/Name.checkbox/README.md) |
+| `.combobox` | 7.0 baseline | Panel, directly in the 7.0 C# ribbon builder | `members` in YAML, with optional Python initialization and event handlers | [`_Templates/Ribbon Controls/template.combobox`](Ribbon%20Controls/template.combobox/README.md) |
+| `.checkbox` | 7.2.0+ | Panel or a stack of checkboxes | YAML `checked` default and optional Python callbacks | [`_Templates/Ribbon Controls/template.checkbox`](Ribbon%20Controls/template.checkbox/README.md) |
 
 ## Pushbutton entry points
 
@@ -64,10 +64,10 @@ Shift-click entry point uses the corresponding `config` filename.
 
 | Runtime | Normal click | Optional Shift-click | Reference |
 | --- | --- | --- | --- |
-| IronPython | `script.py` | `config.py` | [Default starter](Commands/_Template.pushbutton/README.md) and [config example](Commands/config.pushbutton/README.md) |
+| IronPython | `script.py` | `config.py` | [Default starter](Commands/template.pushbutton/README.md) and [config example](Commands/template.config.pushbutton/README.md) |
 | CPython | `script.py` with the CPython engine selected | `config.py` with the intended engine selected | [pyRevit CPython tutorial](https://docs.pyrevitlabs.io/latest/build-extensions/tutorials/first-cpython-command/) |
 | C# or VB.NET | `script.cs` or `script.vb` | `config.cs` or `config.vb` | [pyRevit .NET scripts](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/dotnet/) |
-| Dynamo | `script.dyn` | `config.dyn` | [Dynamo pushbutton](Commands/dynamo_script-xx.pushbutton/README.md) |
+| Dynamo | `script.dyn` | `config.dyn` | [Dynamo pushbutton](Commands/template.dyn.pushbutton/README.md) |
 | Grasshopper | `script.gh` or `script.ghx` | `config.gh` or `config.ghx` | [pyRevit Grasshopper scripts](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/command-bundles/#grasshopper-scripts) |
 
 For a Python command with no separate config file, the main script can
@@ -90,10 +90,10 @@ dependencies in `lib/` or `bin/`.
 
 - [Tab starter](UI/template.tab/README.md)
 - [Panel starter](UI/template.panel/README.md)
-- [Default pushbutton starter](Commands/_Template.pushbutton/README.md)
-- [Pushbutton starter with Shift-click settings](Commands/config.pushbutton/README.md)
-- [Shared command script format](Commands/_Template.pushbutton/README.md#script-format)
-- [Shared bundle metadata format](Commands/_Template.pushbutton/README.md#bundle-format)
+- [Default pushbutton starter](Commands/template.pushbutton/README.md)
+- [Pushbutton starter with Shift-click settings](Commands/template.config.pushbutton/README.md)
+- [Shared command script format](Commands/template.pushbutton/README.md#script-format)
+- [Shared bundle metadata format](Commands/template.pushbutton/README.md#bundle-format)
 - [Original API snippets](../_Snippets/README.md)
 
 ## Loader evidence
@@ -116,7 +116,4 @@ Use the current references for bundle-specific payloads and the newer checkbox.
 ## Retained reference material
 
 [Example panel](../Example.tab/example.panel/README.md) contains earlier
-bundle placeholders and assets. The Commands folder also includes the
-[Dynamo graph example](Commands/dynamo_script-xx.pushbutton/README.md),
-[project-folder example](Commands/OpenProjectFolder-xx.pushbutton/README.md),
-and [legacy invoke DLL reference](Commands/invoke_dll_button-xx/README.md).
+bundle placeholders and assets.

@@ -122,7 +122,7 @@ disposable host, and checkbox execution awaits a compatible pyRevit host.
 - [x] Review the canonical starter and the fictional tab before adding the first runnable command. Agree on the approach for original family and C# assets.
 - [x] Record focused check results and the pending host prerequisites.
 
-Review the [canonical pushbutton starter](../../bundles/_Templates/Commands/_Template.pushbutton/README.md)
+Review the [canonical pushbutton starter](../../bundles/_Templates/Commands/template.pushbutton/README.md)
 and the Drawing Review Lab tab at commit 1f9b6bd. The
 training, tool metadata, and Gallery caller tests passed. The starter compiled
 and printed the expected message in standalone IronPython 2.7.12 and 3.4.2.

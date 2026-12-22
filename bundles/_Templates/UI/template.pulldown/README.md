@@ -30,4 +30,4 @@ only `icon.png` is supplied, pyRevit uses it in both themes.
 ## Related templates
 
 - [Panel template](../template.panel/README.md) and [stack template](../template.stack/README.md) provide a parent.
-- [Pushbutton template](../../Commands/_Template.pushbutton/README.md) adds a menu action.
+- [Pushbutton template](../../Commands/template.pushbutton/README.md) adds a menu action.

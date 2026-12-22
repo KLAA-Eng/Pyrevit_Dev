@@ -171,8 +171,8 @@ class CommandState(object):
 
     def test_pushbutton_config_entry_points(self):
         templates = os.path.join(ROOT, 'bundles', '_Templates', 'Commands')
-        default = os.path.join(templates, '_Template.pushbutton', 'config.py')
-        configured = os.path.join(templates, 'config.pushbutton', 'config.py')
+        default = os.path.join(templates, 'template.pushbutton', 'config.py')
+        configured = os.path.join(templates, 'template.config.pushbutton', 'config.py')
         self.assertFalse(os.path.exists(default))
         self.assertTrue(os.path.isfile(configured))
 

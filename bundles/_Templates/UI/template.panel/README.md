@@ -23,5 +23,5 @@ settings control the panel’s colors and whether it starts collapsed.
 ## Related templates
 
 - [Tab template](../template.tab/README.md) provides the parent container.
-- [Pushbutton template](../../Commands/_Template.pushbutton/README.md) adds a command to the panel.
-- [Panel button template](../../Commands/Name.panelbutton/README.md) adds the corner launcher.
+- [Pushbutton template](../../Commands/template.pushbutton/README.md) adds a command to the panel.
+- [Panel button template](../../Commands/template.panelbutton/README.md) adds the corner launcher.

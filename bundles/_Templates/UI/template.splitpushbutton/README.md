@@ -30,4 +30,4 @@ only `icon.png` is supplied, pyRevit uses it in both themes.
 ## Related templates
 
 - [Split button template](../template.splitbutton/README.md) can use the last chosen command as the primary action.
-- [Pushbutton template](../../Commands/_Template.pushbutton/README.md) adds an action to the group.
+- [Pushbutton template](../../Commands/template.pushbutton/README.md) adds an action to the group.
