@@ -1,18 +1,33 @@
-title: Name
+# Title shown on the Revit ribbon.
+title: "Run a Loaded Add-in Command"
+
+# Author attribution for the ribbon tooltip.
 author: KL&A
+
+# Tooltip version and date match the current SPEC history entry.
 tooltip: |
   Version: v0.0
   Date: 12.21.2026
   Status: Unreleased
+  _____________________________________________________________________
   Description:
 
-  Link a command from an already-loaded Revit add-in.
-
+  Run a command from a Revit add-in that is already loaded.
+  _____________________________________________________________________
   How-to:
 
-  Arrange for a compatible companion add-in to be loaded before the host builds the ribbon. Then click the link bundle to run the command.
+  1. Ensure the compatible add-in loads before pyRevit builds the ribbon.
+  2. Set the assembly and fully qualified class in bundle.yaml.
+  3. Click the ribbon button to run the command.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.21.2026] v0.0 - Added the generic link button starter.
 
-  Last update:
-  - [12.21.2026] v0.0 - Initial training bundle.
-assembly: TrainingCommands.dll
-command_class: Example.TrainingReport
+# Assembly identifier for an add-in Revit has already loaded.
+assembly: "TrainingCommands.dll"
+
+# Fully qualified IExternalCommand class in that assembly.
+command_class: "Example.TrainingReport"
+
+# Optional IExternalCommandAvailability class in the same assembly.
+# availability_class: "Example.TrainingReportAvailability"

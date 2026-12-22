@@ -1,17 +1,55 @@
-# Stack starter contract
+# Stack Template contract
 
-**Profile** · Installed pyRevit 7.0.0.26278 baseline.
+## Identity
 
-| Field | Contract |
+| Field | Value |
 | --- | --- |
-| Placement | A named `.stack` under a panel. |
-| Loader input | [bundle.yaml](bundle.yaml) supplies the title and the ordered `layout` sequence of child folder stems. |
-| Documentation | [README.md](README.md) covers use and [AGENTS.md](AGENTS.md) covers copy guidance. |
-| Source and assets | The stack has no script or icon. Its children supply their own runtime files. |
+| Bundle path | `bundles/_Templates/UI/template.stack` |
+| Bundle type | `.stack` |
+| Placement | Directly under a `.panel`. |
+| Eligible children | Two or three supported visible commands or command groups. |
+| pyRevit profile | Installed pyRevit 7.0.0.26278 baseline. |
+| Live Revit verification | Pending |
 
-The 7.0 C# builder accepts visible pushbuttons, smartbuttons, URL buttons, content buttons, invoke buttons, link buttons, pulldowns, split buttons, and split-push buttons as stack members.
+## Behavior and scope
 
-The stack groups visible controls and has no action or independent visible label. The 7.0 C# builder skips a stack with fewer than two emitted controls. Supply two or three controls so every listed control has a place.
+The controls appear in the order in `layout`. Each visible pushbutton or
+command group occupies one spot. A stack has no separate clickable action or
+visible group caption.
 
-The starter includes placeholder layout values without bundled placeholder commands. Replace them with real eligible children before a ribbon trial. Verification here is static.
-[7.0 C# stack builder](https://github.com/pyrevitlabs/pyRevit/blob/ccc49398b26fece01eb16ac3c773070c86d9becc/dev/pyRevitLoader/pyRevitAssemblyBuilder/UIManager/Builders/StackBuilder.cs#L67-L169) · [Task 11](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-11)
+## Bundle contract
+
+- The installed 7.0 builder supports pushbuttons, smartbuttons, URL buttons,
+  content buttons, invoke buttons, link buttons, pulldowns, split buttons, and
+  split-push buttons in a stack.
+- The builder skips a stack that emits fewer than two controls. Choose at most
+  three. Hidden commands and groups with no visible actions do not occupy a
+  slot.
+- `title` is a metadata example. The children supply the displayed labels,
+  icons, and command behavior.
+
+The layout names are examples. Match them to eligible children for a
+live trial. See the [README](README.md) for the bundle overview and
+[AGENTS.md](AGENTS.md) for adaptation instructions.
+
+[7.0 C# stack builder](https://github.com/pyrevitlabs/pyRevit/blob/ccc49398b26fece01eb16ac3c773070c86d9becc/dev/pyRevitLoader/pyRevitAssemblyBuilder/UIManager/Builders/StackBuilder.cs#L67-L169) · [pyRevit UI bundle documentation](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/ui-bundles/#stack-ui-bundle)
+
+## Validation
+
+### Automated checks
+
+- Parse `bundle.yaml` and check that each child entry resolves to an eligible
+  immediate bundle in the intended order after adapting the starter.
+- Run `python -m unittest discover -s tests -p bundle_training_test.py`
+  from the repository root.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Load a stack containing two supported children. | Both controls appear together in layout order. |
+| Add a third supported child. | All three render as compact controls and each can be used. |
+| Leave a single supported child. | The 7.0 builder skips the stack. |
+
+Record the Revit and pyRevit versions with live results.
+[Training checklist](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-11)

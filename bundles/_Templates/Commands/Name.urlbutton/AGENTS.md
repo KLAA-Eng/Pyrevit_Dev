@@ -1,10 +1,19 @@
-# Copying the url button starter
+# URL button template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and use the
-  [technical contract](SPEC.md). Rename the stem and YAML title. Keep the
-  `.urlbutton` suffix and list the copied bundle in its parent's layout
-  where a layout is used.
-- Place the copied bundle in a panel, a compatible stack, or a command group. Replace the sample `hyperlink` with the intended destination. Keep the bundle script-free.
-- Parse YAML, verify the `hyperlink` destination, and confirm the bundle contains no script entry point.
-- Run `python -m unittest discover -s tests -p bundle_training_test.py`
-  from the repository root.
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md) and [SPEC](SPEC.md).
+
+## Copy and adapt
+
+- Keep the `.urlbutton` suffix. Use the folder stem in the parent’s `layout`
+  when present.
+- Set `hyperlink` to a verified absolute URL and include its scheme.
+- Set `help_url` only for a separate F1 help destination.
+- Replace the sample title, metadata, and SPEC identity. Use the
+  [metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership).
+
+## Verify
+
+- Run the [SPEC checks](SPEC.md#validation) and record the results and any
+  pending Revit checks.

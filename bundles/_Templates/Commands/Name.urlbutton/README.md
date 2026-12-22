@@ -1,10 +1,30 @@
 # URL button starter
 
-A url button opens a public reference in the default browser. Copy this folder under a panel, a compatible stack, or a command group,
-keep the `.urlbutton` suffix, and replace the folder stem and display title.
+## What it is
 
-Set `hyperlink` in `bundle.yaml` to an absolute URL. The starter uses the public pyRevit 7.0 extension reference.
+A `.urlbutton` opens a web address from the Revit ribbon. Use it to give
+users quick access to team standards, documentation, or other references.
 
-The host opens the configured URL in the default browser. An accessible network destination and a configured browser are needed to view it. The bundle contains no script or model operation.
+## Revit behavior
 
-See the [technical contract](SPEC.md) and [starter catalog](../../README.md).
+A normal click opens the `hyperlink` destination in the default browser. This
+starter opens the pyRevit 7.0 extension reference. The destination needs to
+be reachable from the user's workstation.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [bundle.yaml](bundle.yaml) | Sets the title, tooltip, attribution, and browser destination. |
+| [SPEC.md](SPEC.md) | Technical contract and verification. |
+| [AGENTS.md](AGENTS.md) | Guidance for adapting and checking the bundle. |
+
+## Ribbon icons
+
+Add `icon.png` for the light ribbon and `icon.dark.png` for the dark ribbon.
+`icon.png` serves both themes when the dark variant is absent.
+[KLCode ribbon icon library](../../../../lib/_icons/ribbon/)
+
+## Related templates
+
+- [_Template.pushbutton](../_Template.pushbutton/README.md) runs a script when the ribbon button is clicked.

@@ -1,17 +1,30 @@
-title: Name
+# Title shown on the Revit ribbon.
+title: "Place a Revit Family"
+
+# Author attribution for the ribbon tooltip.
 author: KL&A
+
+# Tooltip version and date match the current SPEC history entry.
 tooltip: |
   Version: v0.0
   Date: 12.21.2026
   Status: Unreleased
+  _____________________________________________________________________
   Description:
 
-  Place a Revit family.
-
+  Start placement of the supplied Revit family in the active project.
+  _____________________________________________________________________
   How-to:
 
-  Supply an original, compatible Revit family and click the bundle in an active project to start placement.
+  1. Supply the compatible family referenced by content.
+  2. Open an active project and choose a suitable placement view.
+  3. Click the button, place the family, and press Esc when finished.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.21.2026] v0.0 - Added the generic content starter.
 
-  Last update:
-  - [12.21.2026] v0.0 - Initial training bundle.
-content: Sample Family.rfa
+# Primary family path. Prefer a portable path relative to this bundle.
+content: "Sample Family.rfa"
+
+# Optional alternate family used for Shift-click.
+# content_alt: "Alternate Family.rfa"

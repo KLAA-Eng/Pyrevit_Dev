@@ -1,8 +1,30 @@
-# Checkbox starter
+# Checkbox Template
 
-This starter needs pyRevit 7.2.0 or later. It starts unchecked and changes its label when toggled. Its state is local to the current ribbon session.
+## What it is
 
-Copy `Name.checkbox` to an eligible parent and replace `Name` with a real
-folder stem. Update the displayed title and command metadata. Use the checkbox to switch between Enabled and Disabled.
+A pyRevit checkbox is a ribbon control for an on/off option. This starter
+shows how to set its starting value and update the label when it changes.
 
-See the [technical contract](SPEC.md) and the [starter catalog](../../README.md).
+## Revit behavior
+
+On pyRevit 7.2.0 or later, copy the bundle directly under a panel or into a
+stack made up of checkboxes. In this starter the checkbox starts unchecked
+with the label `Disabled`. Checking it changes the label to `Enabled`.
+The toggle affects ribbon state for the current load. A reload starts from
+the YAML default.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [script.py](script.py) | Shows the current checked state at ribbon load and after a toggle. |
+| [bundle.yaml](bundle.yaml) | Holds the title, tooltip, author, and starting state. The `checked` value accepts `true` or `false`. |
+| [SPEC.md](SPEC.md) | Describes callback behavior, state options, and verification. |
+| [AGENTS.md](AGENTS.md) | Gives agents instructions for adapting the bundle. |
+
+## Related templates
+
+- [Combo box template](../Name.combobox/README.md) lets users choose from a list.
+- [Pushbutton with settings](../../Commands/config.pushbutton/README.md) uses a separate Shift-click action.
+
+[pyRevit ribbon bundle reference](https://docs.pyrevitlabs.io/latest/extensions/#bundle-structure)

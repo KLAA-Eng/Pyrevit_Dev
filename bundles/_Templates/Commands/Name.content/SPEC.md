@@ -1,27 +1,64 @@
-# Place a Revit family contract
+# Content button starter contract
+
+## Identity
 
 | Field | Value |
 | --- | --- |
+| Bundle path | `bundles/_Templates/Commands/Name.content` |
 | Tool ID | `replace-with-stable-content-id` |
 | Path aliases | `bundles/_Templates/Commands/Name.content`, `bundles/_Templates/Name.content` |
 | Version inputs | `bundle.yaml` |
-| Status/origin | Generic training starter, unreleased. |
 | Tool version | `v0.0` |
+| Status/origin | Unreleased. Original generic training starter. |
+| Maintainer | KL&A |
+| pyRevit reference profile | 7.0.0.26278 baseline |
+| Revit versions live-tested | Pending |
 
-## Loader and payload
+## Behavior and scope
 
-The `.content` loader resolves the `content` key to an existing `.rfa` path relative to the bundle or to an absolute path. Prefer an explicit, portable relative path. `content_alt`, when supplied, allows a different family for Shift-click. The historical fallback includes `content.rfa` and `content_*.rfa`; a version-shaped name alone does not establish a matching Revit version. The generic starter has no executable script or family asset.
+The loader resolves `content`, loads the family if needed, and starts
+placement. Placing an instance modifies the active project. Esc ends the
+placement session. Previously placed instances and a loaded family can remain
+in the project.
 
-[README.md](README.md) explains use, [AGENTS.md](AGENTS.md) explains copying, and [bundle.yaml](bundle.yaml) supplies the loader metadata. Eligible parent placement is a panel, stack, or command group.
+## Bundle contract
 
-## Effects and verification
+Use a named copy under an eligible panel, stack, or command group. Set the
+tooltip version to the tool version recorded below.
 
-The loader can load the family and prompts for placement. Placing an instance modifies the active project. Escape ends placement and can leave the family loaded or earlier placements in the project. A missing or incompatible fixture leaves execution pending.
+| Component | Contract |
+| --- | --- |
+| `content` | Explicit path to the primary `.rfa`. Prefer a bundle-relative path for portability. |
+| `content_alt` | Optional path to the alternate family for Shift-click. |
+| Payload | `Sample Family.rfa` is a placeholder. Use an original, compatible family. |
 
-The starter has a static metadata contract. Verify the supplied fixture and execution in the copied bundle's target host. [pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/command-bundles/#content-button-bundle)
+The loader also supports a legacy family-name fallback when the explicit path
+cannot be resolved. Test the selected file for compatibility with the target
+Revit version.
 
-## Main-delivery history
+[pyRevit bundle documentation](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/command-bundles/#content-button-bundle)
+
+## Validation
+
+### Automated checks
+
+- Parse `bundle.yaml` and run `scripts.check_tool_metadata.validate_bundle`
+  against the starter from the repository root.
+- Check the family paths, asset provenance, and placement prerequisites for
+  the copied bundle.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Click with a compatible family in a suitable project view. | The requested family can be placed. |
+| Press Esc after placement begins. | Placement ends. Record the loaded family or instances retained in the model. |
+| Shift-click with `content_alt` configured. | The alternate family can be placed. |
+
+Record the Revit and pyRevit versions with the live results.
+
+## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Initial training contract. | `20cf3e6` is the recorded training baseline. |
+| `v0.0` | Unreleased | 12.21.2026 | Added the generic content starter. | `a2d9473` added the starter. `9757158` records its move. |

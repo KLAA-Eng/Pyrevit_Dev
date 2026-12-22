@@ -1,4 +1,9 @@
+# title sets the group label. The folder stem is the default label.
 title: Name
+
+# layout orders child commands by their exact stems, without bundle suffixes.
+# Replace these examples. The first child stays primary after a different
+# command is chosen from the menu.
 layout:
   - First Action
   - Second Action

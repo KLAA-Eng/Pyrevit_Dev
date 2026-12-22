@@ -1,8 +1,26 @@
-# Panel button starter
+# Panel button Template
 
-The panel configuration arrow opens a question about a sample preference. Yes or No saves the selected value to the local user profile. Cancel or closing the dialog preserves the previous value.
+## What it is
 
-Copy `Name.panelbutton` to an eligible parent and replace `Name` with a real
-folder stem. Update the displayed title and command metadata. Use the small arrow on the panel to open its settings dialog.
+A pyRevit panel button runs a command from the configuration arrow at the corner of a ribbon panel. Use it for tools that manage settings for that panel.
 
-See the [technical contract](SPEC.md) and the [starter catalog](../../README.md).
+## Revit behavior
+
+The arrow opens a question about a sample preference. Yes enables it and No disables it. Canceling or closing the dialog keeps the previous value.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [script.py](script.py) | Shows the settings dialog and saves an explicit choice. |
+| [bundle.yaml](bundle.yaml) | Defines the command title, tooltip, and author. |
+| [SPEC.md](SPEC.md) | Defines placement, behavior, and verification checks. |
+| [AGENTS.md](AGENTS.md) | Guides coding agents working with the starter. |
+
+pyRevit supplies the standard arrow and sets availability automatically. The panel button ignores custom `context` directives.
+[pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#panel-button-bundle)
+
+## Related templates
+
+- [Default pushbutton](../_Template.pushbutton/README.md) runs a command from a standard ribbon button.
+- [Pushbutton with Config](../config.pushbutton/README.md) provides a separate Shift-click settings action.

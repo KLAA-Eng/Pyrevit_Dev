@@ -1,10 +1,33 @@
-# Split-push button starter
+# Split-push Button Template
 
-A split-push button keeps a stable primary action beside a menu of alternatives. Copy this folder under a panel or a compatible stack,
-keep the `.splitpushbutton` suffix, and replace the folder stem and display title.
+## What it is
 
-Replace `First Action` and `Second Action` with the stems of complete child commands, such as `First Action.pushbutton` and `Second Action.pushbutton`. Keep the preferred primary command first.
+A `.splitpushbutton` bundle pairs a fixed primary ribbon action with a menu of
+related commands. Use it when one action should stay in the main position.
 
-The first available command starts as the primary action. In the 7.0 C# builder, choosing another command runs it and leaves the primary action in place.
+## Revit behavior
 
-See the [technical contract](SPEC.md) and [starter catalog](../../README.md).
+On the pyRevit 7.0 baseline, clicking the primary area runs the first child.
+Choosing another command from the menu runs that command once and the first
+child remains primary.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [bundle.yaml](bundle.yaml) | Sets the label and lists commands in order. The first listed command supplies the fixed primary action. |
+| `icon.png` and `icon.dark.png` | Optional ribbon artwork for the group. |
+| [SPEC.md](SPEC.md) | Describes placement, inputs, and how to verify the bundle. |
+| [AGENTS.md](AGENTS.md) | Gives coding agents instructions for adapting the bundle. |
+
+## Ribbon icons
+
+Add matching icons if the group needs custom ribbon artwork. pyRevit uses
+`icon.png` on the light ribbon and `icon.dark.png` on the dark ribbon. If
+only `icon.png` is supplied, pyRevit uses it in both themes.
+[KLCode ribbon icon library](../../../../lib/_icons/ribbon/) · [pyRevit ribbon icon documentation](https://docs.pyrevitlabs.io/7.0/theming/#ribbon-icons)
+
+## Related templates
+
+- [Split button template](../template.splitbutton/README.md) can use the last chosen command as the primary action.
+- [Pushbutton template](../../Commands/_Template.pushbutton/README.md) adds an action to the group.

@@ -1,10 +1,19 @@
-# Copying the split-push button starter
+# Split-push Button template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and use the
-  [technical contract](SPEC.md). Rename the stem and YAML title. Keep the
-  `.splitpushbutton` suffix and list the copied bundle in its parent's layout
-  where a layout is used.
-- Place the copied bundle in a panel or a compatible stack. Replace placeholder layout names with exact case-sensitive stems of eligible direct children.
-- Check the child names and first position. Verify that the first action stays primary in a later host trial.
-- Run `python -m unittest discover -s tests -p bundle_training_test.py`
-  from the repository root.
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md), the adjacent
+  [SPEC](SPEC.md), and the [starter catalog](../../README.md) for bundle placement.
+
+## Copy and adapt
+
+- Copy the bundle under a panel or stack and preserve `.splitpushbutton`. Add
+  its exact stem to the parent’s `layout` when it uses one.
+- Replace the example entries with exact child command stems. List the
+  intended fixed action first and supply an icon if the group needs custom
+  artwork.
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

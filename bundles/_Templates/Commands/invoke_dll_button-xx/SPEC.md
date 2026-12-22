@@ -1,46 +1,47 @@
-# Invoke C# DLL Button Template
+# Legacy invoke DLL example contract
 
-## Purpose
+## Identity
 
-Demonstrates pyRevit metadata for invoking a compiled C# command.
+| Field | Value |
+| --- | --- |
+| Bundle path | `bundles/_Templates/Commands/invoke_dll_button-xx` |
+| Tool ID | `legacy-invoke-dll-example` |
+| Path aliases | `bundles/_Templates/Commands/invoke_dll_button-xx`, `bundles/_Templates/invoke_dll_button-xx` |
+| Version inputs | `bundle.yaml`, `bin/AliTpyRevitConcepts.dll` |
+| Tool version | `v0.0` |
+| Status/origin | Unreleased documentation of a retained compiled-command example. |
+| Maintainer | KL&A |
+| Revit versions live-tested | Pending |
 
-## Behavior
+## Behavior and scope
 
-The bundle declares the target assembly and command-class metadata and is safe
-with no active document. The actual command contract is owned by the referenced
-assembly, not by this bundle.
+The folder name is a reference label. A pyRevit ribbon bundle uses the
+`.invokebutton` suffix. The supplied DLL declares `AliTpyRevitConcepts.Command`;
+its behavior and host compatibility need to be verified before loading it.
 
-## Validation boundary
+## Bundle contract
 
-Validate assembly resolution, command-class configuration, and the external
-assembly's compatibility with the installed Revit/pyRevit version.
+`assembly` identifies `bin/AliTpyRevitConcepts.dll`. Static assembly metadata
+identifies `AliTpyRevitConcepts.Command` as an `IExternalCommand`.
 
-## Implementation inventory
+The current folder has a reference suffix. The example `context: zero-doc` is
+retained as metadata. Verify that availability fits the invoked command before
+registering a copy.
 
-- Entry point: no Python script
-- Direct imports: No Python entry point; behavior is supplied by bundle metadata or bundled assets.
-- Local helper functions: Not applicable.
-- Bundled external assets: None.
+## Validation
 
-## GUI and interaction
+Inspect the YAML and the referenced payload before using a copy. Record the
+Revit and pyRevit versions and exact scenario for live results.
 
-Static UI/API references: No explicit GUI API detected.
+| Scenario | Expected result |
+| --- | --- |
+| Static assembly inspection | The DLL contains the specified fully qualified class implementing `IExternalCommand`. |
+| Compatible `.invokebutton` copy | pyRevit resolves the DLL and class, and the command behaves as intended in the target Revit host. |
 
-Use the command from its pyRevit button. Where it exposes a dialog or selection
-workflow, make the required selection and review the result before confirming.
+## Tool version history
 
-## Current execution logic
+| Version | Main delivery | Date | Meaningful change | Git evidence |
+| --- | --- | --- | --- | --- |
+| `v0.0` | Unreleased | 12.22.2026 | Documented the legacy assembly and its external command class. | `20cf3e6` records the historical reference move. The current diff records the verified class metadata. |
 
-pyRevit loads the bundle and executes its entry point. The implementation uses
-the imports and helper functions listed above; inspect `script.py` for the exact
-branching order and host API calls.
-
-## Model and external effects
-
-Detected mutation/external-effect patterns: No Revit transaction or direct mutation pattern detected.
-
-## Current status
-
-This is a command. The inventory above is statically derived
-from the current bundle and must be confirmed inside the target Revit/pyRevit
-environment before promotion or behavior changes.
+[Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)

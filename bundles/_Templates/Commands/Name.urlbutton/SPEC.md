@@ -1,28 +1,57 @@
 # URL button starter contract
 
-**Profile** · Installed pyRevit 7.0.0.26278 baseline.
+## Identity
 
-| Field | Contract |
+| Field | Value |
 | --- | --- |
-| Placement | A named `.urlbutton` under a panel, a compatible stack, or a command group. |
-| Loader input | [bundle.yaml](bundle.yaml) supplies the title and the `hyperlink` destination. |
-| Documentation | [README.md](README.md) covers use and [AGENTS.md](AGENTS.md) covers copy guidance. |
-| Source and assets | The URL bundle uses no command script. Optional icons can be added. |
+| Bundle path | `bundles/_Templates/Commands/Name.urlbutton` |
 | Tool ID | `replace-with-stable-command-id` |
 | Path aliases | `bundles/_Templates/Commands/Name.urlbutton`, `bundles/_Templates/Name.urlbutton` |
 | Version inputs | `bundle.yaml` |
 | Tool version | `v0.0` |
-| Status/origin | Original generic training starter, unreleased `v0.0`. |
+| Status/origin | Unreleased. Original generic training starter. |
+| Maintainer | KL&A |
+| pyRevit reference profile | 7.0.0.26278 baseline |
+| Revit versions live-tested | Pending |
 
-Set `hyperlink` in `bundle.yaml` to an absolute URL. The starter uses the public pyRevit 7.0 extension reference.
+## Behavior and scope
 
-The host opens the configured URL in the default browser. An accessible network destination and a configured browser are needed to view it. The bundle contains no script or model operation.
+The command hands the configured `hyperlink` to the default browser. Revit
+model data stays unchanged. An absent or invalid destination prevents
+navigation.
 
-Validate metadata and links statically. Test opening the destination in a future disposable host.
-[7.0 URL metadata](https://github.com/pyrevitlabs/pyRevit/blob/ccc49398b26fece01eb16ac3c773070c86d9becc/dev/pyRevitLoader/pyRevitExtensionParser/ExtensionParser.cs#L1085-L1090) · [Task 9](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-9)
+## Bundle contract
+
+Use a named copy under an eligible panel, stack, or command group. Set the
+tooltip version to the tool version recorded below.
+
+| Component | Contract |
+| --- | --- |
+| `hyperlink` | Required absolute URL with a scheme. |
+| `help_url` | Optional contextual help destination, separate from the normal click. |
+| Entry point | pyRevit handles the link directly through metadata. |
+
+[pyRevit bundle documentation](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/command-bundles/#url-button-bundle)
+
+## Validation
+
+### Automated checks
+
+- Parse `bundle.yaml` and run `scripts.check_tool_metadata.validate_bundle`
+  against the starter from the repository root.
+- Check that `hyperlink` is an absolute URL and that the starter uses the
+  metadata-only entry point.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Click the starter from the ribbon. | The default browser opens the configured reference. |
+
+Record the Revit and pyRevit versions with the live results.
 
 ## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Introduces a generic URL button starter. | Introduction diff for this path. |
+| `v0.0` | Unreleased | 12.21.2026 | Added the generic URL button starter. | `3c57f62` added the starter. `9757158` records its move. |

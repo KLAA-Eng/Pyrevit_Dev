@@ -160,14 +160,21 @@ class CommandState(object):
         self.assertEqual(1, len(bundles))
         self.assertIn('05 DevSandbox.panel', bundles[0])
 
-    def test_pushbutton_templates_conform(self):
+    def test_command_and_ribbon_control_templates_conform(self):
+        templates = os.path.join(ROOT, 'bundles', '_Templates')
+        for group in ('Commands', 'Ribbon Controls'):
+            for entry in sorted(os.scandir(os.path.join(templates, group)),
+                                key=lambda item: item.name):
+                if entry.is_dir():
+                    with self.subTest(template=entry.name):
+                        self.assertEqual([], checker.validate_bundle(entry.path))
+
+    def test_pushbutton_config_entry_points(self):
         templates = os.path.join(ROOT, 'bundles', '_Templates', 'Commands')
-        for name, has_config in (('_Template.pushbutton', False),
-                                 ('config.pushbutton', True)):
-            with self.subTest(template=name):
-                path = os.path.join(templates, name)
-                self.assertEqual([], checker.validate_bundle(path))
-                self.assertEqual(has_config, os.path.isfile(os.path.join(path, 'config.py')))
+        default = os.path.join(templates, '_Template.pushbutton', 'config.py')
+        configured = os.path.join(templates, 'config.pushbutton', 'config.py')
+        self.assertFalse(os.path.exists(default))
+        self.assertTrue(os.path.isfile(configured))
 
 
 if __name__ == '__main__':

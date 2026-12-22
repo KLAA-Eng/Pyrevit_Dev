@@ -1,27 +1,60 @@
-# Invoke a command from a bundle assembly contract
+# Invoke button starter contract
+
+## Identity
 
 | Field | Value |
 | --- | --- |
+| Bundle path | `bundles/_Templates/Commands/Name.invokebutton` |
 | Tool ID | `replace-with-stable-invoke-id` |
 | Path aliases | `bundles/_Templates/Commands/Name.invokebutton`, `bundles/_Templates/Name.invokebutton` |
 | Version inputs | `bundle.yaml` |
-| Status/origin | Generic training starter, unreleased. |
 | Tool version | `v0.0` |
+| Status/origin | Unreleased. Original generic training starter. |
+| Maintainer | KL&A |
+| pyRevit reference profile | 7.0.0.26278 baseline |
+| Revit versions live-tested | Pending |
 
-## Loader and payload
+## Behavior and scope
 
-`bundle.yaml` supplies `assembly` and `command_class`. A DLL basename resolves through the bundle or ancestor `lib/` lookup; the loader also documents explicit assembly paths. The fully qualified class binds the intended `IExternalCommand`. This starter uses an explicit class even when the loader can discover a sole command.
+pyRevit resolves and invokes the external command on click. The DLL and any
+dependencies must be compatible with the host. Model effects and cancellation
+behavior come from the supplied command.
 
-[README.md](README.md) explains use, [AGENTS.md](AGENTS.md) explains copying, and [bundle.yaml](bundle.yaml) supplies the loader metadata. Eligible parent placement is a panel, stack, or command group.
+## Bundle contract
 
-## Effects and verification
+Use a named copy under an eligible panel, stack, or command group. Set the
+tooltip version to the tool version recorded below.
 
-Effects, cancellation, and failure handling belong to the selected external command. A missing DLL, incompatible host build, or unresolved class prevents invocation.
+| Component | Contract |
+| --- | --- |
+| `assembly` | DLL basename in a bundle search path or an explicit assembly path. The recommended staging location is bundle-local `bin/`. |
+| `command_class` | Fully qualified `IExternalCommand` name. The starter names it explicitly. |
+| Payload | `TrainingCommands.dll` and `Example.TrainingReport` are placeholders. Supply the compatible assembly and class. |
 
-The starter has a static metadata contract. Verify the supplied fixture and execution in the copied bundle's target host. [pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#invoke-button-bundle)
+[pyRevit assembly search paths](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/lib-and-bin/#invoke-button-bundles)
 
-## Main-delivery history
+[pyRevit bundle documentation](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#invoke-button-bundle)
+
+## Validation
+
+### Automated checks
+
+- Parse `bundle.yaml` and run `scripts.check_tool_metadata.validate_bundle`
+  against the starter from the repository root.
+- Check the staged DLL name, build target, and fully qualified command class
+  for the copied bundle.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Click with the intended compatible DLL available. | The named external command runs and produces its documented result. |
+| Test the copied bundle with the DLL or class missing in a disposable host. | Invocation is unavailable or reports a binding error. |
+
+Record the Revit and pyRevit versions with the live results.
+
+## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Initial training contract. | `20cf3e6` is the recorded training baseline. |
+| `v0.0` | Unreleased | 12.21.2026 | Added the generic invoke button starter. | `a2d9473` added the starter. `9757158` records its move. |

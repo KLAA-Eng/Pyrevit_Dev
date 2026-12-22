@@ -1,10 +1,19 @@
-# Panel button starter guidance
+# Panel button template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and the
-  [technical contract](SPEC.md).
-- Keep the `.panelbutton` suffix, use a real stem, and place the copy under an
-  eligible parent. Replace the SPEC identity and keep script and YAML
-  metadata aligned.
-- Preserve the runtime boundary. Only a Yes or No response writes `show_message` in the `BundleTraining.PanelButtonStarter` user config section and calls `script.save_config()`. Cancel returns before opening that section. The preference belongs to this lesson and other tools do not consume it.
-- Verify a direct panel placement without a second launcher. Run under Yes, No, and Cancel inputs and verify writes and saves only for the two explicit choices.
-  Record evidence with [Task 25](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-25).
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md) and the adjacent
+  [SPEC](SPEC.md).
+
+## Copy and adapt
+
+- Use a named `.panelbutton` folder and follow the placement rules in the SPEC.
+- Keep one launcher directly under the panel and write the user setting only after Yes or No.
+- Keep the script title, bundle title, and tool version in sync. Replace the
+  sample identity and record evidence in the copied SPEC.
+  [Metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

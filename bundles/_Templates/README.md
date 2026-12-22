@@ -47,12 +47,38 @@ non-hidden folder for every copy, including copies of `_Template.pushbutton`.
 
 ### Ribbon Controls
 
-Use a combo box to choose an option and a checkbox to toggle a setting.
+Use a combo box to choose a member from the dropdown or a checkbox to
+toggle a setting. The combo box starter documents the member formats and
+event handlers. The checkbox starter documents the initial state and
+event callbacks for pyRevit 7.2.0 and later.
 
 | Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
 | --- | --- | --- | --- | --- |
 | `.combobox` | 7.0 baseline | Panel, directly in the 7.0 C# ribbon builder | `members` in YAML, with optional Python initialization and event handlers | [`_Templates/Ribbon Controls/Name.combobox`](Ribbon%20Controls/Name.combobox/README.md) |
 | `.checkbox` | 7.2.0+ | Panel or a stack of checkboxes | YAML `checked` default and optional Python callbacks | [`_Templates/Ribbon Controls/Name.checkbox`](Ribbon%20Controls/Name.checkbox/README.md) |
+
+## Pushbutton entry points
+
+Use the script format that matches the command’s runtime. A separate
+Shift-click entry point uses the corresponding `config` filename.
+
+| Runtime | Normal click | Optional Shift-click | Reference |
+| --- | --- | --- | --- |
+| IronPython | `script.py` | `config.py` | [Default starter](Commands/_Template.pushbutton/README.md) and [config example](Commands/config.pushbutton/README.md) |
+| CPython | `script.py` with the CPython engine selected | `config.py` with the intended engine selected | [pyRevit CPython tutorial](https://docs.pyrevitlabs.io/latest/build-extensions/tutorials/first-cpython-command/) |
+| C# or VB.NET | `script.cs` or `script.vb` | `config.cs` or `config.vb` | [pyRevit .NET scripts](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/dotnet/) |
+| Dynamo | `script.dyn` | `config.dyn` | [Dynamo pushbutton](Commands/dynamo_script-xx.pushbutton/README.md) |
+| Grasshopper | `script.gh` or `script.ghx` | `config.gh` or `config.ghx` | [pyRevit Grasshopper scripts](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/command-bundles/#grasshopper-scripts) |
+
+For a Python command with no separate config file, the main script can
+check `EXEC_PARAMS.config_mode`. C# and VB.NET scripts can read
+`ExecParams.ConfigMode`. Content buttons can use `content_alt` to supply
+a second family for Shift-click.
+[pyRevit click modes](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/click-modes/)
+
+Optional bundle files include help, tooltip media, icons, and local
+dependencies in `lib/` or `bin/`.
+[Command bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/command-bundles/)
 
 ## Starter documents
 
@@ -89,7 +115,8 @@ Use the current references for bundle-specific payloads and the newer checkbox.
 
 ## Retained reference material
 
-[Example panel](../Example.tab/example.panel/README.md) contains legacy
-placeholders and older advanced examples. The generic tree also retains the
-earlier dynamo_script-xx and OpenProjectFolder-xx pushbuttons and the
-invoke_dll_button-xx sample.
+[Example panel](../Example.tab/example.panel/README.md) contains earlier
+bundle placeholders and assets. The Commands folder also includes the
+[Dynamo graph example](Commands/dynamo_script-xx.pushbutton/README.md),
+[project-folder example](Commands/OpenProjectFolder-xx.pushbutton/README.md),
+and [legacy invoke DLL reference](Commands/invoke_dll_button-xx/README.md).

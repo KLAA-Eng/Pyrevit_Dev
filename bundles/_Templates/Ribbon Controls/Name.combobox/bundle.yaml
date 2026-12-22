@@ -1,17 +1,42 @@
-title: Name
+# title sets the ribbon label. Keep it in sync with script.py.
+title: "Name"
+
+# tooltip describes the dropdown action and its ordinary use.
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Choose an option from the ribbon dropdown. The starter records its ID
+  in the current callback context.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open the dropdown.
+  2. Choose Standard or Alternate.
+  3. Reopen the dropdown to see the current selection.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.21.2026] v0.0 - Added the combo box starter.
+
+# author appears in the bundle metadata.
 author: KL&A
+
+# members lists the available options. The first valid member initializes
+# a new control. Keep IDs unique and stable.
+#
+# The 7.0 C# parser also accepts plain strings and [id, text] pairs.
+# An ID-to-text mapping is another supported form.
+#
+# A rich member uses id and text plus optional group, icon and tooltip.
+# group supplies a heading. icon is a relative path to a member PNG.
+#   group: Review modes
+#   icon: standard.png
+#   tooltip: Uses the standard review mode.
 members:
   - id: standard
     text: Standard
   - id: alternate
     text: Alternate
-tooltip: |
-  Version: v0.0
-  Date: 12.21.2026
-  Status: Unreleased
-  Description:
-  Standard is the initial selection because it is the first member added. Selection is local to this control until pyRevit reloads.
-  How-to:
-  Choose Standard or Alternate from the dropdown.
-  Last update:
-  - [12.21.2026] v0.0 - Added the training bundle.

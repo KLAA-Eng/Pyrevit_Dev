@@ -1,46 +1,49 @@
-# Dynamo Pushbutton Template
+# Dynamo pushbutton contract
 
-## Purpose
+## Identity
 
-Demonstrates a pyRevit pushbutton bundle that contains a Dynamo graph.
+| Field | Value |
+| --- | --- |
+| Bundle path | `bundles/_Templates/Commands/dynamo_script-xx.pushbutton` |
+| Tool ID | `dynamo-graph-starter` |
+| Path aliases | `bundles/_Templates/Commands/dynamo_script-xx.pushbutton`, `bundles/_Templates/dynamo_script-xx.pushbutton` |
+| Version inputs | `bundle.yaml`, `script.dyn` |
+| Tool version | `v0.0` |
+| Status/origin | Unreleased formatting of a retained Dynamo teaching example. |
+| Maintainer | KL&A |
+| Revit versions live-tested | Pending |
 
-## Behavior
+## Behavior and scope
 
-The bundle supplies `script.dyn` and pyRevit metadata; the Dynamo host defines
-graph execution and any model changes. This template contains no Python command
-adapter.
+pyRevit passes `script.dyn` to the installed Dynamo for Revit runtime. The
+bundled graph is a legacy view-template example recorded in Dynamo 2.2. It
+includes archi-lab and embedded Python nodes. Validate those dependencies and
+the graph’s effects in a disposable project before using it.
 
-## Validation boundary
+## Bundle contract
 
-Validate with a compatible installed Dynamo version and a disposable Revit
-model. Test graph behavior separately from bundle discovery.
+The entry point is `script.dyn`. The configured `engine.clean: true` requests a
+fresh Dynamo engine. The YAML comments show the optional automation and journal
+keys.
 
-## Implementation inventory
+The existing graph records Dynamo 2.2.1.5175 and includes archi-lab nodes and
+embedded Python. Confirm the installed packages and Python engine against the
+target Dynamo version.
 
-- Entry point: no Python script
-- Direct imports: No Python entry point; behavior is supplied by bundle metadata or bundled assets.
-- Local helper functions: Not applicable.
-- Bundled external assets: None.
+## Validation
 
-## GUI and interaction
+Inspect the YAML and the referenced payload before using a copy. Record the
+Revit and pyRevit versions and exact scenario for live results.
 
-Static UI/API references: No explicit GUI API detected.
+| Scenario | Expected result |
+| --- | --- |
+| Bundle discovery and launch | A named `.pushbutton` copy passes `script.dyn` to the installed Dynamo runtime. |
+| Graph execution | The graph resolves dependencies and has the intended effects in a disposable project. |
 
-Use the command from its pyRevit button. Where it exposes a dialog or selection
-workflow, make the required selection and review the result before confirming.
+## Tool version history
 
-## Current execution logic
+| Version | Main delivery | Date | Meaningful change | Git evidence |
+| --- | --- | --- | --- | --- |
+| `v0.0` | Unreleased | 12.22.2026 | Documented the Dynamo entry point and legacy graph prerequisites. | `20cf3e6` records the historical template move. The current diff records the updated metadata. |
 
-pyRevit loads the bundle and executes its entry point. The implementation uses
-the imports and helper functions listed above; inspect `script.py` for the exact
-branching order and host API calls.
-
-## Model and external effects
-
-Detected mutation/external-effect patterns: No Revit transaction or direct mutation pattern detected.
-
-## Current status
-
-This is a command. The inventory above is statically derived
-from the current bundle and must be confirmed inside the target Revit/pyRevit
-environment before promotion or behavior changes.
+[Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)

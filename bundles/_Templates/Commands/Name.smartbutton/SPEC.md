@@ -1,4 +1,6 @@
-# Smartbutton starter contract
+# Smartbutton Template contract
+
+## Identity
 
 | Field | Value |
 | --- | --- |
@@ -6,26 +8,50 @@
 | Tool ID | `replace-with-stable-command-id` |
 | Path aliases | `bundles/_Templates/Commands/Name.smartbutton`, `bundles/_Templates/Name.smartbutton` |
 | Version inputs | `bundle.yaml`, `script.py` |
+| Maturity | Copyable training template |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased original training starter |
 | pyRevit profile | Installed pyRevit 7.0.0.26278 |
-| Eligible parent | Panel or eligible stack or command group |
+| Eligible parent | Panel, compatible stack, or command group. |
+| Revit versions live-tested | Pending |
 
-## Entry points
+## Behavior and scope
 
-`__selfinit__(script_cmp, ui_button_cmp, __rvt__)` runs as the ribbon is built. It sets the display title using the supplied button wrapper and returns `True`. Returning `False` suppresses the button. The `__main__` guard runs the click action without running it during module initialization.
+`__selfinit__(script_cmp, ui_button_cmp, __rvt__)` updates the button title and returns `True`. The startup path can run without a document. The `__main__` guard reserves the output message for a normal click.
 
-`bundle.yaml` supplies the command metadata and `script.py` the Python
-entry points. `README.md`, `AGENTS.md`, and `SPEC.md` document the starter.
+## Bundle contract
+
+| Component | Contract |
+| --- | --- |
+| [script.py](script.py) | Sets the title at ribbon build time and prints the click message. |
+| [bundle.yaml](bundle.yaml) | The YAML title and tooltip version match the script metadata. |
+| Placement and assets | Custom artwork is optional. Stateful variants can add `on.png` and `off.png` for their two states. |
+
+See the [README](README.md) for the bundle overview.
 [pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#smart-button-command-bundle)
 
-## Effects and verification
+## Validation
 
-Startup changes the ribbon label only. The click action emits one line without reading a model or writing a preference.
-Import under a module name without an active document, call `__selfinit__`, then execute as `__main__` to check the click path. Live ribbon verification is pending.
+### Automated checks
+
+- Validate the metadata with `scripts.check_tool_metadata.validate_bundle`.
+- Compile `script.py` with the target IronPython engine.
+- Exercise the command path with host stubs.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Build or reload the ribbon without a model | The starter initializes with the title `Name`. |
+| Click the initialized button | The output window shows `Name smartbutton ran.` |
+
+Record the Revit and pyRevit versions with live results.
 
 ## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Initial smartbutton starter. | [Task 23](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-23) development changes. |
+| `v0.0` | Unreleased | 12.21.2026 | Initial smartbutton starter. | `c065a42` added the starter. [Task 23](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-23) records its development checks. |
+
+Use the copied command’s identity and Git-backed history in its SPEC.
+[Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)

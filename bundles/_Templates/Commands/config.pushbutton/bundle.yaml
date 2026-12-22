@@ -39,7 +39,8 @@ tooltip:
 # author appears in the ribbon tooltip.
 author: KL&A
 
-# A bundled help.html supplies file-based help. Set help_url to use online help.
+# F1 uses the bundled help.html unless help_url is set.
+# help_url: "https://example.com/model-check-settings"
 
 # context controls availability. doc-project requires an open project.
 # See the default pushbutton starter for the supported context forms.

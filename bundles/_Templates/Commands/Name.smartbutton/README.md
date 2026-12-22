@@ -1,9 +1,26 @@
-# Smartbutton starter
+# Smartbutton Template
 
-The display title is initialized when the ribbon loads, including sessions without an open project. Clicking the button prints a line in the pyRevit output window.
+## What it is
 
-Copy `Name.smartbutton` to an eligible parent and replace `Name` with a real
-folder stem. Update the displayed title and command metadata. In the ribbon,
-click the initialized button to print the starter message.
+A pyRevit smartbutton initializes itself when Revit builds the ribbon. Use it to set a button’s title, icon, or availability at startup.
 
-See the [technical contract](SPEC.md) and the [starter catalog](../../README.md).
+## Revit behavior
+
+The starter sets its ribbon title without requiring an open project. A normal click prints `Name smartbutton ran.` in the pyRevit output window.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [script.py](script.py) | Sets the title at ribbon build time and prints the click message. |
+| [bundle.yaml](bundle.yaml) | Defines the command title, tooltip, and author. |
+| [SPEC.md](SPEC.md) | Defines placement, behavior, and verification checks. |
+| [AGENTS.md](AGENTS.md) | Guides coding agents working with the starter. |
+
+Custom artwork is optional. Stateful variants can add `on.png` and `off.png` for their two states.
+[pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#smart-button-command-bundle)
+
+## Related templates
+
+- [Default pushbutton](../_Template.pushbutton/README.md) runs a command from a standard ribbon button.
+- [Pushbutton with Config](../config.pushbutton/README.md) provides a separate Shift-click settings action.

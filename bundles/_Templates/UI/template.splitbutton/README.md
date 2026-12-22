@@ -1,10 +1,34 @@
-# Split button starter
+# Split Button Template
 
-A split button pairs a primary action with a menu of alternatives. Copy this folder under a panel or a compatible stack,
-keep the `.splitbutton` suffix, and replace the folder stem and display title.
+## What it is
 
-Replace `First Action` and `Second Action` with the stems of complete child commands, such as `First Action.pushbutton` and `Second Action.pushbutton`. Put the initial primary command first.
+A `.splitbutton` bundle combines a primary ribbon action with a menu of
+related commands. Use it when the last command chosen from the menu should be
+easy to repeat.
 
-The first available command starts as the primary action. In the 7.0 C# builder, choosing a different command from the menu makes that command primary for the next click.
+## Revit behavior
 
-See the [technical contract](SPEC.md) and [starter catalog](../../README.md).
+On the pyRevit 7.0 baseline, the first available child starts as the primary
+action. Choosing another command from the menu runs it and makes it primary
+for the next click.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [bundle.yaml](bundle.yaml) | Sets the label and lists commands in order. The first available listed command starts as the primary action. |
+| `icon.png` and `icon.dark.png` | Optional ribbon artwork for the group. |
+| [SPEC.md](SPEC.md) | Describes placement, inputs, and how to verify the bundle. |
+| [AGENTS.md](AGENTS.md) | Gives coding agents instructions for adapting the bundle. |
+
+## Ribbon icons
+
+Add matching icons if the group needs custom ribbon artwork. pyRevit uses
+`icon.png` on the light ribbon and `icon.dark.png` on the dark ribbon. If
+only `icon.png` is supplied, pyRevit uses it in both themes.
+[KLCode ribbon icon library](../../../../lib/_icons/ribbon/) · [pyRevit ribbon icon documentation](https://docs.pyrevitlabs.io/7.0/theming/#ribbon-icons)
+
+## Related templates
+
+- [Split-push button template](../template.splitpushbutton/README.md) keeps the first command primary.
+- [Pushbutton template](../../Commands/_Template.pushbutton/README.md) adds an action to the group.

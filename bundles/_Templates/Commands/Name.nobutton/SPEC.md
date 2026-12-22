@@ -1,4 +1,6 @@
-# No-button starter contract
+# No-button Template contract
+
+## Identity
 
 | Field | Value |
 | --- | --- |
@@ -6,26 +8,50 @@
 | Tool ID | `replace-with-stable-command-id` |
 | Path aliases | `bundles/_Templates/Commands/Name.nobutton`, `bundles/_Templates/Name.nobutton` |
 | Version inputs | `bundle.yaml`, `script.py` |
+| Maturity | Copyable training template |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased original training starter |
 | pyRevit profile | Installed pyRevit 7.0.0.26278 |
-| Eligible parent | Panel directly for this lesson |
+| Eligible parent | Panel directly for this starter. |
+| Revit versions live-tested | Pending |
 
-## Entry points
+## Behavior and scope
 
-`script.py` is compiled as a command and is reachable by pyRevit Search. Keep the named directory under a panel and omit it from the panel's visible `layout`. No icon payload is needed.
+pyRevit discovers the command for Search without creating a ribbon item. Its action only writes a message to pyRevit output.
 
-`bundle.yaml` supplies the command metadata and `script.py` the Python
-entry points. `README.md`, `AGENTS.md`, and `SPEC.md` document the starter.
+## Bundle contract
+
+| Component | Contract |
+| --- | --- |
+| [script.py](script.py) | Prints the starter message when the user runs the Search result. |
+| [bundle.yaml](bundle.yaml) | The YAML title and tooltip version match the script metadata. |
+| Placement and assets | Omit this command from the panel’s visible `layout`. The bundle needs no ribbon artwork. |
+
+See the [README](README.md) for the bundle overview.
 [pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#no-button-bundle)
 
-## Effects and verification
+## Validation
 
-The command prints a message. It has no model, settings, or file effects.
-Check bundle discovery and lack of visible registration. Later exercise pyRevit Search in the disposable host. Live ribbon verification is pending.
+### Automated checks
+
+- Validate the metadata with `scripts.check_tool_metadata.validate_bundle`.
+- Compile `script.py` with the target IronPython engine.
+- Exercise the command path with host stubs.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Load the bundle in a panel | The command is findable in pyRevit Search. |
+| Run it from Search | The output window shows `Name no-button starter ran.` |
+
+Record the Revit and pyRevit versions with live results.
 
 ## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Initial no-button starter. | [Task 26](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-26) development changes. |
+| `v0.0` | Unreleased | 12.21.2026 | Initial no-button starter. | `c065a42` added the starter. [Task 26](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-26) records its development checks. |
+
+Use the copied command’s identity and Git-backed history in its SPEC.
+[Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)

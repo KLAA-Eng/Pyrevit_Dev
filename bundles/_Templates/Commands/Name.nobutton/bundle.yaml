@@ -1,12 +1,24 @@
-title: Name
-author: KL&A
+# title is the command label. Keep it in sync with script.py.
+title: "Name"
+
+# tooltip describes the command and its current tool version.
 tooltip: |
   Version: v0.0
   Date: 12.21.2026
   Status: Unreleased
+  _____________________________________________________________________
   Description:
-  The command is discovered by pyRevit Search and creates no ribbon control. Run the result to see a short message in the pyRevit output window.
+
+  Runs from pyRevit Search and prints a message in the output window.
+  _____________________________________________________________________
   How-to:
-  Open pyRevit Search and search for the copied command title.
-  Last update:
+
+  1. Load a named copy under a ribbon panel.
+  2. Open pyRevit Search and find the command title.
+  3. Run the result to print the starter message.
+  _____________________________________________________________________
+  Last Updates:
   - [12.21.2026] v0.0 - Added the training bundle.
+
+# author credits the command maintainer.
+author: KL&A

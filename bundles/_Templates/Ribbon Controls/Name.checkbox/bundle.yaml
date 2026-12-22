@@ -1,13 +1,29 @@
-title: Name
-author: KL&A
-checked: false
+# title sets the ribbon label before the optional initialization callback.
+title: "Name"
+
+# Command description and version. Match the current SPEC history entry.
 tooltip: |
   Version: v0.0
   Date: 12.21.2026
   Status: Unreleased
+  _____________________________________________________________________
   Description:
-  This starter needs pyRevit 7.2.0 or later. It starts unchecked and changes its label when toggled. Its state is local to the current ribbon session.
+
+  Demonstrates a checkbox that changes its ribbon label when toggled.
+  Requires pyRevit 7.2.0 or later.
+  _____________________________________________________________________
   How-to:
-  Toggle the checkbox to change its label.
-  Last update:
-  - [12.21.2026] v0.0 - Added the training bundle.
+
+  1. Load the checkbox in a panel or checkbox-only stack.
+  2. Check it to display Enabled.
+  3. Uncheck it to display Disabled.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.21.2026] v0.0 - Added the checkbox starter.
+
+# Author attribution for the bundle.
+author: KL&A
+
+# checked sets the starting state. Use true to start checked. False is the default.
+# The checkbox uses its toggle callbacks for changes during the current load.
+checked: false

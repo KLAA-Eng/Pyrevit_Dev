@@ -1,13 +1,18 @@
-# Tab starter guidance
+# Tab template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and use the
-  [technical contract](SPEC.md) when adapting this starter.
-- Keep the `.tab` suffix and replace the `template` stem with a meaningful, discoverable
-  stem that begins with neither `.` nor `_`. Put the copied tab directly under
-  the UI extension root and update `title` in [bundle.yaml](bundle.yaml).
-- Add named `.panel` children and use their exact stems in `layout`. List all
-  intended panels explicitly in ribbon order. Keep `layout: []` while the tab
-  is empty.
-- Keep runtime logic, dependencies, and model effects at the command level.
-- Parse the YAML, confirm each layout entry resolves to an immediate `.panel`
-  child, and run the focused training check in the [checklist](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-2).
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md), the adjacent
+  [SPEC](SPEC.md), and the [starter catalog](../../README.md) for bundle placement.
+
+## Copy and adapt
+
+- Copy the bundle to the UI extension root and give it a discoverable `.tab`
+  name. Set the displayed caption in `bundle.yaml`.
+- Add named `.panel` children and list their exact folder stems, without
+  `.panel`, in `layout`. Keep `layout: []` while the template is empty.
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

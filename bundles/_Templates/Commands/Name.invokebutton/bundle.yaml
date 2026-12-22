@@ -1,18 +1,31 @@
-title: Name
+# Title shown on the Revit ribbon.
+title: "Run a Bundled Command"
+
+# Author attribution for the ribbon tooltip.
 author: KL&A
+
+# Tooltip version and date match the current SPEC history entry.
 tooltip: |
   Version: v0.0
   Date: 12.21.2026
   Status: Unreleased
+  _____________________________________________________________________
   Description:
 
-  Invoke a command from a bundle assembly.
-
+  Run the selected Revit external command from a compatible assembly.
+  _____________________________________________________________________
   How-to:
 
-  Build the companion command DLL and place it in the bundle's lib folder before invoking it.
+  1. Build the command DLL for the target Revit host.
+  2. Stage the DLL in the bundle's bin/ folder and set the assembly and class
+     in bundle.yaml.
+  3. Click the ribbon button to run the command.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.21.2026] v0.0 - Added the generic invoke button starter.
 
-  Last update:
-  - [12.21.2026] v0.0 - Initial training bundle.
-assembly: TrainingCommands.dll
-command_class: Example.TrainingReport
+# DLL filename in the bundle's search paths, or an explicit assembly path.
+assembly: "TrainingCommands.dll"
+
+# Fully qualified IExternalCommand class. Set it explicitly for this starter.
+command_class: "Example.TrainingReport"

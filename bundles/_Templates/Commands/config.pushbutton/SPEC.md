@@ -14,32 +14,52 @@
 | Maintainer | KL&A |
 | Revit versions live-tested | Pending |
 
-## Workflow and files
+## Behavior and scope
 
-| File | What it does |
+- Both actions are available in an open Revit project. The report shows the
+  selected fields in project-name, project-number, and warning-count order.
+  A project with no warnings reports a count of zero.
+- Shift-click opens settings with the saved choices selected. Saving a nonempty
+  selection updates the command’s `qc` option in pyRevit user settings.
+  Canceling or clearing every checkbox preserves the previous choices.
+- The report reads project information, centers its output window, and closes
+  the other pyRevit output windows.
+
+## Bundle contract
+
+| Component | Contract |
 | --- | --- |
-| [script.py](script.py) | Reports the enabled checks in project-name, project-number, and warning-count order. It centers its output and closes other pyRevit output windows. |
-| [config.py](config.py) | Shows the saved checks and updates them when the user saves a nonempty selection. Canceling or clearing every checkbox preserves the previous choice. |
-| [lib/model_check_settings.py](lib/model_check_settings.py) | Shares the check list and `qc` option key between both entry points. Missing or invalid choices use all three checks. |
-| [bundle.yaml](bundle.yaml) | Declares the localized title and tooltip, author, and project-only availability. |
-| [help.html](help.html) | Explains how to choose checks and run the report. |
-| `icon.png` | Existing ribbon artwork. |
+| [script.py](script.py) and [config.py](config.py) | Normal click runs the report. Shift-click launches the separate settings script. |
+| [lib/model_check_settings.py](lib/model_check_settings.py) | Shares the `qc` option and supported fields. Missing or invalid choices use all three checks. |
+| [bundle.yaml](bundle.yaml) | Declares localized titles and tooltips, author, and `doc-project` availability. The English title and tooltip version match the script metadata. |
+| [help.html](help.html) and `icon.png` | Supply local help and ribbon artwork. |
 
-Both actions are available in an open Revit project. The normal click reads
-the project and writes a report to pyRevit output. Shift-click writes the
-selected checks to the command's pyRevit user settings. The warning count
-includes zero when the project has no warnings.
+[pyRevit click modes](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/click-modes/#shift-click-config-or-alternative-mode)
 
 ## Validation
 
-Compile both Python entry points with the target IronPython engine. In a
-Revit project, verify the default report, a saved subset, cancellation,
-an attempt to clear all choices, and a zero-warning project.
+### Automated checks
+
+- Validate the metadata and configuration entry point with
+  `python -m unittest discover -s tests -p tool_metadata_test.py`.
+- Compile both scripts and the shared settings module with the target IronPython engine.
+- Exercise the report and settings flows with host stubs.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Normal click before saving choices | The report includes all three fields. |
+| Save a subset on Shift-click | The next report uses that subset, and settings reopen with the saved choices selected. |
+| Cancel or save an empty selection | The saved choices stay intact. |
+| Report warnings in a project without warnings | The report includes `Warnings: 0`. |
+
+Record the Revit and pyRevit versions with live results.
 
 ## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Formatted the config starter and corrected preference handling. | `20cf3e6` records the legacy source path. The rename and refinement are in the working diff. |
+| `v0.0` | Unreleased | 12.21.2026 | Formatted the config starter and corrected preference handling. | `20cf3e6` records the legacy path. `9757158` records the current Commands bundle. |
 
 [Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)

@@ -1,10 +1,25 @@
-# Stack starter
+# Stack Template
 
-A stack fits two or three compact ribbon controls into one vertical group. Copy this folder under a panel,
-keep the `.stack` suffix, and replace the folder stem and display title.
+## What it is
 
-Replace `First Action` and `More Actions` with the case-sensitive stems of two real controls, such as `First Action.pushbutton` and `More Actions.pulldown`. A third control may be added.
+A `.stack` bundle places two or three compact ribbon controls in a vertical
+group within a panel.
 
-The stack groups visible controls and has no action or independent visible label. The 7.0 C# builder skips a stack with fewer than two emitted controls. Supply two or three controls so every listed control has a place.
+## Revit behavior
 
-See the [technical contract](SPEC.md) and [starter catalog](../../README.md).
+The controls appear in the order in `layout`. Each visible pushbutton or
+command group occupies one spot. A stack has no separate clickable action or
+visible group caption.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [bundle.yaml](bundle.yaml) | Lists the controls in order. The example names stand in for two eligible child bundles. |
+| [SPEC.md](SPEC.md) | Describes placement, inputs, and how to verify the bundle. |
+| [AGENTS.md](AGENTS.md) | Gives coding agents instructions for adapting the bundle. |
+
+## Related templates
+
+- [Panel template](../template.panel/README.md) provides the parent container.
+- [Pulldown template](../template.pulldown/README.md) provides a menu that can occupy one stack position.

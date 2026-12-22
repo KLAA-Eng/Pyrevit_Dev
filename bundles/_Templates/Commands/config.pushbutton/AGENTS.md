@@ -1,14 +1,21 @@
 # Config-enabled pushbutton guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md), the
-  [default pushbutton format](../_Template.pushbutton/README.md), and the
-  [bundle contract](SPEC.md).
-- Keep the copied title and version in `script.py` and match them in
-  `bundle.yaml`. Describe both normal click and Shift-click in the tooltip.
-  Replace the copy's bundle identity and version evidence in `SPEC.md`.
-- Keep the setting key and supported options shared between `script.py`
-  and `config.py`. Store choices in the command's pyRevit settings section.
-  Retain saved choices when the dialog closes without a valid selection.
-- Keep the help page and docs aligned with the settings flow. Compile both
-  entry points under the target IronPython engine and test a normal click,
-  a saved subset, a canceled dialog, and a project with zero warnings.
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md) and the adjacent
+  [SPEC](SPEC.md) for the click and settings behavior.
+
+## Copy and adapt
+
+- Keep `config.py` beside `script.py` and keep the option key shared in
+  `lib/model_check_settings.py`. Update the tooltip and help for both actions.
+- Save only a confirmed, nonempty selection. Preserve the user’s previous
+  choices on cancel.
+- Match the title and version across the script, tooltip, and SPEC. Record
+  Git evidence for the copied command.
+  [Metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

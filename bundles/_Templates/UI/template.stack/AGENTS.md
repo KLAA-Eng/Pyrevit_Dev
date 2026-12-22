@@ -1,10 +1,19 @@
-# Copying the stack starter
+# Stack template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and use the
-  [technical contract](SPEC.md). Rename the stem and YAML title. Keep the
-  `.stack` suffix and list the copied bundle in its parent's layout
-  where a layout is used.
-- Place the copied bundle in a panel. Replace placeholder layout names with exact case-sensitive stems of eligible direct children.
-- Check that the copy resolves to two or three supported visible controls. A hidden command or a group with no visible actions cannot count towards that total.
-- Run `python -m unittest discover -s tests -p bundle_training_test.py`
-  from the repository root.
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md), the adjacent
+  [SPEC](SPEC.md), and the [starter catalog](../../README.md) for bundle placement.
+
+## Copy and adapt
+
+- Copy the bundle under a panel and preserve `.stack`. Add the stack’s exact
+  stem to the parent’s `layout` when it uses one.
+- Replace the example layout names with exact stems of two or three visible
+  children. A pulldown or split group counts as one control when it has an
+  eligible visible action.
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

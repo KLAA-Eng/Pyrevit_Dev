@@ -1,13 +1,25 @@
-title: Name
+# Title shown on the Revit ribbon.
+title: "Open pyRevit Reference"
+
+# Author attribution for the ribbon tooltip.
 author: KL&A
+
+# Tooltip version and date match the current SPEC history entry.
 tooltip: |
   Version: v0.0
   Date: 12.21.2026
   Status: Unreleased
+  _____________________________________________________________________
   Description:
-  Opens the pyRevit extension reference in the default browser.
+
+  Open the pyRevit extension reference in the default browser.
+  _____________________________________________________________________
   How-to:
-  -> Click the button to open the reference.
-  Last update:
+
+  1. Click the button to open the reference.
+  _____________________________________________________________________
+  Last Updates:
   - [12.21.2026] v0.0 - Added the generic URL button starter.
-hyperlink: https://docs.pyrevitlabs.io/7.0/extensions/
+
+# Use an absolute URL that includes its scheme.
+hyperlink: "https://docs.pyrevitlabs.io/7.0/extensions/"

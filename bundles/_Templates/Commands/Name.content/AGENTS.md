@@ -1,6 +1,21 @@
-# Copy the content starter
+# Content button template guidance
 
-Read the [bundle contract](SPEC.md) and [parent rules](../../README.md) before copying.
-Supply an original compatible `.rfa` and verify its provenance. Use an explicit bundle-relative `content` path. Use `content_alt` only when the command needs a second family for Shift-click. Preserve the `.content` suffix and omit a script payload. In the parent layout, use the folder stem without its suffix.
+## Before editing
 
-Replace the placeholder identity and metadata. Check the resulting parent layout and family path before recording static evidence. Record host execution only after running the copied bundle in a disposable host.
+- Read the [repository instructions](../../../../AGENTS.md) and [SPEC](SPEC.md).
+
+## Copy and adapt
+
+- Keep the `.content` suffix. Use the folder stem in the parent’s `layout`
+  when present.
+- Supply an original, compatible `.rfa`. Prefer a bundle-relative `content`
+  path.
+- Use `content_alt` when Shift-click should place a second family. Verify
+  both paths.
+- Replace the sample title, metadata, and SPEC identity. Use the
+  [metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership).
+
+## Verify
+
+- Run the [SPEC checks](SPEC.md#validation) and record the results and any
+  pending Revit checks.

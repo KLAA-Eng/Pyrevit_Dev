@@ -1,10 +1,19 @@
-# No-button starter guidance
+# No-button template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and the
-  [technical contract](SPEC.md).
-- Keep the `.nobutton` suffix, use a real stem, and place the copy under an
-  eligible parent. Replace the SPEC identity and keep script and YAML
-  metadata aligned.
-- Preserve the runtime boundary. The command prints a message. It has no model, settings, or file effects.
-- Check bundle discovery and lack of visible registration. Later exercise pyRevit Search in the disposable host.
-  Record evidence with [Task 26](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-26).
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md) and the adjacent
+  [SPEC](SPEC.md).
+
+## Copy and adapt
+
+- Use a named `.nobutton` folder and follow the placement rules in the SPEC.
+- Keep the named folder under a panel and outside the panel’s visible `layout`.
+- Keep the script title, bundle title, and tool version in sync. Replace the
+  sample identity and record evidence in the copied SPEC.
+  [Metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

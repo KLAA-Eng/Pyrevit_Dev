@@ -1,6 +1,20 @@
-# Copy the invokebutton starter
+# Invoke button template guidance
 
-Read the [bundle contract](SPEC.md) and [parent rules](../../README.md) before copying.
-Set `assembly` to the output DLL name and use the fully qualified `IExternalCommand` class in `command_class`. Stage the built DLL under bundle-local `lib/`. Keep the `.invokebutton` suffix and omit a Python entry point. Use the suffixless folder stem in the parent layout.
+## Before editing
 
-Replace the placeholder identity and metadata. Check the resulting parent layout and assembly binding before recording static evidence. Record host execution only after running the copied bundle in a disposable host.
+- Read the [repository instructions](../../../../AGENTS.md) and [SPEC](SPEC.md).
+
+## Copy and adapt
+
+- Keep the `.invokebutton` suffix. Use the folder stem in the parent’s `layout`
+  when present.
+- Stage the compatible command DLL and dependencies in bundle-local `bin/`,
+  or supply an explicit assembly path.
+- Set the fully qualified `IExternalCommand` name in `command_class`.
+- Replace the sample title, metadata, and SPEC identity. Use the
+  [metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership).
+
+## Verify
+
+- Run the [SPEC checks](SPEC.md#validation) and record the results and any
+  pending Revit checks.

@@ -1,14 +1,20 @@
-# Copying the panel starter
+# Panel template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and read
-  [SPEC.md](SPEC.md). Copy this folder under a named `.tab`, preserve the
-  `.panel` suffix, and replace the placeholder stem and YAML title.
-- Add commands, pulldowns, split buttons, split-push buttons, or stacks using
-  the placement rules in the [catalog](../../README.md). Give the panel at most
-  one direct `.panelbutton` when it needs a configuration launcher.
-- Match each layout entry to the exact stem of a real direct child. Update the
-  parent tab's YAML when the panel is ready and keep the document trio current.
-- From the repository root, run
-  `python -m unittest discover -s tests -p bundle_training_test.py`. Parse the
-  YAML and check the child names against the layout. Model effects belong to
-  the child commands and must be documented there.
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md), the adjacent
+  [SPEC](SPEC.md), and the [starter catalog](../../README.md) for bundle placement.
+
+## Copy and adapt
+
+- Copy the bundle under a `.tab`, preserve `.panel`, and set the displayed
+  caption. Add the exact panel stem to the parent’s `layout` when it uses one.
+- Add eligible children and order their exact stems in the panel’s `layout`.
+  Use `---` for a separator and quote `">>>"` to start the slide-out.
+- Use one direct `.panelbutton` if the panel needs a corner settings launcher.
+  Leave appearance settings commented unless the copy needs an override.
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

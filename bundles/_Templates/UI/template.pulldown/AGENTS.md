@@ -1,10 +1,19 @@
-# Copying the pulldown starter
+# Pulldown template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and use the
-  [technical contract](SPEC.md). Rename the stem and YAML title. Keep the
-  `.pulldown` suffix and list the copied bundle in its parent's layout
-  where a layout is used.
-- Place the copied bundle in a panel or a compatible stack. Replace placeholder layout names with exact case-sensitive stems of eligible direct children.
-- Check that the copy's layout resolves to immediate supported command children in the intended order.
-- Run `python -m unittest discover -s tests -p bundle_training_test.py`
-  from the repository root.
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md), the adjacent
+  [SPEC](SPEC.md), and the [starter catalog](../../README.md) for bundle placement.
+
+## Copy and adapt
+
+- Copy the bundle under a panel or stack and preserve `.pulldown`. Set the
+  displayed label and list its exact folder stem in the parent’s `layout` when
+  it uses one.
+- Replace the example layout names with exact child command stems. Add
+  `icon.png` if the group should display custom artwork.
+
+## Verify
+
+- Run the checks in the [SPEC’s validation section](SPEC.md#validation).
+  Record the results and any live Revit checks still pending.

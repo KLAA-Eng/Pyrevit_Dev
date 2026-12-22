@@ -1,6 +1,20 @@
-# Copy the linkbutton starter
+# Link button template guidance
 
-Read the [bundle contract](SPEC.md) and [parent rules](../../README.md) before copying.
-Set `assembly` and `command_class` to match the loaded add-in. Use `availability_class` only if that assembly implements the corresponding Revit availability class. Preserve `.linkbutton`, omit a local script, and use the suffixless folder stem in the parent layout.
+## Before editing
 
-Replace the placeholder identity and metadata. Check the resulting parent layout and assembly binding before recording static evidence. Record host execution only after running the copied bundle in a disposable host.
+- Read the [repository instructions](../../../../AGENTS.md) and [SPEC](SPEC.md).
+
+## Copy and adapt
+
+- Keep the `.linkbutton` suffix. Use the folder stem in the parent’s `layout`
+  when present.
+- Set the loaded assembly and fully qualified command class. Confirm load
+  order.
+- Set `availability_class` only if the same assembly supplies that handler.
+- Replace the sample title, metadata, and SPEC identity. Use the
+  [metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership).
+
+## Verify
+
+- Run the [SPEC checks](SPEC.md#validation) and record the results and any
+  pending Revit checks.

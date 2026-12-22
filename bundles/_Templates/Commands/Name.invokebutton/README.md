@@ -1,7 +1,32 @@
-# Invoke a command from a bundle assembly
+# Invoke button starter
 
-Copy the starter to a panel or compatible command group and name the folder `<Command>.invokebutton`. Build a compatible assembly that implements `IExternalCommand`, put the DLL in the new bundle’s `lib/` folder, and update `assembly` and `command_class` in `bundle.yaml`. Clicking the ribbon control runs that command.
+## What it is
 
-A built DLL for the host Revit API and runtime. The YAML values are copy-time placeholders.
+An `.invokebutton` runs a Revit external command from a compiled DLL. Use it
+when you can supply a compatible assembly with the bundle.
 
-See the [bundle contract](SPEC.md) and [copy guidance](AGENTS.md).
+## Revit behavior
+
+A normal click invokes the selected class from the configured assembly.
+Supply a DLL built for the target Revit API and runtime, then set its
+filename and fully qualified class in `bundle.yaml`. The sample DLL and class
+names show where to put these values.
+
+## Bundle structure
+
+| File | Purpose |
+| --- | --- |
+| [bundle.yaml](bundle.yaml) | Sets the ribbon metadata, assembly filename, and external command class. |
+| `bin/` | Destination for the compatible DLL and needed dependencies when copying the starter. |
+| [SPEC.md](SPEC.md) | Technical contract and verification. |
+| [AGENTS.md](AGENTS.md) | Guidance for adapting and checking the bundle. |
+
+## Ribbon icons
+
+Add `icon.png` for the light ribbon and `icon.dark.png` for the dark ribbon.
+`icon.png` serves both themes when the dark variant is absent.
+[KLCode ribbon icon library](../../../../lib/_icons/ribbon/)
+
+## Related templates
+
+- [Link button](../Name.linkbutton/README.md) uses a command from an add-in Revit already loaded.

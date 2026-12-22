@@ -82,8 +82,12 @@ class BundleTrainingTests(unittest.TestCase):
                 self.assert_starter_path(starter, bundle_type)
 
     def test_every_catalog_type_has_a_complete_starter(self):
-        for _, _, _, starter in self.read_catalog().values():
-            path = BUNDLES / self.read_path_link(starter)
+        starters = {BUNDLES / self.read_path_link(cells[-1])
+                    for cells in self.read_catalog().values()}
+        for group in ('UI', 'Commands'):
+            starters.update(path for path in (CATALOG.parent / group).iterdir()
+                            if path.is_dir())
+        for path in sorted(starters):
             for filename in BUNDLE_FILES:
                 with self.subTest(path=path, filename=filename):
                     self.assertTrue((path / filename).is_file())

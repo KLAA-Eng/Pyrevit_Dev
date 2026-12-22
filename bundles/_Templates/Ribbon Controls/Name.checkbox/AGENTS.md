@@ -1,10 +1,22 @@
-# Checkbox starter guidance
+# Checkbox template guidance
 
-- Follow the [repository instructions](../../../../AGENTS.md) and the
-  [technical contract](SPEC.md).
-- Keep the `.checkbox` suffix, use a real stem, and place the copy under an
-  eligible parent. Replace the SPEC identity and keep script and YAML
-  metadata aligned.
-- Preserve the runtime boundary. The callbacks update only the checkbox label. They use neither model state nor persistent settings.
-- In the 7.2.0+ static profile inspect the checked default, both handler signatures, and both label states. Leave the bundle out of a pyRevit 7.0 runnable set.
-  Record evidence with [Task 38](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-38).
+## Before editing
+
+- Read the [repository instructions](../../../../AGENTS.md) and the
+  [checkbox contract](SPEC.md). Use pyRevit 7.2.0 or later for host checks.
+
+## Copy and adapt
+
+- Keep the `.checkbox` suffix. Place the copy in a panel or a checkbox-only
+  stack. Where a parent uses `layout`, list the exact folder stem.
+- Match the title and tool version across the script, YAML, and SPEC.
+  Keep startup and toggle behavior in the documented callback signatures.
+  [Repository metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+- Set the starting state in `checked`. If a copy needs saved settings,
+  restore them in `__chk_init__` and persist them explicitly in the change
+  callback. Reserve the callbacks for work outside Revit transactions.
+
+## Verify
+
+- Run the [SPEC validation checks](SPEC.md#validation). Record the engine
+  checks, exact host versions, and pending live scenarios.

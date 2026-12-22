@@ -1,18 +1,48 @@
-engine: 
-  clean: true
+# title is the ribbon label.
 title:
-  en_us: Pushbutton for Dynamo Script
+  en_us: "Pushbutton for Dynamo Script"
   fr_fr: Bouton pour Dynamo Script
   ru: Кнопка для Dynamo Script
   chinese_s: Pushbutton for Dynamo Script
   es_es: Botón para Dynamo Script
   de_de: Pushbutton für Dynamo Script
   pt_br: Botão para Script do Dynamo
+# tooltip describes the expected action and required setup.
 tooltip:
-  en_us: Pushbutton for Dynamo Script
+  en_us: |
+    Version: v0.0
+    Date: 12.22.2026
+    Status: Unreleased
+    _____________________________________________________________________
+    Description:
+
+    Launch a Dynamo graph from the Revit ribbon.
+    _____________________________________________________________________
+    How-to:
+
+    1. Open a disposable Revit project with the graph’s dependencies installed.
+    2. Click the button to pass the bundled graph to Dynamo.
+    3. Review the Dynamo result in the test project.
+    _____________________________________________________________________
+    Last Updates:
+    - [12.22.2026] v0.0 - Documented the Dynamo entry point and legacy graph prerequisites.
   fr_fr: Bouton pour Dynamo Script
   ru: Кнопка для Dynamo Script
   chinese_s: Pushbutton for Dynamo Script
   es_es: Botón para Dynamo Script
   de_de: Pushbutton für Dynamo Script
   pt_br: Botão para script do Dynamo
+
+# author appears in the ribbon tooltip.
+author: KL&A
+
+# engine controls Dynamo execution. Keep clean for a fresh engine per run.
+engine:
+  clean: true
+  # automate keeps Dynamo loaded. Keep it false for graphs that open a dialog.
+  # automate: false
+  # dynamo_path overrides the bundled script.dyn.
+  # dynamo_path: "C:/Dynamo/YourGraph.dyn"
+  # dynamo_path_check_existing: false
+  # dynamo_force_manual_run: false
+  # dynamo_model_nodes_info: ""

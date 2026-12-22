@@ -1,8 +1,9 @@
-# Displayed name on the Revit ribbon.
+# title sets the ribbon caption. The folder stem is the default caption.
+# Example title: Project Review
 title: Name
 
-# List the panel folder names in display order, without the .panel suffix.
-# For Overview.panel and Reports.panel, use:
+# layout orders immediate .panel children by their exact folder stems.
+# The following example assumes Overview.panel and Reports.panel exist.
 # layout:
 #   - Overview
 #   - Reports

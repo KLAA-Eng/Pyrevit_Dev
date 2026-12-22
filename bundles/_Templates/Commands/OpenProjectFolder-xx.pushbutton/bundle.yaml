@@ -1,6 +1,28 @@
+# title is the ribbon label.
 title:
-  en_us: Link Project Folder
+  en_us: "Link Project Folder"
+# tooltip describes the expected action and required setup.
 tooltip:
-  en_us: Creates a quick link to the project folder on our shared server.
+  en_us: |
+    Version: v0.0
+    Date: 12.22.2026
+    Status: Unreleased
+    _____________________________________________________________________
+    Description:
 
-context: zero-doc
+    Open the path stored on Project Information.
+    _____________________________________________________________________
+    How-to:
+
+    1. Open a project with the Project_Folder_Path text parameter bound.
+    2. Click the button. Enter the folder path or URL if prompted.
+    3. Use Reset Link or Clear Link to change a saved path.
+    _____________________________________________________________________
+    Last Updates:
+    - [12.22.2026] v0.0 - Aligned the project-folder example with the project document context.
+
+# author appears in the ribbon tooltip.
+author: KL&A
+
+# context requires an active Revit project for model-stored paths.
+context: doc-project

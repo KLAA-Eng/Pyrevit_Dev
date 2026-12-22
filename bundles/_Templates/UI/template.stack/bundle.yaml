@@ -1,4 +1,9 @@
+# title is an example name. The stack itself has no visible caption.
 title: Name
+
+# layout orders the exact stems of two or three visible controls.
+# These entries assume First Action.pushbutton and More Actions.pulldown.
+# Replace both names with the stems of your actual children.
 layout:
   - First Action
   - More Actions

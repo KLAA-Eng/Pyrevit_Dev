@@ -1,43 +1,50 @@
-# _Open Project Folder(DEPRECATED)
+# Link Project Folder contract
 
-## Purpose
+## Identity
 
-Documents the current command implementation and intended user-facing behavior.
+| Field | Value |
+| --- | --- |
+| Bundle path | `bundles/_Templates/Commands/OpenProjectFolder-xx.pushbutton` |
+| Tool ID | `link-project-folder-reference` |
+| Path aliases | `bundles/_Templates/Commands/OpenProjectFolder-xx.pushbutton`, `bundles/_Templates/OpenProjectFolder-xx.pushbutton` |
+| Version inputs | `bundle.yaml`, `script.py` |
+| Tool version | `v0.0` |
+| Status/origin | Unreleased refinement of a retained project-folder example. |
+| Maintainer | KL&A |
+| Revit versions live-tested | Pending |
 
-## Behavior
+## Behavior and scope
 
-This command is implemented by `script.py` in this pyRevit bundle. It runs in the Revit/pyRevit host and uses the active-document context required by its implementation. It must preserve unrelated model content and report unsupported or cancelled interactions without applying partial changes.
+Open a Revit project with the `Project_Folder_Path` text parameter bound to
+Project Information. The first click prompts for a path and saves it. Later
+clicks open the saved location and offer to reset or clear it. Canceling the
+path prompt preserves the current value.
 
-## Validation boundary
+## Bundle contract
 
-Validate this command against a representative Revit fixture, its empty or cancelled-input path, and its documented output or transaction effect before promotion beyond development use.
+The command requires an active project and a `Project_Folder_Path` parameter of
+text storage on Project Information. The script rejects a missing document,
+family document, or missing or mismatched parameter.
 
-## Implementation inventory
+The initial prompt writes a nonempty value and exits. An existing value is
+passed to the Windows shell. The follow-up dialog can reset or clear the value
+in a Revit transaction. Canceling leaves the model value intact.
 
-- Entry point: `script.py`
-- Direct imports: import os;from pyrevit import revit, forms, script;from Autodesk.Revit.DB import StorageType;
-- Local helper functions: get_project_info_param,prompt_for_path,open_target,
-- Bundled external assets: None.
+## Validation
 
-## GUI and interaction
+Inspect the YAML and the referenced payload before using a copy. Record the
+Revit and pyRevit versions and exact scenario for live results.
 
-Static UI/API references: forms.CommandSwitchWindow,forms.alert,forms.ask_for_string,
+| Scenario | Expected result |
+| --- | --- |
+| Missing project or text parameter | The command exits with an explanation. The project is unchanged. |
+| First click with a blank parameter | Entering a path writes it. Canceling leaves the parameter empty. |
+| Saved path opens or fails | The command offers reset and clear actions. Canceling preserves the current model value. |
 
-Use the command from its pyRevit button. Where it exposes a dialog or selection
-workflow, make the required selection and review the result before confirming.
+## Tool version history
 
-## Current execution logic
+| Version | Main delivery | Date | Meaningful change | Git evidence |
+| --- | --- | --- | --- | --- |
+| `v0.0` | Unreleased | 12.22.2026 | Aligned the project-folder example with the project document context. | `20cf3e6` records the historical template move. The current diff records the updated entry point. |
 
-pyRevit loads the bundle and executes its entry point. The implementation uses
-the imports and helper functions listed above; inspect `script.py` for the exact
-branching order and host API calls.
-
-## Model and external effects
-
-Detected mutation/external-effect patterns: .Set(,revit.Transaction,
-
-## Current status
-
-This is a command. The inventory above is statically derived
-from the current bundle and must be confirmed inside the target Revit/pyRevit
-environment before promotion or behavior changes.
+[Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)
