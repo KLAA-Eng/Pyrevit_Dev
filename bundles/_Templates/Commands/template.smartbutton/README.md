@@ -14,10 +14,13 @@ The starter sets its ribbon title without requiring an open project. A normal cl
 | --- | --- |
 | [script.py](script.py) | Sets the title at ribbon build time and prints the click message. |
 | [bundle.yaml](bundle.yaml) | Defines the command title, tooltip, and author. |
+| [on.png](on.png) and [off.png](off.png) | Green and orange cone artwork for a stateful copy. |
 | [SPEC.md](SPEC.md) | Defines placement, behavior, and verification checks. |
 | [AGENTS.md](AGENTS.md) | Guides coding agents working with the starter. |
 
-Custom artwork is optional. Stateful variants can add `on.png` and `off.png` for their two states.
+In a stateful copy, call `script.toggle_icon(state)` with the current Boolean
+state to select the bundled icon. The starter’s click action prints its
+message. [KLCode ribbon icon library](../../../../lib/_icons/ribbon/)
 [pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#smart-button-command-bundle)
 
 ## Related templates

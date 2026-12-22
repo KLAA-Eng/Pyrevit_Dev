@@ -8,8 +8,8 @@
 
 - Keep the `.content` suffix. Use the folder stem in the parent’s `layout`
   when present.
-- Supply an original, compatible `.rfa`. Prefer a bundle-relative `content`
-  path.
+- Keep the supplied family intact. Use a compatible `.rfa` when adapting
+  a copy and update the bundle-relative `content` path.
 - Use `content_alt` when Shift-click should place a second family. Verify
   both paths.
 - Replace the sample title, metadata, and SPEC identity. Use the

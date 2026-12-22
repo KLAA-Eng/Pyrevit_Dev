@@ -7,24 +7,24 @@ author: KL&A
 # Tooltip version and date match the current SPEC history entry.
 tooltip: |
   Version: v0.0
-  Date: 12.21.2026
+  Date: 12.22.2026
   Status: Unreleased
   _____________________________________________________________________
   Description:
 
-  Start placement of the supplied Revit family in the active project.
+  Start placement of the bundled lumber framing family in the active project.
   _____________________________________________________________________
   How-to:
 
-  1. Supply the compatible family referenced by content.
-  2. Open an active project and choose a suitable placement view.
+  1. Open an active project.
+  2. Choose a view suitable for placing structural framing.
   3. Click the button, place the family, and press Esc when finished.
   _____________________________________________________________________
   Last Updates:
-  - [12.21.2026] v0.0 - Added the generic content starter.
+  - [12.22.2026] v0.0 - Bundled the KL&A lumber framing family.
 
 # Primary family path. Prefer a portable path relative to this bundle.
-content: "Sample Family.rfa"
+content: "Dimension_Lumber_Framing_KLAA_14SE.rfa"
 
 # Optional alternate family used for Shift-click.
 # content_alt: "Alternate Family.rfa"

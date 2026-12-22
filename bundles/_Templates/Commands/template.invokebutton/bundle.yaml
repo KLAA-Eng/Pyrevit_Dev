@@ -7,25 +7,28 @@ author: KL&A
 # Tooltip version and date match the current SPEC history entry.
 tooltip: |
   Version: v0.0
-  Date: 12.21.2026
+  Date: 12.22.2026
   Status: Unreleased
   _____________________________________________________________________
   Description:
 
-  Run the selected Revit external command from a compatible assembly.
+  Run the bundled external command and show its confirmation dialog.
   _____________________________________________________________________
   How-to:
 
-  1. Build the command DLL for the target Revit host.
-  2. Stage the DLL in the bundle's bin/ folder and set the assembly and class
-     in bundle.yaml.
-  3. Click the ribbon button to run the command.
+  1. Load the bundle in Revit 2024.
+  2. Click the ribbon button to run the bundled command.
+  3. Close the Invoke Button Example confirmation dialog.
   _____________________________________________________________________
   Last Updates:
-  - [12.21.2026] v0.0 - Added the generic invoke button starter.
+  - [12.22.2026] v0.0 - Bundled a compiled Revit 2024 command and its source.
 
 # DLL filename in the bundle's search paths, or an explicit assembly path.
 assembly: "TrainingCommands.dll"
 
 # Fully qualified IExternalCommand class. Set it explicitly for this starter.
 command_class: "Example.TrainingReport"
+
+# The bundled DLL was built against the Revit 2024 API.
+min_revit_version: 2024
+max_revit_version: 2024

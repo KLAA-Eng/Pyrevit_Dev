@@ -7,7 +7,7 @@
 | Bundle path | `bundles/_Templates/Commands/template.smartbutton` |
 | Tool ID | `replace-with-stable-command-id` |
 | Path aliases | `bundles/_Templates/Commands/template.smartbutton`, `bundles/_Templates/Commands/Name.smartbutton`, `bundles/_Templates/Name.smartbutton` |
-| Version inputs | `bundle.yaml`, `script.py` |
+| Version inputs | `bundle.yaml`, `script.py`, `on.png`, `off.png` |
 | Maturity | Copyable training template |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased original training starter |
@@ -25,7 +25,7 @@
 | --- | --- |
 | [script.py](script.py) | Sets the title at ribbon build time and prints the click message. |
 | [bundle.yaml](bundle.yaml) | The YAML title and tooltip version match the script metadata. |
-| Placement and assets | Custom artwork is optional. Stateful variants can add `on.png` and `off.png` for their two states. |
+| State artwork | The included green `on.png` and orange `off.png` are available to `script.toggle_icon(state)` in a stateful copy. |
 
 See the [README](README.md) for the bundle overview.
 [pyRevit bundle reference](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/#smart-button-command-bundle)
@@ -51,7 +51,7 @@ Record the Revit and pyRevit versions with live results.
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Initial smartbutton starter. | `c065a42` added the starter. [Task 23](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-23) records its development checks. |
+| `v0.0` | Unreleased | 12.22.2026 | Included KLCode cone artwork for the on and off states. | `c065a42` added the starter. [Task 23](../../../../docs/plans/pyrevit-bundle-training-tasks.md#task-23) records its development checks. |
 
 Use the copied command’s identity and Git-backed history in its SPEC.
 [Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)

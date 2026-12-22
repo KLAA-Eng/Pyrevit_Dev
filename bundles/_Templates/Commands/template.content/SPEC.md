@@ -7,7 +7,7 @@
 | Bundle path | `bundles/_Templates/Commands/template.content` |
 | Tool ID | `replace-with-stable-content-id` |
 | Path aliases | `bundles/_Templates/Commands/template.content`, `bundles/_Templates/Commands/Name.content`, `bundles/_Templates/Name.content` |
-| Version inputs | `bundle.yaml` |
+| Version inputs | `bundle.yaml`, `Dimension_Lumber_Framing_KLAA_14SE.rfa` |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased. Original generic training starter. |
 | Maintainer | KL&A |
@@ -30,7 +30,7 @@ tooltip version to the tool version recorded below.
 | --- | --- |
 | `content` | Explicit path to the primary `.rfa`. Prefer a bundle-relative path for portability. |
 | `content_alt` | Optional path to the alternate family for Shift-click. |
-| Payload | `Sample Family.rfa` is a placeholder. Use an original, compatible family. |
+| Payload | `Dimension_Lumber_Framing_KLAA_14SE.rfa` is the supplied KL&A Structural Framing family. Its file header identifies Revit 2021.1.7. |
 
 The loader also supports a legacy family-name fallback when the explicit path
 cannot be resolved. Test the selected file for compatibility with the target
@@ -44,8 +44,8 @@ Revit version.
 
 - Parse `bundle.yaml` and run `scripts.check_tool_metadata.validate_bundle`
   against the starter from the repository root.
-- Check the family paths, asset provenance, and placement prerequisites for
-  the copied bundle.
+- Check that the `content` path resolves and the copied family matches
+  the original asset. Verify the family category and Revit version.
 
 ### Live Revit checks
 
@@ -61,4 +61,4 @@ Record the Revit and pyRevit versions with the live results.
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 12.21.2026 | Added the generic content starter. | `a2d9473` added the starter. `9757158` records its move. |
+| `v0.0` | Unreleased | 12.22.2026 | Included the KL&A lumber framing family in the starter. | `a2d9473` added the starter. `9757158` records its move. |

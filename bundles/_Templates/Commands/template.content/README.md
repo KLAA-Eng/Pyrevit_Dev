@@ -9,15 +9,14 @@ command should put a standard family into a model.
 
 A normal click loads the family if needed and starts placement in a suitable
 project view. Esc ends placement. Earlier placements and a family already
-loaded during the command can remain in the project. Supply a compatible
-`.rfa` for the sample path before using this starter.
+loaded during the command can remain in the project. This starter ships with the KL&A dimension lumber framing family.
 
 ## Bundle structure
 
 | File | Purpose |
 | --- | --- |
 | [bundle.yaml](bundle.yaml) | Sets the ribbon metadata and primary family path. |
-| Compatible `.rfa` | Family to load and place. Supply this when copying the starter. |
+| [Dimension_Lumber_Framing_KLAA_14SE.rfa](Dimension_Lumber_Framing_KLAA_14SE.rfa) | Included Structural Framing family. |
 | [SPEC.md](SPEC.md) | Technical contract and verification. |
 | [AGENTS.md](AGENTS.md) | Guidance for adapting and checking the bundle. |
 

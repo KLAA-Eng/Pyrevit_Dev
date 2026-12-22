@@ -31,11 +31,11 @@ Ribbon containers and command groups.
 | --- | --- | --- | --- | --- |
 | `.pushbutton` | 7.0 baseline | Panel, stack, or command group | `script.py` or another supported script entry point. Optional matching `config` for Shift-click | [`_Templates/Commands/template.pushbutton`](Commands/template.pushbutton/README.md) |
 | `.urlbutton` | 7.0 baseline | Panel, stack, or command group | `hyperlink` in YAML | [`_Templates/Commands/template.urlbutton`](Commands/template.urlbutton/README.md) |
-| `.smartbutton` | 7.0 baseline | Panel, stack, or command group | Python entry point with `__selfinit__` and a click action | [`_Templates/Commands/template.smartbutton`](Commands/template.smartbutton/README.md) |
+| `.smartbutton` | 7.0 baseline | Panel, stack, or command group | Python `__selfinit__` and click action, plus optional on/off artwork | [`_Templates/Commands/template.smartbutton`](Commands/template.smartbutton/README.md) |
 | `.panelbutton` | 7.0 baseline | Panel, directly | Script entry point for the panel configuration launcher | [`_Templates/Commands/template.panelbutton`](Commands/template.panelbutton/README.md) |
 | `.nobutton` | 7.0 baseline | Panel for the training example | Script entry point discoverable through pyRevit Search, with no ribbon item | [`_Templates/Commands/template.nobutton`](Commands/template.nobutton/README.md) |
-| `.content` | 7.0 baseline | Panel, stack, or command group | Compatible original `.rfa` referenced by YAML `content` | [`_Templates/Commands/template.content`](Commands/template.content/README.md) |
-| `.invokebutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class`, plus the built assembly | [`_Templates/Commands/template.invokebutton`](Commands/template.invokebutton/README.md) |
+| `.content` | 7.0 baseline | Panel, stack, or command group | Bundled Structural Framing `.rfa` referenced by YAML `content` | [`_Templates/Commands/template.content`](Commands/template.content/README.md) |
+| `.invokebutton` | 7.0 baseline | Panel, stack, or command group | Revit 2024 sample DLL, source, and YAML assembly/class settings | [`_Templates/Commands/template.invokebutton`](Commands/template.invokebutton/README.md) |
 | `.linkbutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class` targeting an already-loaded add-in | [`_Templates/Commands/template.linkbutton`](Commands/template.linkbutton/README.md) |
 
 Command groups are pulldowns, split buttons, and split-push buttons. The parent

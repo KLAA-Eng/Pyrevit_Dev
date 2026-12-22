@@ -8,8 +8,9 @@
 
 - Keep the `.invokebutton` suffix. Use the folder stem in the parent’s `layout`
   when present.
-- Stage the compatible command DLL and dependencies in bundle-local `bin/`,
-  or supply an explicit assembly path.
+- Build the supplied [source project](source/TrainingCommands.csproj) against
+  the target Revit API. Stage the compatible DLL in `bin/` and update the
+  bundle’s Revit version bounds for the rebuilt assembly.
 - Set the fully qualified `IExternalCommand` name in `command_class`.
 - Replace the sample title, metadata, and SPEC identity. Use the
   [metadata rules](../../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership).

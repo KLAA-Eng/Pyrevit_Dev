@@ -4,7 +4,7 @@ title: "Name"
 # tooltip describes the command and its current tool version.
 tooltip: |
   Version: v0.0
-  Date: 12.21.2026
+  Date: 12.22.2026
   Status: Unreleased
   _____________________________________________________________________
   Description:
@@ -18,7 +18,7 @@ tooltip: |
   3. Click the button to see the starter message.
   _____________________________________________________________________
   Last Updates:
-  - [12.21.2026] v0.0 - Added the training bundle.
+  - [12.22.2026] v0.0 - Bundled on and off state icons.
 
 # author credits the command maintainer.
 author: KL&A
