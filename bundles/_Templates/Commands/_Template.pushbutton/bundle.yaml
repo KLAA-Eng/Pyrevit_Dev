@@ -33,9 +33,8 @@ authors:
   - Avery Northstar
   - Rowan Exampleton
 
-# help_url: opened by F1 while hovering the button.
-#   help.html is the bundled example for file-based help.
-help_url: "https://example.com/renumber"
+# F1 uses the local help.html file unless help_url is set.
+# help_url: "https://example.com/renumber"
 
 # highlight: "new" or "updated". Orange marker on the button and tooltip border (Revit 2018+).
 #   default: none
