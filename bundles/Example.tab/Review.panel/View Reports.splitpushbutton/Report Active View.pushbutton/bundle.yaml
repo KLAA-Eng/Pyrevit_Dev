@@ -1,0 +1,14 @@
+title: Report Active View
+author: KL&A
+context: zero-doc
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  Reports the name and type of the active project view.
+  How-to:
+  -> Open a view or sheet in a Revit project.
+  -> Click the primary action in View Reports and read the output.
+  Last update:
+  - [12.21.2026] v0.0 - Added this Drawing Review Lab command.

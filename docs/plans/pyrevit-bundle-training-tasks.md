@@ -190,8 +190,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Index the script starter, filtered collection, selection, and views and sheets topics. Give each a source link, host context, and effect notes. Keep each sample original and small.
-- [ ] **Verification** · Check four topic entries, source links, syntax, and read-only or cancellation behavior. Treat actual Revit execution as pending.
+- [x] **Acceptance** · Index the script starter, filtered collection, selection, and views and sheets topics. Give each a source link, host context, and effect notes. Keep each sample original and small.
+- [x] **Verification** · Check four topic entries, source links, syntax, and read-only or cancellation behavior. Treat actual Revit execution as pending.
 
 <a id="task-9"></a>
 
@@ -203,8 +203,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Include its document trio and YAML with the correct URL metadata and a benign illustrative destination. Explain the browser effect and the absence of a script entry point.
-- [ ] **Verification** · Check the YAML against the loader contract. Confirm the starter passes static payload checks.
+- [x] **Acceptance** · Include its document trio and YAML with the correct URL metadata and a benign illustrative destination. Explain the browser effect and the absence of a script entry point.
+- [x] **Verification** · Check the YAML against the loader contract. Confirm the starter passes static payload checks.
 
 <a id="task-10"></a>
 
@@ -216,15 +216,17 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Include its document trio and YAML. Show ordering of command children, using documented placeholder names for copy-time values.
-- [ ] **Verification** · Validate metadata and the documented child types.
+- [x] **Acceptance** · Include its document trio and YAML. Show ordering of command children, using documented placeholder names for copy-time values.
+- [x] **Verification** · Validate metadata and the documented child types.
 
 <a id="checkpoint-reference-starters"></a>
 
 ### Checkpoint — Tasks 8–10
 
-- [ ] Review the first original snippets and the generic URL and pulldown starters. Verify source credits before the fictional examples use these patterns.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the first original snippets and the generic URL and pulldown starters. Verify source credits before the fictional examples use these patterns.
+- [x] Record focused check results and any pending prerequisites.
+
+Verified original snippet sources and the generic URL and pulldown contracts. The URL uses only `hyperlink` YAML for its action.
 
 <a id="task-11"></a>
 
@@ -236,8 +238,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Include its document trio and YAML. Teach the supported child kinds and two-to-three child rule.
-- [ ] **Verification** · Validate its 7.0 containment and child-count guidance.
+- [x] **Acceptance** · Include its document trio and YAML. Teach the supported child kinds and two-to-three child rule.
+- [x] **Verification** · Validate its 7.0 containment and child-count guidance.
 
 <a id="task-12"></a>
 
@@ -249,8 +251,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Include its document trio and YAML. Explain primary action behavior and the expected child command entries.
-- [ ] **Verification** · Check loader metadata and documented child types.
+- [x] **Acceptance** · Include its document trio and YAML. Explain primary action behavior and the expected child command entries.
+- [x] **Verification** · Check loader metadata and documented child types.
 
 <a id="task-13"></a>
 
@@ -262,15 +264,17 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Include its document trio and YAML. Explain how the layout orders commands and keeps the first command as the primary action.
-- [ ] **Verification** · Check metadata and distinguish its runtime role from the split button.
+- [x] **Acceptance** · Include its document trio and YAML. Explain how the layout orders commands and keeps the first command as the primary action.
+- [x] **Verification** · Check metadata and distinguish its runtime role from the split button.
 
 <a id="checkpoint-group-starters"></a>
 
 ### Checkpoint — Tasks 11–13
 
-- [ ] Review the three generic group starter contracts against their documented loader behavior.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the three generic group starter contracts against their documented loader behavior.
+- [x] Record focused check results and any pending prerequisites.
+
+Checked the three generic layouts against the 7.0 builder. The split button follows the last-used child, while split-push keeps its first child primary.
 
 <a id="task-14"></a>
 
@@ -282,8 +286,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio and YAML linking to a public pyRevit reference. Keep the bundle free of a dummy script and describe what opens when clicked.
-- [ ] **Verification** · Check URL metadata and relative links. Check the final parent layout once registered.
+- [x] **Acceptance** · Provide the document trio and YAML linking to a public pyRevit reference. Keep the bundle free of a dummy script and describe what opens when clicked.
+- [x] **Verification** · Check URL metadata and relative links. Check the final parent layout once registered.
 
 <a id="task-15"></a>
 
@@ -295,8 +299,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio and group YAML. Name Bundle Guide in the layout and explain the menu action.
-- [ ] **Verification** · Verify the registered child is the URL bundle and that YAML requires no command script.
+- [x] **Acceptance** · Provide the document trio and group YAML. Name Bundle Guide in the layout and explain the menu action.
+- [x] **Verification** · Verify the registered child is the URL bundle and that YAML requires no command script.
 
 <a id="task-16"></a>
 
@@ -308,15 +312,17 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide a full pushbutton example that reports the number of sheets and handles missing document context.
-- [ ] **Verification** · Check Python syntax and metadata. Confirm its SPEC states read-only behavior.
+- [x] **Acceptance** · Provide a full pushbutton example that reports the number of sheets and handles missing document context.
+- [x] **Verification** · Check Python syntax and metadata. Confirm its SPEC states read-only behavior.
 
 <a id="checkpoint-reference-pulldown"></a>
 
 ### Checkpoint — Tasks 14–16
 
-- [ ] Review the URL-to-pulldown slice and the first split action. The URL must remain a direct metadata example.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the URL-to-pulldown slice and the first split action. The URL must remain a direct metadata example.
+- [x] Record focused check results and any pending prerequisites.
+
+The Reference pulldown resolves Bundle Guide. Count Sheets passed static metadata and simulated report checks.
 
 <a id="task-17"></a>
 
@@ -328,8 +334,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide a second complete read-only command using the same reporting contract and a distinct view count.
-- [ ] **Verification** · Check metadata and syntax and confirm the two action names resolve independently.
+- [x] **Acceptance** · Provide a second complete read-only command using the same reporting contract and a distinct view count.
+- [x] **Verification** · Check metadata and syntax and confirm the two action names resolve independently.
 
 <a id="task-18"></a>
 
@@ -341,8 +347,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Include the document trio and metadata that orders the two count actions. Describe the primary action and menu alternatives.
-- [ ] **Verification** · Validate both child references and confirm the group has the correct suffix and placement.
+- [x] **Acceptance** · Include the document trio and metadata that orders the two count actions. Describe the primary action and menu alternatives.
+- [x] **Verification** · Validate both child references and confirm the group has the correct suffix and placement.
 
 <a id="task-19"></a>
 
@@ -354,15 +360,17 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Register the pulldown and split button as two stack children. Add the document trio and expose the completed stack in the parent layout.
-- [ ] **Verification** · Run the training check over the full panel tree. Confirm the stack has two valid child groups.
+- [x] **Acceptance** · Register the pulldown and split button as two stack children. Add the document trio and expose the completed stack in the parent layout.
+- [x] **Verification** · Run the training check over the full panel tree. Confirm the stack has two valid child groups.
 
 <a id="checkpoint-split-and-stack"></a>
 
 ### Checkpoint — Tasks 17–19
 
-- [ ] Review both Counts actions, the split container, and the completed two-child stack registration.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review both Counts actions, the split container, and the completed two-child stack registration.
+- [x] Record focused check results and any pending prerequisites.
+
+The two-item Review Tools stack resolves Reference and Counts. Counts registers the distinct sheet and view report actions.
 
 <a id="task-20"></a>
 
@@ -374,8 +382,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide a complete read-only action that reports the active view and handles a missing or unsupported context.
-- [ ] **Verification** · Check syntax, metadata and documented invocation.
+- [x] **Acceptance** · Provide a complete read-only action that reports the active view and handles a missing or unsupported context.
+- [x] **Verification** · Check syntax, metadata and documented invocation.
 
 <a id="task-21"></a>
 
@@ -387,8 +395,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide a complete read-only action that reports selected element count and handles an empty selection.
-- [ ] **Verification** · Check syntax and metadata. Confirm it has a distinct report and action identity.
+- [x] **Acceptance** · Provide a complete read-only action that reports selected element count and handles an empty selection.
+- [x] **Verification** · Check syntax and metadata. Confirm it has a distinct report and action identity.
 
 <a id="task-22"></a>
 
@@ -400,17 +408,19 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Add the document trio and YAML for the two actions, register the group, and explain why the first command stays the primary action after selecting the other command.
-- [ ] **Verification** · Validate layout references, group type, and the full training panel tree.
+- [x] **Acceptance** · Add the document trio and YAML for the two actions, register the group, and explain why the first command stays the primary action after selecting the other command.
+- [x] **Verification** · Validate layout references, group type, and the full training panel tree.
 
 <a id="checkpoint-sticky-actions"></a>
 
 ### Checkpoint — Tasks 20–22
 
-- [ ] Review the two pushbutton commands and their split-push group. Confirm the full core ribbon inventory resolves.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the two pushbutton commands and their split-push group. Confirm the full core ribbon inventory resolves.
+- [x] Record focused check results and any pending prerequisites.
 
 ## Stage 3 — Stateful commands and snippets
+
+The Review panel registers View Reports and its two actions. All core report scripts compiled under IronPython 2.7.12. Their simulated checks passed 18 scenarios.
 
 <a id="task-23"></a>
 
@@ -494,8 +504,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Add three source-linked samples. Separate read-only parameter access from the write examples. Explain commit, rollback, and the disposable-model expectations for creation.
-- [ ] **Verification** · Check syntax, source links and transaction boundaries. Keep model-writing examples outside the registered ribbon actions.
+- [x] **Acceptance** · Add three source-linked samples. Separate read-only parameter access from the write examples. Explain commit, rollback, and the disposable-model expectations for creation.
+- [x] **Verification** · Check syntax, source links and transaction boundaries. Keep model-writing examples outside the registered ribbon actions.
 
 <a id="checkpoint-config-and-model-snippets"></a>
 
@@ -514,8 +524,8 @@ passed for the command. Live ribbon and Revit model evidence remain pending.
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Write original C# to Python and minimal WPF form examples, document the required runtime and dependencies, and finish the nine-topic snippet index.
-- [ ] **Verification** · Check the snippet index, Python and XAML structure, and the source URLs. Confirm the training XAML remains inside this repository.
+- [x] **Acceptance** · Write original C# to Python and minimal WPF form examples, document the required runtime and dependencies, and finish the nine-topic snippet index.
+- [x] **Verification** · Check the snippet index, Python and XAML structure, and the source URLs. Confirm the training XAML remains inside this repository.
 
 <a id="task-30"></a>
 

@@ -51,6 +51,7 @@ non-hidden folder for every copy, including copies of `_Template.pushbutton`.
 - [Panel starter](Name.panel/README.md)
 - [Canonical pushbutton starter](_Template.pushbutton/README.md)
 - [Drawing Review Lab tab](../Example.tab/README.md)
+- [Original API snippets](_Snippets/README.md)
 
 ## Loader evidence
 

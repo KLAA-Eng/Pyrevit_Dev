@@ -1,0 +1,13 @@
+title: Name
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  Opens the pyRevit extension reference in the default browser.
+  How-to:
+  -> Click the button to open the reference.
+  Last update:
+  - [12.21.2026] v0.0 - Added the generic URL button starter.
+hyperlink: https://docs.pyrevitlabs.io/7.0/extensions/

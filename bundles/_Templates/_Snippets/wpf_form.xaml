@@ -1,0 +1,13 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="Drawing review notes"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="18" Width="290">
+    <TextBlock TextWrapping="Wrap"
+               Text="For a first review pass, confirm sheet numbers, titles, and placed views." />
+    <Button IsCancel="True" IsDefault="True" Content="Close" Width="74"
+            HorizontalAlignment="Right" Margin="0,16,0,0" />
+  </StackPanel>
+</Window>

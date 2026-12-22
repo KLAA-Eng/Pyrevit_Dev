@@ -1,0 +1,13 @@
+title: Bundle Guide
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  Opens the official pyRevit guidance for UI bundle placement and grouping.
+  How-to:
+  -> Open Reference in Drawing Review Lab and choose Bundle Guide.
+  Last update:
+  - [12.21.2026] v0.0 - Added this Drawing Review Lab command.
+hyperlink: https://docs.pyrevitlabs.io/latest/build-extensions/bundles/ui-bundles/
