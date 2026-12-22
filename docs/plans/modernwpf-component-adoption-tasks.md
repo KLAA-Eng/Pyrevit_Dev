@@ -44,7 +44,8 @@ or an upstream template, capture the path, revision, and applicable notices.
 - [x] Run the guarded Studio build and confirm it preserves DesignerSamples.json.
 - [x] Owner checks dragging, arrow keys, bounds, step size, keyboard focus, disabled state, narrow layout, and source parity at the native preview review.
 
-**Studio evidence · 2026-12-05**  
+**Studio evidence · 2026-12-05**
+
 The .NET Framework 4.8 Gallery opened Slider from Browse and Components.
 The stacked preview rendered at the Gallery's minimum width. Native command and
 drag-event checks covered the 50% and 150% bounds, the five-point snap, the
@@ -73,7 +74,8 @@ evidence. Owner reported the Slider passed F5 review on 2026-12-05.
 - [x] Run the guarded Studio build and confirm it preserves DesignerSamples.json.
 - [x] Owner checks both modes, source parity, and narrow layout at the native preview review.
 
-**Studio evidence · 2026-12-05**  
+**Studio evidence · 2026-12-05**
+
 The .NET Framework 4.8 Gallery opened ProgressBar from Browse and Components.
 The stacked preview showed 17 of 40 with the corresponding fill and the moving
 native indeterminate indicator with a separate status. The source pane, Copy

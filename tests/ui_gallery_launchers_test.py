@@ -101,9 +101,7 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         window_paths = set(
             canonical_path(entry['relative_path'])
             for entry in catalog_xaml_sources(PROJECT_ROOT)
-            if (entry['root_kind'] == 'Window' and
-                entry['relative_path'].startswith(
-                    ('KL&A Tools_dev.tab/', 'KL&A Tools.tab/', 'lib/', 'src/')))
+            if entry['root_kind'] == 'Window'
         )
 
         self.assertEqual(sorted(window_paths), sorted(launcher_paths))

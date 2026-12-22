@@ -94,4 +94,3 @@ engine:
   full_frame: false   # true: full frame stack, needed by packages like requests. default: false
   persistent: false   # true: keep globals after the run (modeless windows). default: false
   mainthread: false   # read by the loader, not covered in the docs. default: false
-

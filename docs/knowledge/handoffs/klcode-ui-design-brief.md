@@ -4,7 +4,7 @@ Create a complete, production-ready Design System in this claude design named **
 
 ## Reference design colors
 
-Brand names identify the visual palette. 
+Brand names identify the visual palette.
 
 | Color | Hex | Use |
 | --- | --- | --- |
