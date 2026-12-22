@@ -2,6 +2,10 @@
 
 Revision 1 · Approved · `dev.GUI-Clean`
 
+This record describes the Drawing Review Lab at commit 1f9b6bd. The
+current [example tab](../../bundles/Example.tab/README.md) is a reference
+layout with one panel.
+
 The [approved plan](pyrevit-bundle-training.md) owns scope and design. This checklist owns task and checkpoint status. The owner approved both documents at Revision 1 in chat and authorized completion through Task 47. Verify each milestone, record its evidence, and commit the verified changes locally before continuing.
 
 ## Working agreements
@@ -119,7 +123,7 @@ disposable host, and checkbox execution awaits a compatible pyRevit host.
 - [x] Record focused check results and the pending host prerequisites.
 
 Review the [canonical pushbutton starter](../../bundles/_Templates/_Template.pushbutton/README.md)
-and the [Drawing Review Lab tab](../../bundles/Example.tab/README.md). The
+and the Drawing Review Lab tab at commit 1f9b6bd. The
 training, tool metadata, and Gallery caller tests passed. The starter compiled
 and printed the expected message in standalone IronPython 2.7.12 and 3.4.2.
 Both YAML files and the local documentation links passed static checks. The

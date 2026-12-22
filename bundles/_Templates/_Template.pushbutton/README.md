@@ -26,4 +26,14 @@ still prints the same starter message. Remove `config.py` from a copy that
 only needs the normal action. pyRevit then falls back to `script.py` on
 Shift-click. [pyRevit click modes](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/click-modes/#shift-click-config-or-alternative-mode)
 
+## Script format
+
+Start with the UTF-8 declaration, any required future imports, and the two
+metadata assignments. Use a three-line divider and a plain-text label for
+major sections. Add command setup, helpers, and classes between imports and
+`main()` as the action grows. Keep Revit document and selection access inside
+the workflow that uses them. End with the guarded call to `main()`. See the
+[Python script layout](../../../docs/knowledge/python-pyrevit.md#script-layout)
+and [divider format](../../../docs/knowledge/python-comments.md#ascii-art-section-dividers).
+
 See the [technical contract](SPEC.md) and [starter catalog](../README.md).

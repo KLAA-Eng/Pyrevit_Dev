@@ -2,6 +2,10 @@
 
 Revision 1 · Approved · `dev.GUI-Clean`
 
+This record describes the Drawing Review Lab at commit 1f9b6bd. The
+current [example tab](../../bundles/Example.tab/README.md) is a reference
+layout with one panel.
+
 ## Outcome
 
 Build a reference library that an agent can use to choose a pyRevit bundle, copy an accurate generic starter, and compare it with a small command in a fictional Drawing Review Lab ribbon. A human should be able to see what each example does and what it needs before running it.

@@ -25,7 +25,7 @@ new command. See the [copy workflow](README.md).
 
 | Path | Contract |
 | --- | --- |
-| `script.py` | Python entry point. Emits one line and returns. The script has no imports and requires no active model or selection. |
+| `script.py` | Python entry point. The guarded main function prints one line. It requires no active model or selection. |
 | `bundle.yaml` | Button title, author, and versioned tooltip. The title and tooltip version match `__title__` and `__version__`. |
 | `icon.png`, `icon.dark.png` | Existing light- and dark-theme icons. |
 | `config.py` | Optional Shift-click entry point. It shows the command-local `include_note` preference and writes it after an explicit Yes or No. Removing this file makes Shift-click fall back to `script.py`. |
@@ -52,8 +52,10 @@ and failure paths belong to the command that replaces this sample.
 ## Validation evidence
 
 The focused training and command metadata tests passed. Installed IronPython
-2.7.12 and 3.4.2 both compiled and ran `script.py` outside Revit, producing the
-expected line. Live ribbon verification awaits a future disposable host. For a
+2.7.12 and 3.4.2 both compiled `script.py` and ran it outside Revit. The script
+printed the expected line when run as the main module and stayed silent when
+loaded under another module name. Live ribbon verification awaits a future
+disposable host. For a
 copied command, record the exact Revit version, scenario, result, and evidence
 for each live test. [Task 4](../../../docs/plans/pyrevit-bundle-training-tasks.md#task-4)
 
