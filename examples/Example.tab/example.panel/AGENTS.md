@@ -11,8 +11,8 @@
   Keep container layouts in sync with the exact stems of immediate children.
 - Use the matching starter for the script, metadata, and three bundle
   documents. Preserve assets and keep prerequisite versions explicit.
-- Keep the Search-only command outside the visible layout and archived
-  reference files under `_Legacy/`.
+- Keep the Search-only command outside the visible layout. Earlier reference
+  files live in the [archive](../../_archive/_Legacy/).
 
 ## Verify
 

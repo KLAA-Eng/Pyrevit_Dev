@@ -25,7 +25,7 @@ target Revit and pyRevit versions.
   is a direct panel child. Their SPECs define group behavior and dependencies.
 - `Panel Settings.panelbutton` supplies the panel settings launcher.
   `Find Review Tools.nobutton` is a direct panel child outside the visible
-  layout. `_Legacy/` preserves earlier reference files.
+  layout. The [archive](../../_archive/_Legacy/) preserves earlier reference files.
 - Each child bundle owns its entry point, metadata, and runtime prerequisites.
   See the [folder map](README.md#bundle-structure) for the full hierarchy.
 

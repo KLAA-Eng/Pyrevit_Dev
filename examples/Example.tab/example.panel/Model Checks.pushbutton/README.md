@@ -21,7 +21,7 @@ the previous choices.
 | [lib/example_model_check_settings.py](lib/example_model_check_settings.py) | Shares available fields and configuration keys. |
 | [bundle.yaml](bundle.yaml) | Defines the title, tooltip, and author. |
 | [help.html](help.html) | Provides local help for the ribbon command. |
-| `icon.png` | Provide ribbon artwork. |
+| `icon.png` and `icon.dark.png` | Provide light- and dark-theme ribbon artwork. |
 | [SPEC.md](SPEC.md) | Defines the bundle contract and validation. |
 | [AGENTS.md](AGENTS.md) | Guides coding agents working with the bundle. |
 
@@ -31,7 +31,7 @@ Hover over the command and press F1 to open [help.html](help.html).
 
 ## Ribbon icons
 
-The included `icon.png` serves both ribbon themes.
+The included icons supply light- and dark-theme artwork.
 [Ribbon icon library](../../../../lib/_icons/ribbon/)
 
 ## Related template

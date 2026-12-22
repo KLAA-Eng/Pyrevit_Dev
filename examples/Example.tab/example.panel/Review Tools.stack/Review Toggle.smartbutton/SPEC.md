@@ -7,7 +7,7 @@
 | Bundle type | `.smartbutton` |
 | Tool ID | `example-review-toggle` |
 | Path aliases | `examples/Example.tab/example.panel/Review Tools.stack/Review Toggle.smartbutton`, `bundles/Example.tab/example.panel/Review Tools.stack/Review Toggle.smartbutton` |
-| Version inputs | `bundle.yaml`, `script.py`, `on.png`, `off.png` |
+| Version inputs | `bundle.yaml`, `script.py`, `on.png`, `off.png`, `on.dark.png`, `off.dark.png` |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased. Adapted from the smartbutton starter. |
 | Maintainer | Example Tools |
@@ -29,7 +29,9 @@ icon. The state belongs to this ribbon demonstration alone.
 | --- | --- |
 | `bundle.yaml` | Matches the title and version in `script.py`. Uses `context: zero-doc` for document-free availability. |
 | `script.py` | Stores a Boolean under a namespaced pyRevit session variable. The main guard keeps click behavior separate from startup. |
-| `on.png`, `off.png` | Green cone for on, orange cone for off. Copy both files alongside the script. |
+| `icon.png`, `icon.dark.png` | Show the off glyph until the initializer applies the current state. |
+| `on.png`, `off.png` | Supply a KLGreen right-knob icon for on and a KLOrange left-knob icon for off on the light ribbon. |
+| `on.dark.png`, `off.dark.png` | Supply KLWhite versions of both state glyphs for the dark ribbon. |
 
 [Smartbutton starter contract](../../../../_Templates/Commands/template.smartbutton/SPEC.md) · [pyRevit script API](https://docs.pyrevitlabs.io/latest/reference/pyrevit/script/#pyrevit.script.toggle_icon)
 
@@ -40,9 +42,10 @@ icon. The state belongs to this ribbon demonstration alone.
 - Exercise startup and successive clicks with host stubs. Verify startup
   displays off when the state is unset, then check the transition to on,
   restoration during initialization, and transition back to off.
-- In a compatible host without an open document, verify the icon appears
-  orange, changes to green on click, and returns to orange on the next click.
-  Record the Revit and pyRevit versions.
+- In a compatible host without an open document, verify the knob starts on
+  the left, moves right on click, and returns left on the next click in both
+  ribbon themes. Check for orange and green on the light ribbon and white on
+  dark. Record the Revit and pyRevit versions.
 
 ## Tool version history
 

@@ -152,7 +152,7 @@ class BundleTrainingTests(unittest.TestCase):
             with self.subTest(container=container):
                 children = {path.name for path in container.iterdir() if path.is_dir()}
                 if container == panel:
-                    children -= {'_Legacy', 'Find Review Tools.nobutton'}
+                    children.remove('Find Review Tools.nobutton')
                 self.assertEqual(children, set(expected))
                 self.assertEqual(self.read_layout(container),
                                  [Path(name).stem for name in expected])
@@ -167,7 +167,6 @@ class BundleTrainingTests(unittest.TestCase):
             self.assertTrue((search_command / filename).is_file())
         self.assertTrue((panel / 'Model Checks.pushbutton' / 'config.py').is_file())
         self.assertTrue((panel / 'Run Dynamo Graph.pushbutton' / 'script.dyn').is_file())
-        self.assertTrue((panel / '_Legacy').is_dir())
         self.assertEqual(visible_types | {'.nobutton'}, BASELINE_TYPES | VERSIONED_TYPES)
 
     def test_all_snippet_topics_are_indexed(self):

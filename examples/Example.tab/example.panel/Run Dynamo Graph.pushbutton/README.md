@@ -23,7 +23,7 @@ saved in Automatic mode. You can also inspect it by opening
 | --- | --- |
 | [script.dyn](script.dyn) | Built-in Code Block and Watch nodes. |
 | [bundle.yaml](bundle.yaml) | Ribbon metadata, document context, and Dynamo execution settings. |
-| `icon.png` | Ribbon artwork. |
+| `icon.png` and `icon.dark.png` | Light- and dark-theme ribbon artwork. |
 | [SPEC.md](SPEC.md) | Technical contract and validation. |
 | [AGENTS.md](AGENTS.md) | Guidance for editing the example. |
 
