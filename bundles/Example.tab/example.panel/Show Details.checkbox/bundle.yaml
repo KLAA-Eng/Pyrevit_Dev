@@ -1,0 +1,30 @@
+# title sets the ribbon label before the optional initialization callback.
+title: "Show Details"
+
+# Command description and version. Match the current SPEC history entry.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Toggle Show Details to see how a checkbox updates its ribbon label.
+  The example's state belongs to this control for the current load.
+  Requires pyRevit 7.2.0 or later.
+  _____________________________________________________________________
+  How-to:
+
+  1. Find Show Details (Off) on the Example panel.
+  2. Check it to display Show Details (On).
+  3. Uncheck it to return to Show Details (Off).
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added the Show Details checkbox example.
+
+# Author attribution for the bundle.
+author: Example Tools
+
+# checked sets the starting state. Use true to start checked. False is the default.
+# The checkbox uses its toggle callbacks for changes during the current load.
+checked: false

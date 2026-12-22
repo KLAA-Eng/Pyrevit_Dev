@@ -1,2 +1,14 @@
+# title sets the panel caption. The folder stem is the default caption.
 title: Example
-layout: []
+
+# layout orders the exact child folder stems without bundle suffixes.
+# Find Review Tools.nobutton is discoverable through pyRevit Search.
+layout:
+  - Model Summary
+  - Model Checks
+  - Run Dynamo Graph
+  - Review Mode
+  - Show Details
+  - Review Tools
+  - Add-in Commands
+  - Panel Settings

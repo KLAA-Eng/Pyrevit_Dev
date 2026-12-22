@@ -169,6 +169,18 @@ class CommandState(object):
                     with self.subTest(template=entry.name):
                         self.assertEqual([], checker.validate_bundle(entry.path))
 
+    def test_example_commands_and_ribbon_controls_conform(self):
+        panel = os.path.join(ROOT, 'bundles', 'Example.tab', 'example.panel')
+        suffixes = checker.COMMAND_SUFFIXES + (
+            '.combobox', '.checkbox', '.panelbutton', '.nobutton',
+        )
+        for path, dirs, _ in os.walk(panel):
+            if '_Legacy' in dirs:
+                dirs.remove('_Legacy')
+            if path.endswith(suffixes):
+                with self.subTest(example=os.path.relpath(path, panel)):
+                    self.assertEqual([], checker.validate_bundle(path))
+
     def test_pushbutton_config_entry_points(self):
         templates = os.path.join(ROOT, 'bundles', '_Templates', 'Commands')
         default = os.path.join(templates, 'template.pushbutton', 'config.py')

@@ -1,0 +1,28 @@
+# A .pushbutton with script.dyn uses the Dynamo for Revit runtime.
+title: Run Dynamo Graph
+author: Example Tools
+
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Run a Dynamo graph that calculates 20 + 22 without editing the project.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open a Revit project with Dynamo for Revit installed.
+  2. Click Run Dynamo Graph to run the bundled graph.
+  3. Ctrl-click to open the graph in Dynamo and see 42 in the Watch node.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a Dynamo example using two built-in nodes.
+
+context: doc-project
+
+# Start with a clean Dynamo model. Allow the normal UI path on Ctrl-click.
+engine:
+  clean: true
+  automate: false

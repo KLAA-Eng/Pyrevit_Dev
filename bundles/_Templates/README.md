@@ -113,7 +113,7 @@ Use the current references for bundle-specific payloads and the newer checkbox.
 [Advanced bundles](https://docs.pyrevitlabs.io/latest/build-extensions/bundles/advanced-bundles/) ·
 [Checkbox bundles](https://docs.pyrevitlabs.io/latest/extensions/#bundle-structure)
 
-## Retained reference material
+## Example layout
 
-[Example panel](../Example.tab/example.panel/README.md) contains earlier
-bundle placeholders and assets.
+[Example panel](../Example.tab/example.panel/README.md) shows how these
+bundle types fit together within a single panel.

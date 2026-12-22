@@ -1,0 +1,29 @@
+# Title shown in the split-push button.
+title: Run Bundled Command
+author: Example Tools
+
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Run the bundled read-only external command and open its confirmation dialog.
+  _____________________________________________________________________
+  How-to:
+
+  1. Load the Example tab in Revit 2024.
+  2. Click the main area of the Add-in Commands split-push button.
+  3. Close the Invoke Button Example dialog.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added the primary action for the Add-in Commands example.
+
+# Resolve this path relative to the invoke bundle.
+assembly: bin/Revit2024/TrainingCommands.dll
+command_class: Example.TrainingReport
+
+# The bundled DLL was built against the Revit 2024 API.
+min_revit_version: 2024
+max_revit_version: 2024

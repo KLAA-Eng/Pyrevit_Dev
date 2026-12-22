@@ -1,0 +1,32 @@
+# Keep the ribbon or Search title in sync with script.py.
+title: "Model Checks"
+
+# Tooltip describes the command and its current tool version.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Report the selected project name, project number, and warning count.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open a Revit project.
+  2. Shift-click Model Checks to choose the fields to include.
+  3. Click Model Checks to view the report.
+
+  Shift-click opens Model Check Settings. Save Checks applies your choices.
+  Canceling or clearing every checkbox keeps the saved settings.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a project report with saved Shift-click settings.
+
+# Author appears in the command tooltip.
+author: Example Tools
+
+# F1 uses the bundled help.html.
+
+# doc-project requires an open Revit project.
+context: doc-project

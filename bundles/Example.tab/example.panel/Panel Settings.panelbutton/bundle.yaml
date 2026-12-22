@@ -1,0 +1,24 @@
+# Keep the ribbon or Search title in sync with script.py.
+title: "Panel Settings"
+
+# Tooltip describes the command and its current tool version.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Choose whether Model Summary includes the active view.
+  _____________________________________________________________________
+  How-to:
+
+  1. Click the configuration arrow on the panel.
+  2. Choose Yes to include the active view or No to hide it.
+  3. Choose Cancel to keep the previous setting.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added an active-view display preference for Model Summary.
+
+# Author appears in the command tooltip.
+author: Example Tools

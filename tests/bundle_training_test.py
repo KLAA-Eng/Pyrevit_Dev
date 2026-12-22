@@ -118,7 +118,57 @@ class BundleTrainingTests(unittest.TestCase):
                         if path.is_dir() and path.name.endswith('.panel'))
         self.assertEqual(panels, ['example.panel'])
         self.assertEqual(self.read_layout(tab), ['example'])
-        self.assertEqual(self.read_layout(tab / 'example.panel'), [])
+        for container in (tab, tab / 'example.panel'):
+            for filename in BUNDLE_FILES:
+                with self.subTest(container=container, filename=filename):
+                    self.assertTrue((container / filename).is_file())
+
+    def test_example_panel_shows_all_bundle_types_in_layout(self):
+        tab = BUNDLES / 'Example.tab'
+        panel = tab / 'example.panel'
+        layouts = {
+            panel: [
+                'Model Summary.pushbutton', 'Model Checks.pushbutton',
+                'Run Dynamo Graph.pushbutton', 'Review Mode.combobox',
+                'Show Details.checkbox', 'Review Tools.stack',
+                'Add-in Commands.splitpushbutton', 'Panel Settings.panelbutton',
+            ],
+            panel / 'Review Tools.stack': [
+                'Review Toggle.smartbutton', 'References.pulldown',
+                'Reports.splitbutton',
+            ],
+            panel / 'Review Tools.stack' / 'References.pulldown': [
+                'Open pyRevit Guide.urlbutton', 'Place Lumber Family.content',
+            ],
+            panel / 'Review Tools.stack' / 'Reports.splitbutton': [
+                'Wall Report.pushbutton', 'Sheet Report.pushbutton',
+            ],
+            panel / 'Add-in Commands.splitpushbutton': [
+                'Run Bundled Command.invokebutton', 'Run Loaded Command.linkbutton',
+            ],
+        }
+        visible_types = {tab.suffix, panel.suffix}
+        for container, expected in layouts.items():
+            with self.subTest(container=container):
+                children = {path.name for path in container.iterdir() if path.is_dir()}
+                if container == panel:
+                    children -= {'_Legacy', 'Find Review Tools.nobutton'}
+                self.assertEqual(children, set(expected))
+                self.assertEqual(self.read_layout(container),
+                                 [Path(name).stem for name in expected])
+                for name in expected:
+                    for filename in BUNDLE_FILES:
+                        self.assertTrue((container / name / filename).is_file(),
+                                        '{} is missing {}'.format(container / name, filename))
+                    visible_types.add(Path(name).suffix)
+
+        search_command = panel / 'Find Review Tools.nobutton'
+        for filename in (*BUNDLE_FILES, 'script.py'):
+            self.assertTrue((search_command / filename).is_file())
+        self.assertTrue((panel / 'Model Checks.pushbutton' / 'config.py').is_file())
+        self.assertTrue((panel / 'Run Dynamo Graph.pushbutton' / 'script.dyn').is_file())
+        self.assertTrue((panel / '_Legacy').is_dir())
+        self.assertEqual(visible_types | {'.nobutton'}, BASELINE_TYPES | VERSIONED_TYPES)
 
     def test_all_snippet_topics_are_indexed(self):
         snippets = BUNDLES / '_Snippets'

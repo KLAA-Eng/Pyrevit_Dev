@@ -1,0 +1,27 @@
+# Title shown on the Revit ribbon.
+title: "Review Toggle"
+
+# Author attribution for the ribbon tooltip.
+author: Example Tools
+
+# Tooltip version and date match the current SPEC history entry.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Switch a ribbon-only demonstration state on or off.
+  Green shows on and orange shows off.
+  _____________________________________________________________________
+  How-to:
+
+  1. Click Review Toggle to switch on the demonstration state.
+  2. Click again to switch it off.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a ribbon toggle with on and off state icons.
+
+# The example runs without an active Revit document.
+context: zero-doc

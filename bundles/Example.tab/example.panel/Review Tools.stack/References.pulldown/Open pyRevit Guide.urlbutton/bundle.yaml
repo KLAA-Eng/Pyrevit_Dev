@@ -1,0 +1,25 @@
+# Title shown on the Revit ribbon.
+title: "Open pyRevit Guide"
+
+# Author attribution for the ribbon tooltip.
+author: Example Tools
+
+# Tooltip version and date match the current SPEC history entry.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Open the pyRevit 7.0 extension reference in the default browser.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open References and choose Open pyRevit Guide.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a link to the pyRevit 7.0 extension reference.
+
+# Absolute URL opened by pyRevit on click.
+hyperlink: "https://docs.pyrevitlabs.io/7.0/extensions/"

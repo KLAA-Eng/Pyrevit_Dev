@@ -1,0 +1,31 @@
+# Keep the ribbon or Search title in sync with script.py.
+title: "Model Summary"
+
+# Tooltip describes the command and its current tool version.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Show the current project title, level count, and optional active view in pyRevit output.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open a Revit project.
+  2. Click Model Summary.
+  3. Review the summary in pyRevit output.
+
+  Use Panel Settings to change whether the active view is included.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a read-only project and level summary.
+
+# Author appears in the command tooltip.
+author: Example Tools
+
+# F1 uses the bundled help.html.
+
+# doc-project requires an open Revit project.
+context: doc-project

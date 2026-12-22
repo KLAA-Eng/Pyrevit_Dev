@@ -1,3 +1,6 @@
+# title sets the ribbon caption. The folder stem is the default caption.
 title: Example
+
+# layout orders immediate .panel children by their exact folder stems.
 layout:
   - example

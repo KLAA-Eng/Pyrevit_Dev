@@ -1,0 +1,29 @@
+# Title shown in the split-push button menu.
+title: Run Loaded Command
+author: Example Tools
+
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Run the read-only example command from an assembly Revit loaded from disk.
+  _____________________________________________________________________
+  How-to:
+
+  1. Run the registered Training Report sample from Revit's External Tools.
+  2. Reload pyRevit in the same session to bind the link.
+  3. Open the Add-in Commands menu and choose Run Loaded Command.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a link to the loaded Revit 2024 training command.
+
+# Resolve the loaded assembly by simple name.
+assembly: TrainingCommands.dll
+command_class: Example.TrainingReport
+
+# The sample assembly was built against the Revit 2024 API.
+min_revit_version: 2024
+max_revit_version: 2024
