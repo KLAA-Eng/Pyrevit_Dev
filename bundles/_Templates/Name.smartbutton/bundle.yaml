@@ -1,0 +1,12 @@
+title: Name
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  The display title is initialized when the ribbon loads, including sessions without an open project. Clicking the button prints a line in the pyRevit output window.
+  How-to:
+  Click the ribbon button to print the starter message.
+  Last update:
+  - [12.21.2026] v0.0 - Added the training bundle.

@@ -10,9 +10,10 @@
   YAML title and tooltip version to the script, keep the bundle author and
   icons credited, and replace the SPEC identity, behavior, and evidence with
   the copied command's contract.
-- Use only the prerequisites the action needs. Add a sibling `config.py`
-  only for a defined Shift-click action. Document its scope, dependencies,
-  and what cancellation preserves in the copied command's SPEC.
+- Use only the prerequisites the action needs. Keep, adapt, or remove the
+  optional [config.py](config.py) in the copy. Keep preference access scoped
+  to that command and save only after an explicit choice. Update the tooltip
+  and copied SPEC to match its Shift-click behavior.
 - Run the focused training and tool metadata checks from the [checklist](../../../docs/plans/pyrevit-bundle-training-tasks.md#task-4),
   parse the Python with the target IronPython engine, and record live Revit
   evidence separately.

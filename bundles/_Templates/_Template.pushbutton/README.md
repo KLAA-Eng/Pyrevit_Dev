@@ -19,9 +19,11 @@ The baseline is pyRevit 7.0 with IronPython.
    and click it. Confirm the inherited action before replacing it with your
    own command behavior.
 
-If your copied button needs settings or an alternate action, add `config.py`
-beside `script.py`. pyRevit uses `config.py` on Shift-click when present and
-falls back to `script.py` otherwise. Describe the copied button's Shift-click
-behavior in its tooltip and SPEC. [pyRevit click modes](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/click-modes/#shift-click-config-or-alternative-mode)
+Shift-click to open the optional [configuration script](config.py). It shows
+the current value of a sample note preference and lets you set it with Yes or
+No. Cancel or closing the dialog preserves the value. The normal action
+still prints the same starter message. Remove `config.py` from a copy that
+only needs the normal action. pyRevit then falls back to `script.py` on
+Shift-click. [pyRevit click modes](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/click-modes/#shift-click-config-or-alternative-mode)
 
 See the [technical contract](SPEC.md) and [starter catalog](../README.md).

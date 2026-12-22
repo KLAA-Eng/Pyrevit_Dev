@@ -6,7 +6,7 @@ def main():
     if doc is None or doc.IsFamilyDocument or doc.IsReadOnly:
         print("Open a writable disposable project.")
         return
-    if not forms.alert("Create a three-foot training model line at the project origin?",
+    if not forms.alert("Create a three-foot training model line at the internal origin?",
                        title="Training model line", ok=False, yes=True, no=True):
         return
 

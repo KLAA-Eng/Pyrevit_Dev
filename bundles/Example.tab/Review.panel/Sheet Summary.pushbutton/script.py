@@ -2,7 +2,7 @@
 __title__ = "Sheet Summary"
 __version__ = "v0.0"
 
-from pyrevit import DB, revit
+from pyrevit import DB, revit, script
 
 
 def main():
@@ -24,6 +24,8 @@ def main():
 
     print("Model sheets: {0}".format(len(model_sheets)))
     print("Placeholder sheets: {0}".format(placeholder_count))
+    if not script.get_config().get_option("include_sheet_list", True):
+        return
     if not model_sheets:
         print("No model sheets to list.")
         return

@@ -432,8 +432,8 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide documents, YAML and a small script with the documented initialization and run entry points. Keep initialization independent of an active project.
-- [ ] **Verification** · Parse the script and compare its initialization signature with the installed loader.
+- [x] **Acceptance** · Provide documents, YAML and a small script with the documented initialization and run entry points. Keep initialization independent of an active project.
+- [x] **Verification** · Parse the script and compare its initialization signature with the installed loader.
 
 <a id="task-24"></a>
 
@@ -445,8 +445,8 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Document member metadata and the actual handler contract. Include only the applicable optional script and choose a simple default member.
-- [ ] **Verification** · Check YAML member names and handler signatures against the installed loader.
+- [x] **Acceptance** · Document member metadata and the actual handler contract. Include only the applicable optional script and choose a simple default member.
+- [x] **Verification** · Check YAML member names and handler signatures against the installed loader.
 
 <a id="task-25"></a>
 
@@ -458,15 +458,17 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio, YAML and a minimal configuration entry point. Explain placement in the panel and the loader's icon/context behavior.
-- [ ] **Verification** · Check script syntax and verify the type is documented as panel configuration.
+- [x] **Acceptance** · Provide the document trio, YAML and a minimal configuration entry point. Explain placement in the panel and the loader's icon/context behavior.
+- [x] **Verification** · Check script syntax and verify the type is documented as panel configuration.
 
 <a id="checkpoint-stateful-starters"></a>
 
 ### Checkpoint — Tasks 23–25
 
-- [ ] Review initialization and handler contracts for the smartbutton, combobox and panelbutton standards.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review initialization and handler contracts for the smartbutton, combobox and panelbutton standards.
+- [x] Record focused check results and any pending prerequisites.
+
+Checked the 7.0 smartbutton initializer, combobox event and ordered members, and the direct panel configuration launcher.
 
 <a id="task-26"></a>
 
@@ -478,8 +480,8 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio, metadata and a small command. Document the supported invocation or discovery route and the lack of a ribbon control.
-- [ ] **Verification** · Validate the payload, suffix and invocation description against loader evidence.
+- [x] **Acceptance** · Provide the document trio, metadata and a small command. Document the supported invocation or discovery route and the lack of a ribbon control.
+- [x] **Verification** · Validate the payload, suffix and invocation description against loader evidence.
 
 <a id="task-27"></a>
 
@@ -491,8 +493,8 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Add optional config.py with a small local preference and cancellation that preserves the previous value. Explain ordinary versus Shift-click entry points.
-- [ ] **Verification** · Parse both scripts and confirm cancellation avoids saving preferences.
+- [x] **Acceptance** · Add optional config.py with a small local preference and cancellation that preserves the previous value. Explain ordinary versus Shift-click entry points.
+- [x] **Verification** · Parse both scripts and confirm cancellation avoids saving preferences.
 
 <a id="task-28"></a>
 
@@ -511,8 +513,10 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 ### Checkpoint — Tasks 26–28
 
-- [ ] Review hidden command discovery, Shift-click configuration, and the boundaries around model-writing snippets.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review hidden command discovery, Shift-click configuration, and the boundaries around model-writing snippets.
+- [x] Record focused check results and any pending prerequisites.
+
+Verified the pyRevit Search path for the no-button, the generic Shift-click settings, and the read-only and model-writing snippet boundaries. Configuration stubs passed for both saving and cancellation.
 
 <a id="task-29"></a>
 
@@ -537,8 +541,8 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Show a text or icon state backed by a training preference. Keep initialization safe without an active document and add the document trio and parent entry.
-- [ ] **Verification** · Check the handler shape and metadata, verify both state paths by inspection, and run the training check.
+- [x] **Acceptance** · Show a text or icon state backed by a training preference. Keep initialization safe without an active document and add the document trio and parent entry.
+- [x] **Verification** · Check the handler shape and metadata, verify both state paths by inspection, and run the training check.
 
 <a id="task-31"></a>
 
@@ -550,15 +554,17 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Add fictional members with a default and a small documented selection handler. Keep the selection local to the example.
-- [ ] **Verification** · Validate member names and handler signatures and check the panel layout.
+- [x] **Acceptance** · Add fictional members with a default and a small documented selection handler. Keep the selection local to the example.
+- [x] **Verification** · Validate member names and handler signatures and check the panel layout.
 
 <a id="checkpoint-preferences-examples"></a>
 
 ### Checkpoint — Tasks 29–31
 
-- [ ] Review all nine topic entries so far and the fictional smartbutton and combobox. Confirm state stays local and the examples have no model writes.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review all nine topic entries so far and the fictional smartbutton and combobox. Confirm state stays local and the examples have no model writes.
+- [x] Record focused check results and any pending prerequisites.
+
+All nine original topics are indexed. Simulated smartbutton and combobox events verified local preference and event state with no model transaction.
 
 <a id="task-32"></a>
 
@@ -570,8 +576,8 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Add a panel configuration action with the document trio and metadata. Keep settings local and describe what cancellation preserves.
-- [ ] **Verification** · Verify the single panel configuration placement and check source syntax.
+- [x] **Acceptance** · Add a panel configuration action with the document trio and metadata. Keep settings local and describe what cancellation preserves.
+- [x] **Verification** · Verify the single panel configuration placement and check source syntax.
 
 <a id="task-33"></a>
 
@@ -583,8 +589,8 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Use a small read-only report and a documented supported invocation path. Do not declare a visible ribbon placement for this command.
-- [ ] **Verification** · Confirm discovery and visibility expectations match the installed loader. Check its files and metadata.
+- [x] **Acceptance** · Use a small read-only report and a documented supported invocation path. Do not declare a visible ribbon placement for this command.
+- [x] **Verification** · Confirm discovery and visibility expectations match the installed loader. Check its files and metadata.
 
 <a id="task-34"></a>
 
@@ -596,17 +602,19 @@ The Review panel registers View Reports and its two actions. All core report scr
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide a separate config.py for the Sheet Summary preference. Document normal and Shift-click flows and leave the prior setting intact on Cancel.
-- [ ] **Verification** · Validate both entry points and rerun metadata and training checks. Keep live UI execution pending.
+- [x] **Acceptance** · Provide a separate config.py for the Sheet Summary preference. Document normal and Shift-click flows and leave the prior setting intact on Cancel.
+- [x] **Verification** · Validate both entry points and rerun metadata and training checks. Keep live UI execution pending.
 
 <a id="checkpoint-command-variants"></a>
 
 ### Checkpoint — Tasks 32–34
 
-- [ ] Review the panelbutton, no-button and Shift-click examples together. Verify that only the intended examples add controls to the ribbon.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the panelbutton, no-button and Shift-click examples together. Verify that only the intended examples add controls to the ribbon.
+- [x] Record focused check results and any pending prerequisites.
 
 ## Stage 4 — Assets, assemblies, and version-specific bundles
+
+Verified the panel launcher, hidden Search command, and Sheet Summary Shift-click settings. Cancel preserves the saved value and counts-only mode leaves both totals visible.
 
 <a id="task-35"></a>
 

@@ -1,0 +1,12 @@
+title: Review Settings
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  The Review panel's configuration arrow opens a question about the training hints preference. Yes enables it, No disables it, and Cancel keeps the prior local choice.
+  How-to:
+  -> Use the small configuration arrow at the corner of the Review panel.
+  Last update:
+  - [12.21.2026] v0.0 - Added the training bundle.

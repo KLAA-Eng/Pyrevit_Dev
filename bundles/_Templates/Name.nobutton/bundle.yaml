@@ -1,0 +1,12 @@
+title: Name
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  The command is discovered by pyRevit Search and creates no ribbon control. Run the result to see a short message in the pyRevit output window.
+  How-to:
+  Open pyRevit Search and search for the copied command title.
+  Last update:
+  - [12.21.2026] v0.0 - Added the training bundle.

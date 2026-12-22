@@ -7,7 +7,7 @@
 | Bundle path | `bundles/_Templates/_Template.pushbutton` |
 | Tool ID | `replace-with-stable-command-id` |
 | Path aliases | `bundles/_Templates/_Template.pushbutton`, formerly `KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton` |
-| Version inputs | `bundle.yaml`, `script.py` |
+| Version inputs | `bundle.yaml`, `script.py`, `config.py` |
 | Maturity | Starter for an unreleased prototype |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased training starter derived from the KL&A DevSandbox template credited to Erik Frits and KL&A |
@@ -28,7 +28,7 @@ new command. See the [copy workflow](README.md).
 | `script.py` | Python entry point. Emits one line and returns. The script has no imports and requires no active model or selection. |
 | `bundle.yaml` | Button title, author, and versioned tooltip. The title and tooltip version match `__title__` and `__version__`. |
 | `icon.png`, `icon.dark.png` | Existing light- and dark-theme icons. |
-| `config.py` | Optional sibling entry point for a copied button. Shift-click runs it if supplied and otherwise runs `script.py`. |
+| `config.py` | Optional Shift-click entry point. It shows the command-local `include_note` preference and writes it after an explicit Yes or No. Removing this file makes Shift-click fall back to `script.py`. |
 | `README.md`, `AGENTS.md`, `SPEC.md` | Copy instructions, agent guidance, and technical contract. |
 
 The loader discovers named `.pushbutton` bundles in panels, compatible stacks,
@@ -41,6 +41,10 @@ layout when applicable. [pyRevit 7.0 bundle files](https://docs.pyrevitlabs.io/7
 
 The sample's effect is limited to one message in the pyRevit output window.
 It exits immediately after printing and requires no cancellation or rollback.
+The Shift-click path calls `script.get_config()` for this command's preference
+section. It reads the saved choice, defaulting to disabled. Revit's task dialog
+returns Yes or No before the sample updates the preference and saves the user
+configuration. Cancel or closing the dialog leaves the prior value intact.
 The baseline is installed pyRevit 7.0.0.26278. The script uses syntax common
 to the installed IronPython engines. Model or settings operations, prerequisites,
 and failure paths belong to the command that replaces this sample.

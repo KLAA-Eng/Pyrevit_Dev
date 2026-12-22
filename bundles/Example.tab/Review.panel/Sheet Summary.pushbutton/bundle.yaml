@@ -10,5 +10,6 @@ tooltip: |
   How-to:
   -> Open a Revit project and click Sheet Summary.
   -> Read the counts and sheet list in the pyRevit output window.
+  -> Shift-click to choose whether the report includes the sheet list.
   Last update:
   - [12.21.2026] v0.0 - Added the read-only Drawing Review Lab example.

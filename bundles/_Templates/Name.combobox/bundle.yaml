@@ -1,0 +1,17 @@
+title: Name
+author: KL&A
+members:
+  - id: standard
+    text: Standard
+  - id: alternate
+    text: Alternate
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  Standard is the initial selection because it is the first member added. Selection is local to this control until pyRevit reloads.
+  How-to:
+  Choose Standard or Alternate from the dropdown.
+  Last update:
+  - [12.21.2026] v0.0 - Added the training bundle.

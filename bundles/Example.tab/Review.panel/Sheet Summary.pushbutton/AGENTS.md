@@ -11,3 +11,5 @@
 - Keep [bundle metadata](bundle.yaml) and [script metadata](script.py) aligned.
   Verify the output for a mixed project, an empty project, a family, and no
   document. Record host verification separately from syntax and stub checks.
+- Keep the Shift-click preference in this command's own configuration section.
+  Save only on an explicit Yes or No and verify Cancel preserves the prior value.

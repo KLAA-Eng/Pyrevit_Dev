@@ -1,0 +1,12 @@
+title: Name
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  The panel configuration arrow opens a question about a sample preference. Yes or No saves the selected value to the local user profile. Cancel or closing the dialog preserves the previous value.
+  How-to:
+  Use the panel configuration arrow and choose Yes, No, or Cancel.
+  Last update:
+  - [12.21.2026] v0.0 - Added the training bundle.

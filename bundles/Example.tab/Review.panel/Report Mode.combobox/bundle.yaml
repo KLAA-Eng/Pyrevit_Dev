@@ -1,0 +1,17 @@
+title: Report Mode
+author: KL&A
+members:
+  - id: brief
+    text: Brief
+  - id: detailed
+    text: Detailed
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  Report Mode starts on Brief. Choose Detailed to exercise the selection handler. This is a ribbon event example. Its selection stays local to the control for the current session.
+  How-to:
+  -> Use the Report Mode dropdown.
+  Last update:
+  - [12.21.2026] v0.0 - Added the training bundle.
