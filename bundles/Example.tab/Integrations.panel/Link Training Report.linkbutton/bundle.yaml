@@ -1,0 +1,19 @@
+title: Link Training Report
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+
+  Link to the read-only companion report from an already-loaded Revit add-in.
+
+  How-to:
+
+  Have the companion assembly loaded when pyRevit builds the ribbon, then open the report.
+
+  Last update:
+  - [12.21.2026] v0.0 - Initial Drawing Review Lab command.
+assembly: TrainingCommands.dll
+command_class: DrawingReviewLab.ReportTrainingContext
+min_revit_version: 2026

@@ -1,0 +1,13 @@
+title: Name
+author: KL&A
+checked: false
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+  This starter needs pyRevit 7.2.0 or later. It starts unchecked and changes its label when toggled. Its state is local to the current ribbon session.
+  How-to:
+  Toggle the checkbox to change its label.
+  Last update:
+  - [12.21.2026] v0.0 - Added the training bundle.

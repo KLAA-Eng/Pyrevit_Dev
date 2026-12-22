@@ -1,0 +1,17 @@
+title: Name
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+
+  Place a Revit family.
+
+  How-to:
+
+  Supply an original, compatible Revit family and click the bundle in an active project to start placement.
+
+  Last update:
+  - [12.21.2026] v0.0 - Initial training bundle.
+content: Sample Family.rfa

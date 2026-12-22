@@ -1,0 +1,18 @@
+title: Name
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+
+  Invoke a command from a bundle assembly.
+
+  How-to:
+
+  Build the companion command DLL and place it in the bundle's lib folder before invoking it.
+
+  Last update:
+  - [12.21.2026] v0.0 - Initial training bundle.
+assembly: TrainingCommands.dll
+command_class: Example.TrainingReport

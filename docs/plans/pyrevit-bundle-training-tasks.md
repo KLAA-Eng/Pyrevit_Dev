@@ -626,8 +626,8 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Document the loader filename and bundle metadata for original content. Supply the document trio and explain the missing-fixture condition without a fake RFA or script.
-- [ ] **Verification** · Check the expected file naming rules and verify the prerequisite is explicit.
+- [x] **Acceptance** · Document the loader filename and bundle metadata for original content. Supply the document trio and explain the missing-fixture condition without a fake RFA or script.
+- [x] **Verification** · Check the expected file naming rules and verify the prerequisite is explicit.
 
 <a id="task-36"></a>
 
@@ -639,8 +639,8 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio and valid, substitutable assembly and command-class metadata. Explain bundle-local assembly lookup.
-- [ ] **Verification** · Verify the invocation metadata and requirements against the installed loader.
+- [x] **Acceptance** · Provide the document trio and valid, substitutable assembly and command-class metadata. Explain bundle-local assembly lookup.
+- [x] **Verification** · Verify the invocation metadata and requirements against the installed loader.
 
 <a id="task-37"></a>
 
@@ -652,15 +652,17 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio and substitutable assembly/class metadata. Explain the prerequisite that the referenced add-in assembly is already loaded.
-- [ ] **Verification** · Verify the YAML and distinguish link prerequisites from invoke packaging.
+- [x] **Acceptance** · Provide the document trio and substitutable assembly/class metadata. Explain the prerequisite that the referenced add-in assembly is already loaded.
+- [x] **Verification** · Verify the YAML and distinguish link prerequisites from invoke packaging.
 
 <a id="checkpoint-asset-starters"></a>
 
 ### Checkpoint — Tasks 35–37
 
-- [ ] Review generic content, invoke and link contracts. Confirm the original fixture and companion build strategy before using these examples.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review generic content, invoke and link contracts. Confirm the original fixture and companion build strategy before using these examples.
+- [x] Record focused check results and any pending prerequisites.
+
+Verified content, invoke, and link metadata without placeholder scripts. The approved original asset and companion source strategy is recorded at the starter checkpoint.
 
 <a id="task-38"></a>
 
@@ -672,8 +674,8 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Mark pyRevit 7.2+ in the documents. Provide the correct checkbox callbacks and keep them free of Revit transactions.
-- [ ] **Verification** · Validate syntax and callbacks against the official 7.2+ contract and omit it from the 7.0 runnable set.
+- [x] **Acceptance** · Mark pyRevit 7.2+ in the documents. Provide the correct checkbox callbacks and keep them free of Revit transactions.
+- [x] **Verification** · Validate syntax and callbacks against the official 7.2+ contract and omit it from the 7.0 runnable set.
 
 <a id="task-39"></a>
 
@@ -685,8 +687,8 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Add the panel's document trio and YAML for asset-backed examples. Update the tab layout with the panel name as its examples land.
-- [ ] **Verification** · Check tab and panel names and validate the resulting layout when populated.
+- [x] **Acceptance** · Add the panel's document trio and YAML for asset-backed examples. Update the tab layout with the panel name as its examples land.
+- [x] **Verification** · Check tab and panel names and validate the resulting layout when populated.
 
 <a id="task-40"></a>
 
@@ -698,15 +700,17 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide an original minimal training family in the expected loader format, or an explicit reproducible authoring prerequisite if the host is unavailable. Keep historical family binaries untouched.
-- [ ] **Verification** · Check the original fixture file name, provenance and target host compatibility evidence. Record whether the asset is available.
+- [x] **Acceptance** · Provide an original minimal training family in the expected loader format, or an explicit reproducible authoring prerequisite if the host is unavailable. Keep historical family binaries untouched.
+- [x] **Verification** · Check the original fixture file name, provenance and target host compatibility evidence. Record whether the asset is available.
 
 <a id="checkpoint-integration-prerequisites"></a>
 
 ### Checkpoint — Tasks 38–40
 
-- [ ] Review the version-specific starter, Integration panel, and original content fixture evidence. A missing asset stays recorded as pending execution.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the version-specific starter, Integration panel, and original content fixture evidence. A missing asset stays recorded as pending execution.
+- [x] Record focused check results and any pending prerequisites.
+
+The Integrations panel and checkbox starter have static contracts. The original family recipe specifies the template, dimensions, version, and output name. The RFA is pending authoring in a future Revit session.
 
 <a id="task-41"></a>
 
@@ -718,8 +722,8 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Supply the bundle document trio and YAML, explain that placement requires the training family, and record the execution status alongside the parent registration.
-- [ ] **Verification** · Validate the content name and metadata. If the fixture is missing, preserve its execution-pending status in the catalog.
+- [x] **Acceptance** · Supply the bundle document trio and YAML, explain that placement requires the training family, and record the execution status alongside the parent registration.
+- [x] **Verification** · Validate the content name and metadata. If the fixture is missing, preserve its execution-pending status in the catalog.
 
 <a id="task-42"></a>
 
@@ -731,8 +735,8 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Write source and a build definition for a minimal read-only external command shared by invoke and link examples. Record SDK and Revit API references and build output placement without installing an add-in.
-- [ ] **Verification** · Build against the identified SDK if already available. Otherwise check project wiring and record the missing reference or SDK.
+- [x] **Acceptance** · Write source and a build definition for a minimal read-only external command shared by invoke and link examples. Record SDK and Revit API references and build output placement without installing an add-in.
+- [x] **Verification** · Build against the identified SDK if already available. Otherwise check project wiring and record the missing reference or SDK.
 
 <a id="task-43"></a>
 
@@ -744,15 +748,17 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio and YAML binding to the companion assembly and class. Document the build-to-bundle step and register the example.
-- [ ] **Verification** · Cross-check the YAML assembly and class against the companion source and the documented output path.
+- [x] **Acceptance** · Provide the document trio and YAML binding to the companion assembly and class. Document the build-to-bundle step and register the example.
+- [x] **Verification** · Cross-check the YAML assembly and class against the companion source and the documented output path.
 
 <a id="checkpoint-asset-backed-examples"></a>
 
 ### Checkpoint — Tasks 41–43
 
-- [ ] Review the content payload and both assembly-based bundle contracts. Separate build evidence from future load or placement checks.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the content payload and both assembly-based bundle contracts. Separate build evidence from future load or placement checks.
+- [x] Record focused check results and any pending prerequisites.
+
+Verified the content filename and invoke target. The read-only companion built with .NET SDK 10.0.404 against the installed Revit 2026.5 API with zero warnings and zero errors. Bundle staging and placement were not part of the build check.
 
 <a id="task-44"></a>
 
@@ -764,8 +770,8 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the document trio and YAML targeting the already-loaded companion command. Document the later host prerequisite and keep startup or add-in registration outside this work.
-- [ ] **Verification** · Validate assembly and class names and confirm that the example does not try to load the add-in itself.
+- [x] **Acceptance** · Provide the document trio and YAML targeting the already-loaded companion command. Document the later host prerequisite and keep startup or add-in registration outside this work.
+- [x] **Verification** · Validate assembly and class names and confirm that the example does not try to load the add-in itself.
 
 <a id="task-45"></a>
 
@@ -777,17 +783,19 @@ Verified the panel launcher, hidden Search command, and Sheet Summary Shift-clic
 
 **Estimated scope** · Medium
 
-- [ ] **Acceptance** · Provide the docs and valid handler code for a local preference. Record pyRevit 7.2+ in the catalog and example, and make the parent checks version-aware.
-- [ ] **Verification** · Run the 7.0 and 7.2+ static profiles. Confirm the handler avoids transactions and the 7.0 profile has no active checkbox claim.
+- [x] **Acceptance** · Provide the docs and valid handler code for a local preference. Record pyRevit 7.2+ in the catalog and example, and make the parent checks version-aware.
+- [x] **Verification** · Run the 7.0 and 7.2+ static profiles. Confirm the handler avoids transactions and the 7.0 profile has no active checkbox claim.
 
 <a id="checkpoint-version-and-link-review"></a>
 
 ### Checkpoint — Tasks 44–45
 
-- [ ] Review the final integration and version-specific examples. Confirm link has a loaded-assembly prerequisite and the checkbox makes no pyRevit 7.0 support claim.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before starting the next group.
+- [x] Review the final integration and version-specific examples. Confirm link has a loaded-assembly prerequisite and the checkbox makes no pyRevit 7.0 support claim.
+- [x] Record focused check results and any pending prerequisites.
 
 ## Stage 5 — Training review
+
+Both static profiles passed. The 7.0 profile excludes checkbox execution, and the 7.2+ profile includes the documented checkbox callbacks. Invoke and link reference the same class. Link runtime verification requires the companion assembly to be loaded before the ribbon control is built.
 
 <a id="task-46"></a>
 

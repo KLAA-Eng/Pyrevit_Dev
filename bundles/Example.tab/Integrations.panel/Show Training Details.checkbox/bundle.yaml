@@ -1,0 +1,17 @@
+title: Show Training Details
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+
+  Save a local training preference in pyRevit 7.2.0 or later.
+
+  How-to:
+
+  Toggle the checkbox to save its setting for the next ribbon load.
+
+  Last update:
+  - [12.21.2026] v0.0 - Initial Drawing Review Lab command.
+checked: false

@@ -1,0 +1,18 @@
+title: Place Training Marker
+author: KL&A
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  Description:
+
+  Place the original training marker in a disposable Revit project.
+
+  How-to:
+
+  Supply the training family, open a suitable project view, and click to place the marker.
+
+  Last update:
+  - [12.21.2026] v0.0 - Initial Drawing Review Lab command.
+content: Training Marker.rfa
+min_revit_version: 2026

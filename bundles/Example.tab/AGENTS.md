@@ -7,9 +7,10 @@
 - Keep the tab path `Example.tab` and the YAML title `Drawing Review Lab`.
   Add complete named `.panel` folders directly under this tab. Use the exact
   panel stem as the entry in [bundle.yaml](bundle.yaml).
-- The tab registers [Review.panel](Review.panel/AGENTS.md). That panel owns
-  the `Sheet Summary` entry. Update the human index when a target exists so
-  each new local link resolves.
+- Follow [Review.panel](Review.panel/AGENTS.md) for reports and preferences
+  or [Integrations.panel](Integrations.panel/AGENTS.md) for asset prerequisites.
+  Start at the child bundle's `AGENTS.md`, then read its `SPEC.md` and the
+  applicable YAML, script, or asset instructions.
 - Preserve the legacy `.panel` tree and its assets until their disposition is
   documented. Keep legacy paths out of the teaching layout. The layout controls
   order and does not filter unlisted children on the 7.0 C# loader.
