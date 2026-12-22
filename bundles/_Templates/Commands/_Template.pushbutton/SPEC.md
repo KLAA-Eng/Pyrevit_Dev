@@ -14,30 +14,53 @@
 | Maintainer | KL&A |
 | Revit versions live-tested | Pending |
 
-## Workflow and files
+## Behavior and scope
 
-| File | What it does |
+- **Availability** — `context: selection` requires an active Revit document
+  and at least one selected element.
+- **Normal click** — `script.py` reads the active document and prints
+  `⌨️ALT+CLICK to open Source-Code Location.` in the pyRevit output window.
+  Model access is read-only.
+- **Alt-click** — pyRevit opens the script location in File Explorer.
+
+The door-review workflow in the tooltip and help is fictional sample content.
+
+## Bundle contract
+
+The canonical bundle is stored outside the extension ribbon tree. Validate
+it in Revit using a named copy in an eligible panel, stack, or command group.
+
+| Component | Contract |
 | --- | --- |
-| [script.py](script.py) | Reads the active document and prints the Alt-click source-folder shortcut. |
-| [bundle.yaml](bundle.yaml) | Declares the title, authors, tooltip, version range, and availability. `context: selection` requires at least one selected element. The title and tooltip version match the script metadata. |
-| [help.html](help.html) | Local example help page with the fictional door-review workflow and the actions available in the starter. The bundle has a separate example `help_url`. |
-| `icon.png` | Light ribbon icon and fallback when the dark variant is absent. |
-| `icon.dark.png` | Dark ribbon icon. See [ribbon icons](README.md#ribbon-icons). |
-| [README.md](README.md), [AGENTS.md](AGENTS.md) | Copy workflow and implementation guidance. |
+| [script.py](script.py) and [bundle.yaml](bundle.yaml) | The script title matches the YAML title, and the script version matches the tooltip and tool version below. |
+| Revit version bounds | The YAML declares a load range of Revit 2024 through 2027. |
+| [help.html](help.html) | F1 uses the bundled page by default. The example `help_url` is commented out. An active `help_url` takes precedence. |
+| `icon.png` and `icon.dark.png` | pyRevit uses the matching ribbon theme asset, with `icon.png` as the fallback when the dark icon is absent. |
 
-The canonical bundle lives outside the UI extension tree. To run a copy in
-Revit, place it under an eligible panel, stack, or command group and use a
-discoverable folder stem. The sample metadata declares Revit 2024 through
-2027. Use an active document and select an element to run the copy.
-Clicking the button prints the source-folder shortcut.
-[pyRevit 7.0 bundle files](https://docs.pyrevitlabs.io/7.0/extensions/#bundle-files)
+See the [human-facing README](README.md) for the bundle overview and
+[AGENTS.md](AGENTS.md) for implementation guidance.
 
 ## Validation
 
-Use the bundle training and tool metadata checks for the canonical template.
-Compile Python entry points using the target IronPython engine. For a copied
-command, record the exact Revit version and results of testing ribbon
-availability, normal click, and any implemented model workflow.
+### Automated checks
+
+- Run `python -m unittest discover -s tests -p tool_metadata_test.py` to verify
+  the matching metadata, SPEC history entries, and default starter entry point.
+- Run `python -m unittest discover -s tests -p bundle_training_test.py` to verify
+  the starter catalog and reference layout.
+- Compile `script.py` with the target IronPython engine.
+
+### Live Revit checks
+
+| Scenario | Expected result |
+| --- | --- |
+| Active project with selection cleared | The ribbon button is disabled. |
+| At least one element selected | The ribbon button is enabled. A normal click prints the Alt-click reminder in pyRevit output. |
+| Alt-click the enabled button | File Explorer opens at the script location. |
+| Hover over the button and press F1 | The bundled `help.html` opens with the default metadata. |
+
+Record the Revit and pyRevit versions with live results. See the
+[default template README](README.md#revit-behavior) for a user-facing description of these actions.
 
 ## Tool version history
 
@@ -45,7 +68,6 @@ availability, normal click, and any implemented model workflow.
 | --- | --- | --- | --- | --- |
 | `v2.3` | Unreleased | 10.02.2026 | Adopted the example title, metadata, and help content for the canonical template. | `25bf5e0` records the template example and bundled help. |
 
-The tooltip shows three fictional updates as a formatting example. This
-table records the template’s Git evidence. When copying the starter, use
-the new command's identity, version inputs, and delivery history.
-[Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)
+The tooltip uses three fictional updates to illustrate formatting. Use the
+copied command’s identity, version inputs, and Git-backed delivery history
+when creating its SPEC. [Repository tool versioning](../../../../docs.ai/TOOL_VERSIONING.md)

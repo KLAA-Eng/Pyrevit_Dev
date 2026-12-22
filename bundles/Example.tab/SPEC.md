@@ -7,5 +7,5 @@ without the `.panel` suffix.
 
 The example layout is repository reference material. Validation checks the
 folder and metadata relationship on disk. The
-[tab starter](../_Templates/UI/Name.tab/SPEC.md) describes how to set up a tab
+[tab starter](../_Templates/UI/template.tab/README.md) describes how to set up a tab
 for a pyRevit extension.

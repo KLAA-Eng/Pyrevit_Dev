@@ -1,0 +1,9 @@
+# Displayed name on the Revit ribbon.
+title: Name
+
+# List the panel folder names in display order, without the .panel suffix.
+# For Overview.panel and Reports.panel, use:
+# layout:
+#   - Overview
+#   - Reports
+layout: []

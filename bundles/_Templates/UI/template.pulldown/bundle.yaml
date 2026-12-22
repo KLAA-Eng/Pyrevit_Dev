@@ -1,0 +1,10 @@
+# Label displayed on the Revit ribbon. The folder name is the default.
+# Example: title: Sheet Actions
+title: Name
+
+# List the direct child commands in menu order. Use the exact folder names
+# without their bundle suffixes. Replace these placeholders with your commands.
+# For example, Inspect Sheets.pushbutton uses the entry Inspect Sheets.
+layout:
+  - First Action
+  - Second Action

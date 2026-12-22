@@ -1,0 +1,26 @@
+# Caption displayed on the panel. The folder name is the default.
+# Example: title: Sheet Tools
+title: Name
+
+# Set one background colour or choose colours for the panel, title, and slide-out.
+# Quote each colour because # starts a YAML comment. Use #RRGGBB or #AARRGGBB.
+# Omit background to use Revit's theme colours.
+# background:
+#   panel: '#E8EEF4'
+#   title: '#1B62A5'
+#   slideout: '#D9E3EC'
+
+# Set collapsed to true to start as a compact button that expands on hover.
+# The default is false.
+# collapsed: true
+
+# List the exact child folder names in display order, without bundle suffixes.
+# Use --- for a separator and ">>>" to start the slide-out.
+# layout:
+#   - Renumber
+#   - Exports
+#   - ---
+#   - Tools
+#   - ">>>"
+#   - Settings
+layout: []

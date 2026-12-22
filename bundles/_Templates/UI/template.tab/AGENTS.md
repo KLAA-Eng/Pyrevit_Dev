@@ -2,7 +2,7 @@
 
 - Follow the [repository instructions](../../../../AGENTS.md) and use the
   [technical contract](SPEC.md) when adapting this starter.
-- Keep the `.tab` suffix and replace `Name` with a meaningful, discoverable
+- Keep the `.tab` suffix and replace the `template` stem with a meaningful, discoverable
   stem that begins with neither `.` nor `_`. Put the copied tab directly under
   the UI extension root and update `title` in [bundle.yaml](bundle.yaml).
 - Add named `.panel` children and use their exact stems in `layout`. List all

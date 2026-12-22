@@ -18,12 +18,12 @@ Ribbon containers and command groups.
 
 | Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
 | --- | --- | --- | --- | --- |
-| `.tab` | 7.0 baseline | UI extension root | Panels and their `layout` order | [`_Templates/UI/Name.tab`](UI/Name.tab/README.md) |
-| `.panel` | 7.0 baseline | Tab | Commands or groups and their `layout` order | [`_Templates/UI/Name.panel`](UI/Name.panel/README.md) |
-| `.pulldown` | 7.0 baseline | Panel or stack | Command children, ordered through `layout` | [`_Templates/UI/Name.pulldown`](UI/Name.pulldown/README.md) |
-| `.stack` | 7.0 baseline | Panel | Two or three ribbon items, including supported commands or command groups | [`_Templates/UI/Name.stack`](UI/Name.stack/README.md) |
-| `.splitbutton` | 7.0 baseline | Panel or stack | Ordered commands. The last-used command becomes the primary action | [`_Templates/UI/Name.splitbutton`](UI/Name.splitbutton/README.md) |
-| `.splitpushbutton` | 7.0 baseline | Panel or stack | Ordered commands. The first command stays the primary action | [`_Templates/UI/Name.splitpushbutton`](UI/Name.splitpushbutton/README.md) |
+| `.tab` | 7.0 baseline | UI extension root | Panels and their `layout` order | [`_Templates/UI/template.tab`](UI/template.tab/README.md) |
+| `.panel` | 7.0 baseline | Tab | Commands or groups and their `layout` order | [`_Templates/UI/template.panel`](UI/template.panel/README.md) |
+| `.pulldown` | 7.0 baseline | Panel or stack | Command children, ordered through `layout` | [`_Templates/UI/template.pulldown`](UI/template.pulldown/README.md) |
+| `.stack` | 7.0 baseline | Panel | Two or three ribbon items, including supported commands or command groups | [`_Templates/UI/template.stack`](UI/template.stack/README.md) |
+| `.splitbutton` | 7.0 baseline | Panel or stack | Ordered commands. The last-used command becomes the primary action | [`_Templates/UI/template.splitbutton`](UI/template.splitbutton/README.md) |
+| `.splitpushbutton` | 7.0 baseline | Panel or stack | Ordered commands. The first command stays the primary action | [`_Templates/UI/template.splitpushbutton`](UI/template.splitpushbutton/README.md) |
 
 ### Command bundles
 
@@ -62,8 +62,8 @@ Use a combo box to choose an option and a checkbox to toggle a setting.
 | `AGENTS.md` | What should I change when copying the bundle, and what should I recheck? |
 | `SPEC.md` | Which files, loader entry points, prerequisites, and verification evidence define the contract? |
 
-- [Tab starter](UI/Name.tab/README.md)
-- [Panel starter](UI/Name.panel/README.md)
+- [Tab starter](UI/template.tab/README.md)
+- [Panel starter](UI/template.panel/README.md)
 - [Default pushbutton starter](Commands/_Template.pushbutton/README.md)
 - [Pushbutton starter with Shift-click settings](Commands/config.pushbutton/README.md)
 - [Shared command script format](Commands/_Template.pushbutton/README.md#script-format)
