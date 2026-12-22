@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Bundle path | `bundles/_Templates/Commands/Name.combobox` |
+| Bundle path | `bundles/_Templates/Ribbon Controls/Name.combobox` |
 | Tool ID | `replace-with-stable-command-id` |
-| Path aliases | `bundles/_Templates/Commands/Name.combobox`, `bundles/_Templates/Name.combobox` |
+| Path aliases | `bundles/_Templates/Ribbon Controls/Name.combobox`, `bundles/_Templates/Commands/Name.combobox`, `bundles/_Templates/Name.combobox` |
 | Version inputs | `bundle.yaml`, `script.py` |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased original training starter |

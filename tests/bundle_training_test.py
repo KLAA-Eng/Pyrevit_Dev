@@ -49,7 +49,12 @@ class BundleTrainingTests(unittest.TestCase):
         value = self.read_path_link(cell)
         path = PurePosixPath(value)
         self.assertEqual(path.as_posix(), value)
-        group = 'UI' if bundle_type in UI_TYPES else 'Commands'
+        if bundle_type in UI_TYPES:
+            group = 'UI'
+        elif bundle_type in ('.combobox', '.checkbox'):
+            group = 'Ribbon Controls'
+        else:
+            group = 'Commands'
         self.assertEqual(path.parts[:2], ('_Templates', group))
         self.assertNotIn('..', path.parts)
         self.assertNotIn('\\', value)

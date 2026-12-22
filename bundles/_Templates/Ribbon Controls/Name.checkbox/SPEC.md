@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Bundle path | `bundles/_Templates/Commands/Name.checkbox` |
+| Bundle path | `bundles/_Templates/Ribbon Controls/Name.checkbox` |
 | Tool ID | `replace-with-stable-command-id` |
-| Path aliases | `bundles/_Templates/Commands/Name.checkbox`, `bundles/_Templates/Name.checkbox` |
+| Path aliases | `bundles/_Templates/Ribbon Controls/Name.checkbox`, `bundles/_Templates/Commands/Name.checkbox`, `bundles/_Templates/Name.checkbox` |
 | Version inputs | `bundle.yaml`, `script.py` |
 | Tool version | `v0.0` |
 | Status/origin | Unreleased original training starter |

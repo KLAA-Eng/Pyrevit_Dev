@@ -1,9 +1,9 @@
 # pyRevit bundle starter catalog
 
 Use this catalog to choose a bundle type and find its starter. Paths are
-relative to `bundles/`. The `UI/` and `Commands/` folders organize the
-starter library. Copy a starter into the appropriate position in your
-extension. See the [example tab](../Example.tab/README.md) for a layout reference.
+relative to `bundles/`. The `UI/`, `Commands/`, and `Ribbon Controls/` folders
+organize the starter library. Copy a starter into the appropriate position
+in your extension. See the [example tab](../Example.tab/README.md) for a layout reference.
 
 ## Coverage and payload
 
@@ -27,21 +27,16 @@ Ribbon containers and command groups.
 
 ### Command bundles
 
-Commands and advanced controls. Combo boxes and checkboxes are
-individual ribbon controls, so their starters are stored here.
-
 | Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
 | --- | --- | --- | --- | --- |
 | `.pushbutton` | 7.0 baseline | Panel, stack, or command group | `script.py` or another supported script entry point. Optional matching `config` for Shift-click | [`_Templates/Commands/_Template.pushbutton`](Commands/_Template.pushbutton/README.md) |
 | `.urlbutton` | 7.0 baseline | Panel, stack, or command group | `hyperlink` in YAML | [`_Templates/Commands/Name.urlbutton`](Commands/Name.urlbutton/README.md) |
 | `.smartbutton` | 7.0 baseline | Panel, stack, or command group | Python entry point with `__selfinit__` and a click action | [`_Templates/Commands/Name.smartbutton`](Commands/Name.smartbutton/README.md) |
-| `.combobox` | 7.0 baseline | Panel, directly in the 7.0 C# ribbon builder | `members` in YAML, with optional Python initialization and event handlers | [`_Templates/Commands/Name.combobox`](Commands/Name.combobox/README.md) |
 | `.panelbutton` | 7.0 baseline | Panel, directly | Script entry point for the panel configuration launcher | [`_Templates/Commands/Name.panelbutton`](Commands/Name.panelbutton/README.md) |
 | `.nobutton` | 7.0 baseline | Panel for the training example | Script entry point discoverable through pyRevit Search, with no ribbon item | [`_Templates/Commands/Name.nobutton`](Commands/Name.nobutton/README.md) |
 | `.content` | 7.0 baseline | Panel, stack, or command group | Compatible original `.rfa` referenced by YAML `content` | [`_Templates/Commands/Name.content`](Commands/Name.content/README.md) |
 | `.invokebutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class`, plus the built assembly | [`_Templates/Commands/Name.invokebutton`](Commands/Name.invokebutton/README.md) |
 | `.linkbutton` | 7.0 baseline | Panel, stack, or command group | YAML `assembly` and `command_class` targeting an already-loaded add-in | [`_Templates/Commands/Name.linkbutton`](Commands/Name.linkbutton/README.md) |
-| `.checkbox` | 7.2.0+ | Panel or a stack of checkboxes | YAML `checked` default and optional Python callbacks | [`_Templates/Commands/Name.checkbox`](Commands/Name.checkbox/README.md) |
 
 Command groups are pulldowns, split buttons, and split-push buttons. The parent
 column describes ribbon placement. The parser can discover some
@@ -49,6 +44,15 @@ children that contribute no ribbon item. Preserve the type suffix when copying,
 choose a real folder stem, and use that exact stem in the parent's `layout`.
 The installed Python parser skips names beginning with `.` or `_`. Use a named,
 non-hidden folder for every copy, including copies of `_Template.pushbutton`.
+
+### Ribbon Controls
+
+Use a combo box to choose an option and a checkbox to toggle a setting.
+
+| Type | pyRevit profile | Allowed parent | Teaching payload | Generic starter |
+| --- | --- | --- | --- | --- |
+| `.combobox` | 7.0 baseline | Panel, directly in the 7.0 C# ribbon builder | `members` in YAML, with optional Python initialization and event handlers | [`_Templates/Ribbon Controls/Name.combobox`](Ribbon%20Controls/Name.combobox/README.md) |
+| `.checkbox` | 7.2.0+ | Panel or a stack of checkboxes | YAML `checked` default and optional Python callbacks | [`_Templates/Ribbon Controls/Name.checkbox`](Ribbon%20Controls/Name.checkbox/README.md) |
 
 ## Starter documents
 
