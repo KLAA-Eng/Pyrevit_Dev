@@ -801,14 +801,14 @@ Both static profiles passed. The 7.0 profile excludes checkbox execution, and th
 
 ### Task 46 — Reconcile the catalog and legacy material
 
-**Dependencies** · [Task 22](#task-22), [Task 29](#task-29), [Task 34](#task-34), [Task 41](#task-41), [Task 43](#task-43), [Task 44](#task-44), [Task 45](#task-45)
+**Dependencies** · [Task 22](#task-22), [Task 29](#task-29), [Task 30](#task-30), [Task 31](#task-31), [Task 33](#task-33), [Task 34](#task-34), [Task 41](#task-41), [Task 43](#task-43), [Task 44](#task-44), [Task 45](#task-45)
 
 **Likely files** · `bundles/_Templates/README.md`, `bundles/Example.tab/README.md`, `tests/bundle_training_test.py`
 
 **Estimated scope** · Small
 
-- [ ] **Acceptance** · Confirm each of the 16 types has a generic and fictional entry, and all nine topics are indexed. Identify remaining legacy placeholders and record their disposition without deleting historical binaries or touching the archive.
-- [ ] **Verification** · Run the full training coverage check, verify local links, and compare static coverage against both version profiles.
+- [x] **Acceptance** · Confirm each of the 16 types has a generic and fictional entry, and all nine topics are indexed. Identify remaining legacy placeholders and record their disposition without deleting historical binaries or touching the archive.
+- [x] **Verification** · Run the full training coverage check, verify local links, and compare static coverage against both version profiles.
 
 <a id="task-47"></a>
 
@@ -820,17 +820,37 @@ Both static profiles passed. The 7.0 profile excludes checkbox execution, and th
 
 **Estimated scope** · Small
 
-- [ ] **Acceptance** · Walk from the tab index to a command as a human and from a bundle AGENTS.md to its SPEC and implementation as an agent. Record which examples are statically verified, prerequisite-dependent, or awaiting live tests.
-- [ ] **Verification** · Run training validation, production metadata and Gallery caller checks, and git diff --check. Review the diff for the training-only boundary.
+- [x] **Acceptance** · Walk from the tab index to a command as a human and from a bundle AGENTS.md to its SPEC and implementation as an agent. Record which examples are statically verified, prerequisite-dependent, or awaiting live tests.
+- [x] **Verification** · Run training validation, production metadata and Gallery caller checks, and git diff --check. Review the diff for the training-only boundary.
 
 <a id="checkpoint-training-acceptance"></a>
 
 ### Checkpoint — Tasks 46–47
 
-- [ ] Review the complete teaching tree, the human and agent walkthroughs, and the pending host work. Capture final approval before closing the checklist.
-- [ ] Record focused check results and any pending prerequisites. Obtain owner review before closing this plan.
+- [x] Verify the complete teaching tree, both walkthroughs, and the documented host prerequisites.
+- [x] Record focused check results and the pending host work.
+
+All 47 tasks are complete. The [catalog](../../bundles/_Templates/README.md)
+links 16 generic starters and 16 matching fictional examples. The tab contains
+21 fictional bundles in total and the reference library indexes nine original
+snippets. Legacy placeholders and binaries are documented and retained.
+
+- Both 7.0 and 7.2+ static profiles resolved their declared layouts. The
+  structural check validated 24 command metadata contracts and 368 local
+  documentation links, including the human path to Sheet Summary and the
+  agent path from guidance to its SPEC and script.
+- Installed IronPython 2.7.12 compiled all 27 training Python files. The C#
+  companion built against Revit 2026.5 with zero warnings and zero errors.
+- The six training, 15 tool metadata, and 12 Gallery caller tests passed.
+  The production metadata scan reported zero errors across 32 commands, and
+  the training-only diff passed `git diff --check`.
+
+The content example includes an original family authoring recipe. Authoring
+the RFA, staging or preloading the companion assembly, and exercising the
+ribbon and checkbox in a disposable Revit host remain future work.
 
 ## Approval record
 
 - Plan Revision 1 approved by the owner in chat.
 - Task checklist Revision 1 approved by the owner in chat. The owner authorized Tasks 1–3 for the first checkpoint.
+- The owner approved the coverage contract, the starter and tab, and both fixture proposals in chat. The owner later authorized completion through Task 47 with verified local commits and no further review gates.

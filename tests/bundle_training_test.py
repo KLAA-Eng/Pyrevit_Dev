@@ -1,7 +1,10 @@
 """Static checks for the pyRevit bundle training catalog and delivered bundles."""
 
 from pathlib import Path, PurePosixPath
+import re
 import unittest
+from urllib.parse import unquote
+from xml.etree import ElementTree
 
 
 BUNDLES = Path(__file__).resolve().parents[1] / 'bundles'
@@ -15,8 +18,18 @@ BASELINE_TYPES = {
     '.splitbutton', '.splitpushbutton', '.smartbutton', '.combobox',
     '.panelbutton', '.nobutton', '.content', '.invokebutton', '.linkbutton',
 }
-DELIVERED_STARTERS = {'.tab', '.panel', '.pushbutton'}
-DELIVERED_EXAMPLES = {'.tab', '.panel', '.pushbutton'}
+VERSIONED_TYPES = {'.checkbox'}
+MENU_TYPES = {'.pulldown', '.splitbutton', '.splitpushbutton'}
+MENU_ITEMS = {'.pushbutton', '.smartbutton', '.urlbutton', '.content',
+              '.invokebutton', '.linkbutton'}
+STACK_ITEMS = MENU_ITEMS | MENU_TYPES | VERSIONED_TYPES
+PANEL_ITEMS = STACK_ITEMS | {'.stack', '.combobox', '.panelbutton', '.nobutton'}
+CHILD_TYPES = {
+    '.tab': {'.panel'},
+    '.panel': PANEL_ITEMS,
+    '.stack': STACK_ITEMS,
+    **dict.fromkeys(MENU_TYPES, MENU_ITEMS),
+}
 BUNDLE_FILES = ('README.md', 'AGENTS.md', 'SPEC.md', 'bundle.yaml')
 
 
@@ -43,7 +56,7 @@ class BundleTrainingTests(unittest.TestCase):
         return cell[1:-1]
 
     def assert_bundle_path(self, cell, root, bundle_type):
-        value = self.read_code_cell(cell)
+        value = self.read_path_link(cell)
         path = PurePosixPath(value)
         self.assertEqual(path.as_posix(), value)
         self.assertEqual(path.parts[:1], (root,))
@@ -53,9 +66,17 @@ class BundleTrainingTests(unittest.TestCase):
         if root == 'Example.tab':
             self.assertFalse(any(part.startswith(('.', '_')) for part in path.parts))
 
+    def read_path_link(self, cell):
+        link = re.fullmatch(r'\[`([^`]+)`\]\(([^)]+)\)', cell)
+        self.assertIsNotNone(link, cell)
+        path, target = link.groups()
+        self.assertEqual((CATALOG.parent / unquote(target)).resolve(),
+                         (BUNDLES / path / 'README.md').resolve())
+        return path
+
     def test_catalog_lists_the_approved_bundle_types_and_profiles(self):
         entries = self.read_catalog()
-        self.assertEqual(set(entries), BASELINE_TYPES | {'.checkbox'})
+        self.assertEqual(set(entries), BASELINE_TYPES | VERSIONED_TYPES)
 
         for bundle_type, cells in entries.items():
             with self.subTest(bundle_type=bundle_type):
@@ -67,14 +88,16 @@ class BundleTrainingTests(unittest.TestCase):
                 self.assert_bundle_path(starter, '_Templates', bundle_type)
                 self.assert_bundle_path(example, 'Example.tab', bundle_type)
 
-    def test_delivered_bundles_include_the_document_trio_and_metadata(self):
+    def test_every_catalog_type_has_a_complete_starter_and_example(self):
         entries = self.read_catalog()
-        for column, registered_types in ((3, DELIVERED_STARTERS), (4, DELIVERED_EXAMPLES)):
-            for bundle_type in sorted(registered_types):
-                path = BUNDLES / self.read_code_cell(entries[bundle_type][column])
-                for filename in BUNDLE_FILES:
-                    with self.subTest(path=path, filename=filename):
-                        self.assertTrue((path / filename).is_file())
+        for cells in entries.values():
+            for cell in cells[3:]:
+                self.assert_bundle_files(BUNDLES / self.read_path_link(cell))
+
+    def assert_bundle_files(self, path):
+        for filename in BUNDLE_FILES:
+            with self.subTest(path=path, filename=filename):
+                self.assertTrue((path / filename).is_file())
 
     def read_layout(self, parent):
         """Read the plain block sequence used by the lab's container YAML."""
@@ -96,14 +119,60 @@ class BundleTrainingTests(unittest.TestCase):
             entries.append(line[4:].strip())
         return entries
 
-    def test_first_slice_registers_the_exact_child_folder_stems(self):
-        catalog = self.read_catalog()
-        tab, panel, command = (
-            BUNDLES / self.read_code_cell(catalog[bundle_type][4])
-            for bundle_type in ('.tab', '.panel', '.pushbutton')
-        )
-        for parent, child in ((tab, panel), (panel, command)):
-            with self.subTest(parent=parent, child=child):
-                self.assertEqual(child.parent, parent)
-                self.assertIn(child.name, {path.name for path in parent.iterdir() if path.is_dir()})
-                self.assertIn(child.stem, self.read_layout(parent))
+    def test_split_groups_declare_their_intended_primary_actions(self):
+        panel = BUNDLES / 'Example.tab' / 'Review.panel'
+        counts = panel / 'Review Tools.stack' / 'Counts.splitbutton'
+        reports = panel / 'View Reports.splitpushbutton'
+        self.assertEqual(self.read_layout(counts), ['Count Sheets', 'Count Views'])
+        self.assertEqual(self.read_layout(reports), ['Report Active View', 'Report Selection'])
+
+    def test_fictional_layout_resolves_for_both_loader_profiles(self):
+        tab = BUNDLES / 'Example.tab'
+        known_types = BASELINE_TYPES | VERSIONED_TYPES
+        for supported in (BASELINE_TYPES, known_types):
+            pending = [tab]
+            while pending:
+                parent = pending.pop()
+                with self.subTest(profile=('7.2+' if supported == known_types else '7.0'),
+                                  parent=parent.relative_to(tab)):
+                    allowed = CHILD_TYPES.get(parent.suffix, set())
+                    children = [path for path in parent.iterdir()
+                                if path.is_dir() and path.suffix in known_types
+                                and not path.name.startswith(('.', '_'))]
+                    self.assertEqual(len(children), len({path.stem for path in children}))
+                    self.assertLessEqual({path.suffix for path in children}, allowed)
+                    if parent.suffix not in CHILD_TYPES:
+                        continue
+
+                    layout = self.read_layout(parent)
+                    self.assertEqual(len(layout), len(set(layout)))
+                    later = {path.stem for path in children if path.suffix not in supported}
+                    visible = {path.stem for path in children
+                               if path.suffix in supported and path.suffix != '.nobutton'}
+                    self.assertEqual(set(layout) - later, visible)
+                    if parent.suffix == '.stack':
+                        self.assertIn(len(visible), (2, 3))
+                    pending.extend(path for path in children if path.suffix in supported)
+
+    def test_discoverable_fictional_bundles_all_have_the_document_trio(self):
+        tab = BUNDLES / 'Example.tab'
+        for path in tab.rglob('*'):
+            if (path.suffix in BASELINE_TYPES | VERSIONED_TYPES and path.is_dir()
+                    and not any(part.startswith(('.', '_')) for part in path.relative_to(tab).parts)):
+                self.assert_bundle_files(path)
+
+    def test_all_original_snippet_topics_are_indexed(self):
+        snippets = CATALOG.parent / '_Snippets'
+        index = (snippets / 'README.md').read_text(encoding='utf-8')
+        topics = {'script_starter.py', 'filtered_collection.py', 'selection.py',
+                  'views_and_sheets.py', 'parameters.py', 'transactions.py',
+                  'create_elements.py', 'translation.py', 'wpf_form.py'}
+        self.assertEqual({path.name for path in snippets.glob('*.py')}, topics)
+        for name in topics:
+            with self.subTest(topic=name):
+                row, = [line for line in index.splitlines() if '(' + name + ')' in line]
+                self.assertIn('https://learnrevitapi.com/resources/code-samples/', row)
+                self.assertIn('https://app.notion.com/p/', row)
+        self.assertTrue((snippets / 'translation.cs').is_file())
+        window = ElementTree.parse(snippets / 'wpf_form.xaml').getroot()
+        self.assertEqual(window.tag, '{http://schemas.microsoft.com/winfx/2006/xaml/presentation}Window')
