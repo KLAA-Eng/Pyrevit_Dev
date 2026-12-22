@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-__title__   = "Samples - Filtered Element Collector, Views, and Sheets"
+__title__   = "Filtered Element Collector"
 __version__ = "v0.0"
 __doc__     = """Version = 0.0
 Date    = 12.21.2026
@@ -18,12 +18,6 @@ How-To:
 _____________________________________________________________________
 Last Updates:
 - [12.21.2026] v0.0 - Added the inline tooltip to the local snippet."""
-__welcome__ = """WELCOME!
-You will find various code snippets you could easily copy/paste to use in your own sciprt.
-
-Happy Coding!
-- Erik Frits"""
-# WELCOME TO SAMPLES FILE:
 
 
 # ╦╔╦╗╔═╗╔═╗╦═╗╔╦╗╔═╗

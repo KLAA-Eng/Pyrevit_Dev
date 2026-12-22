@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-__title__   = "Samples - Revit API Parameters"
+__title__   = "API Parameters"
 __version__ = "v0.0"
 __doc__     = """Version = 0.0
 Date    = 12.21.2026
@@ -38,7 +38,7 @@ from Autodesk.Revit.UI.Selection import ISelectionFilter, Selection, ObjectType
 # ------------------------------------------------------------------
 
 doc       = __revit__.ActiveUIDocument.Document #type:Document
-uidoc     = __revit__.ActiveUIDocument          
+uidoc     = __revit__.ActiveUIDocument
 
 # Class for selection methods...
 selection = uidoc.Selection                     #type: Selection
@@ -56,7 +56,7 @@ el_type  = picked_object.get_Parameter(BuiltInParameter.ELEM_TYPE_PARAM)
 
 # Get Shared/Project Parameters (by name)
 custom_p1 = picked_object.LookupParameter("P_NAME_1")
-custom_p2 = picked_object.LookupParameter("P_NAME_1") 
+custom_p2 = picked_object.LookupParameter("P_NAME_1")
 
 #Pro Tip: Ensure shared parameter exists...
 if custom_p1:
@@ -70,7 +70,7 @@ if custom_p1:
 
 # Read Parameter Value
 param = ... #Get parameter
-    
+
 # Choose One depending on StorageType!
 value = param.AsString()        # for StorageType.String
 value = param.AsInteger()       # for StorageType.Integer
@@ -78,7 +78,7 @@ value = param.AsDouble()        # for StorageType.Double
 value = param.AsElementId()     # for StorageType.ElementId
 value = param.AsValueString()   # Useful for StorageType.ElementId as it will give you its name instead of id
 
-# 🧠 In general it's very logical. 
+# 🧠 In general it's very logical.
 # If you work with text paramtert -> AsString
 # if it's Whole number or Yes/No -> AsInteger
 # ...

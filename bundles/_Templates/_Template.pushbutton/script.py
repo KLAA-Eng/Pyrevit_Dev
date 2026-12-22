@@ -7,18 +7,10 @@ __version__ = "v2.3"
 # ║║║║╠═╝║ ║╠╦╝ ║ ╚═╗
 # ╩╩ ╩╩  ╚═╝╩╚═ ╩ ╚═╝
 # ==================================================================
-# [Subtitle]
+# Imports
 # ------------------------------------------------------------------
 
-from Autodesk.Revit.DB import *
-
-#pyRevit
-from pyrevit import forms, script
-
-#.NET Imports
-import clr
-clr.AddReference('System')
-from System.Collections.Generic import List         # (Often Required For RevitAPI)
+from pyrevit import script
 
 
 # ╦  ╦╔═╗╦═╗╦╔═╗╔╗ ╦  ╔═╗╔═╗

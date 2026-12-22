@@ -109,18 +109,18 @@ class BundleTrainingTests(unittest.TestCase):
         self.assertEqual(self.read_layout(tab), ['example'])
         self.assertEqual(self.read_layout(tab / 'example.panel'), [])
 
-    def test_all_original_snippet_topics_are_indexed(self):
+    def test_all_snippet_topics_are_indexed(self):
         snippets = CATALOG.parent / '_Snippets'
         index = (snippets / 'README.md').read_text(encoding='utf-8')
-        topics = {'script_starter.py', 'filtered_collection.py', 'selection.py',
-                  'views_and_sheets.py', 'parameters.py', 'transactions.py',
-                  'create_elements.py', 'translation.py', 'wpf_form.py'}
+        topics = {'pyRevit_Template.py', 'Filtered_Element_Collector.py',
+                  'API_Selection.py', 'API_Parameters.py', 'API_Transactions.py',
+                  'Create_Elements.py', 'C#_to_Python.py', 'WPF_Form.py'}
         self.assertEqual({path.name for path in snippets.glob('*.py')}, topics)
         for name in topics:
             with self.subTest(topic=name):
-                row, = [line for line in index.splitlines() if '(' + name + ')' in line]
+                row, = [line for line in index.splitlines() if '(' + name + ')' in unquote(line)]
                 self.assertIn('https://learnrevitapi.com/resources/code-samples/', row)
                 self.assertIn('https://app.notion.com/p/', row)
-        self.assertTrue((snippets / 'translation.cs').is_file())
+        self.assertIn('(wpf_form.xaml)', index)
         window = ElementTree.parse(snippets / 'wpf_form.xaml').getroot()
         self.assertEqual(window.tag, '{http://schemas.microsoft.com/winfx/2006/xaml/presentation}Window')

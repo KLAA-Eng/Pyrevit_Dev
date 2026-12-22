@@ -235,16 +235,23 @@ def validate_bundle(path):
             elif status:
                 errors.append('tooltip Status is allowed only for an Unreleased version')
         positions = []
-        for label in ('Description', 'How-to', 'Last update'):
-            section = re.search(r'^' + label + r':\s*$', tooltip, re.MULTILINE | re.IGNORECASE)
+        headings = (
+            ('Description', 'Description'),
+            ('How-to', 'How-to'),
+            ('Last Updates', r'Last Updates?'),
+        )
+        for label, heading in headings:
+            section = re.search(r'^' + heading + r':\s*$', tooltip, re.MULTILINE | re.IGNORECASE)
             if not section:
                 errors.append('tooltip requires ' + label + ': section')
-            else:
-                positions.append(section.start())
-                if label == 'Last update' and not re.search(r'^\s*-\s+\S', tooltip[section.end():], re.MULTILINE):
-                    errors.append('tooltip Last update requires a bullet list')
+                continue
+            positions.append(section.start())
+            if label == 'Last Updates':
+                updates = tooltip[section.end():]
+                if not re.search(r'^\s*-\s+\S', updates, re.MULTILINE):
+                    errors.append('tooltip Last Updates requires a bullet list')
         if positions != sorted(positions):
-            errors.append('tooltip sections must be ordered Description, How-to, Last update')
+            errors.append('tooltip sections must be ordered Description, How-to, Last Updates')
         if re.search(r'^\s*Author\s*[:=]', tooltip, re.MULTILINE | re.IGNORECASE):
             errors.append('tooltip must not contain an Author line')
     except (OSError, ValueError, SyntaxError, tokenize.TokenError) as error:

@@ -115,10 +115,9 @@ Rules for this block:
   `__author__` or `__doc__`; `bundle.yaml` owns author and tooltip.
 - The bundle title must match `__title__` exactly, including line breaks. For
   localized titles, compare the English `en_us` value.
-- Use the FindReplace Sheets tooltip layout documented in
-  [TOOL_VERSIONING.md](../../docs.ai/TOOL_VERSIONING.md): Version, Date, Description, How-to,
-  and Last update bullets, separated by 69 underscores. No author line belongs
-  in the tooltip; attribution belongs in the bundle author and SPEC origin.
+- Use the [tooltip format](../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+  for numbered instructions and the three most recent update bullets.
+  Keep attribution in the bundle author and SPEC origin.
 - State destructive or externally visible side effects, required workstation
   software, fixed input counts, and conditions that stop the command.
 - Update `__version__`, tooltip version/date/update bullets, and the SPEC tool
@@ -391,8 +390,9 @@ scripts. They are a visual navigation aid, not a substitute for a semantic
 heading. Retain the established three-line art plus separator for major command
 sections, such as imports, variables, functions, and the main entry point.
 
-Follow every ASCII-art divider with a plain-text section label so the section is
-searchable and understandable without interpreting the art:
+Put a plain-text section label between the equals-sign and hyphen separator
+lines. Use a descriptive label such as `Imports` or `Functions`. Replace
+`[Subtitle]` placeholders when implementing a command.
 
 ```python
 # ╔═╗╦ ╦╔╗╔╔═╗╔╦╗╦╔═╗╔╗╔╔═╗

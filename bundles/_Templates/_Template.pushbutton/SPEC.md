@@ -1,4 +1,4 @@
-# Pushbutton starter contract
+# Pushbutton Template contract
 
 ## Identity
 
@@ -8,64 +8,46 @@
 | Tool ID | `replace-with-stable-command-id` |
 | Path aliases | `bundles/_Templates/_Template.pushbutton`, formerly `KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton` |
 | Version inputs | `bundle.yaml`, `script.py`, `config.py` |
-| Maturity | Starter for an unreleased prototype |
-| Tool version | `v0.0` |
-| Status/origin | Unreleased training starter derived from the KL&A DevSandbox template credited to Erik Frits and KL&A |
+| Maturity | Copyable training template |
+| Tool version | `v2.3` |
+| Status/origin | Unreleased training template derived from the KL&A DevSandbox starter credited to Erik Frits and KL&A. The displayed authors and door-review workflow are fictional. |
 | Maintainer | KL&A |
-| Revit versions live-tested | Pending future host review |
+| Revit versions live-tested | Pending |
 
-## Purpose and workflow
+## Workflow and files
 
-The `.pushbutton` suffix defines a clickable pyRevit command. A normal click
-invokes `script.py`. The starter prints `Pushbutton starter ran.` and then
-returns. Copy it to a named bundle and adapt the metadata and action to the
-new command. See the [copy workflow](README.md).
-
-## Loader and files
-
-| Path | Contract |
+| File | What it does |
 | --- | --- |
-| `script.py` | Python entry point. The guarded main function prints one line. It requires no active model or selection. |
-| `bundle.yaml` | Button title, author, and versioned tooltip. The title and tooltip version match `__title__` and `__version__`. |
-| `icon.png`, `icon.dark.png` | Existing light- and dark-theme icons. |
-| `config.py` | Optional Shift-click entry point. It shows the command-local `include_note` preference and writes it after an explicit Yes or No. Removing this file makes Shift-click fall back to `script.py`. |
-| `README.md`, `AGENTS.md`, `SPEC.md` | Copy instructions, agent guidance, and technical contract. |
+| [script.py](script.py) | Reads the active document and prints the Alt-click source-folder shortcut. |
+| [bundle.yaml](bundle.yaml) | Declares the title, authors, tooltip, version range, and availability. `context: selection` requires at least one selected element. The title and tooltip version match the script metadata. |
+| [config.py](config.py) | Opens sample settings on Shift-click. Yes enables the command-local `include_note` preference. No disables it. Cancel or closing the dialog preserves the previous value. |
+| [help.html](help.html) | Local example help page with the fictional door-review workflow and the actions available in the starter. The bundle has a separate example `help_url`. |
+| `icon.png`, `icon.dark.png` | Existing light and dark ribbon artwork. |
+| [README.md](README.md), [AGENTS.md](AGENTS.md) | Copy workflow and implementation guidance. |
 
-The loader discovers named `.pushbutton` bundles in panels, compatible stacks,
-and command groups. The canonical starter lives outside the UI extension tree.
-For ribbon execution, copy it to an eligible parent in an existing UI extension.
-Use a stem that starts with neither `.` nor `_` and include it in the parent's
-layout when applicable. [pyRevit 7.0 bundle files](https://docs.pyrevitlabs.io/7.0/extensions/#bundle-files)
+The canonical bundle lives outside the UI extension tree. To run a copy in
+Revit, place it under an eligible panel, stack, or command group and use a
+discoverable folder stem. The sample metadata declares Revit 2024 through
+2027. The configured availability and the script's document access apply
+when running the copy in a project. Normal click prints the hint. Shift-click
+opens a dialog and writes the preference only when the user chooses Yes or No.
+[pyRevit 7.0 bundle files](https://docs.pyrevitlabs.io/7.0/extensions/#bundle-files)
 
-## Effects and compatibility
+## Validation
 
-The sample's effect is limited to one message in the pyRevit output window.
-It exits immediately after printing and requires no cancellation or rollback.
-The Shift-click path calls `script.get_config()` for this command's preference
-section. It reads the saved choice, defaulting to disabled. Revit's task dialog
-returns Yes or No before the sample updates the preference and saves the user
-configuration. Cancel or closing the dialog leaves the prior value intact.
-The baseline is installed pyRevit 7.0.0.26278. The script uses syntax common
-to the installed IronPython engines. Model or settings operations, prerequisites,
-and failure paths belong to the command that replaces this sample.
-
-## Validation evidence
-
-The focused training and command metadata tests passed. Installed IronPython
-2.7.12 and 3.4.2 both compiled `script.py` and ran it outside Revit. The script
-printed the expected line when run as the main module and stayed silent when
-loaded under another module name. Live ribbon verification awaits a future
-disposable host. For a
-copied command, record the exact Revit version, scenario, result, and evidence
-for each live test. [Task 4](../../../docs/plans/pyrevit-bundle-training-tasks.md#task-4)
+Use the bundle training and tool metadata checks for the canonical template.
+Compile Python entry points using the target IronPython engine. For a copied
+command, record the exact Revit version and results of testing ribbon
+availability, normal click, Shift-click settings, and any implemented model
+workflow.
 
 ## Tool version history
 
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
-| `v0.0` | Unreleased | 10.02.2026 | Planned DevSandbox starter baseline. | `d6e85ac` records the move of the canonical template. |
+| `v2.3` | Unreleased | 10.02.2026 | Adopted the example title, metadata, and help content for the canonical template. | `25bf5e0` records the template example and bundled help. |
 
-When copying the starter, replace the placeholder ID, path aliases, version
-inputs, maintainer, and version history with evidence for the copied command.
-Keep extension release evidence separate from the independent tool version.
+The tooltip shows three fictional updates as a formatting example. This
+table records the template’s Git evidence. When copying the starter, use
+the new command's identity, version inputs, and delivery history.
 [Repository tool versioning](../../../docs.ai/TOOL_VERSIONING.md)

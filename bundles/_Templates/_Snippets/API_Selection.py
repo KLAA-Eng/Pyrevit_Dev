@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-__title__   = "Samples - Revit API Selection"
+__title__   = "API Selection"
 __version__ = "v0.0"
 __doc__     = """Version = 0.0
 Date    = 12.21.2026
@@ -38,7 +38,7 @@ from Autodesk.Revit.UI.Selection import ISelectionFilter, Selection, ObjectType
 # ------------------------------------------------------------------
 
 doc       = __revit__.ActiveUIDocument.Document #type:Document
-uidoc     = __revit__.ActiveUIDocument          
+uidoc     = __revit__.ActiveUIDocument
 
 # Class for selection methods...
 selection = uidoc.Selection                     #type: Selection
@@ -126,7 +126,7 @@ from System.Collections.Generic import List
 wall_ids      = FilteredElementCollector(doc).OfClass(Wall).ToElementIds()
 List_wall_ids = List[ElementId](wall_ids)
 
-uidoc.Selection.SetElementIds(List_wall_ids) 
+uidoc.Selection.SetElementIds(List_wall_ids)
 #⚠️ Ensure to input List[ElementId] not regular python list!
 
 
@@ -143,7 +143,7 @@ class custom_filter(ISelectionFilter):
         # 👇 Provide Filtering Logic Here...
         if type(element) == Wall:
             return True
-        
+
 # Prompt Selection
 el_ids    = uidoc.Selection.PickObjects(ObjectType.Element, custom_filter())
 sel_elems = [doc.GetElement(el_id) for el_id in el_ids]

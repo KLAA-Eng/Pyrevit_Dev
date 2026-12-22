@@ -62,4 +62,3 @@ output = script.get_output()                 # pyRevit Output Menu
 
 #🤖 Automate Your Boring Work Here
 print('⌨️ALT+CLICK to open Source-Code Location.')
-

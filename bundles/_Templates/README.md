@@ -49,6 +49,7 @@ non-hidden folder for every copy, including copies of `_Template.pushbutton`.
 - [Panel starter](Name.panel/README.md)
 - [Canonical pushbutton starter](_Template.pushbutton/README.md)
 - [Shared command script format](_Template.pushbutton/README.md#script-format)
+- [Shared bundle metadata format](_Template.pushbutton/README.md#bundle-format)
 - [Original API snippets](_Snippets/README.md)
 
 ## Loader evidence

@@ -139,21 +139,21 @@ Use the existing KLCode command shape for new or materially changed scripts:
 
 1. Encoding declaration.
 2. Required `from __future__` imports.
-3. KLMetadata block: `__title__` and a pure `__version__` string only.
-4. Major `COMMENTS.md` section divider for imports.
-5. Imports grouped by standard library, pyRevit/Revit/.NET, then local `lib`.
+3. Metadata block with `__title__` and a pure `__version__` string.
+4. Major section divider labeled `Imports`.
+5. Imports used by the command, grouped by standard library, pyRevit/Revit/.NET,
+   then local `lib`.
 6. Command setup and constants.
 7. Helper functions.
 8. Classes, only when a command needs WPF or stateful behavior.
 9. `main()`.
 10. Guarded command entry point.
 
-Use the `COMMENTS.md` rules for script metadata, Google-style
-docstrings, tagged comments, and ASCII-art dividers. Do not add a second
-module-level docstring to a command script solely to satisfy generic Python
-style guidance; the bundle tooltip is the user-facing command documentation.
-Keep matching title, author, and tooltip in `bundle.yaml`, following
-[TOOL_VERSIONING.md](../../docs.ai/TOOL_VERSIONING.md).
+Follow the [comment and docstring guide](python-comments.md) for Google-style
+docstrings, tagged comments, and ASCII-art dividers. Use the bundle tooltip
+for user-facing command help and the bundle author field for attribution.
+Match the bundle title to the script title and use the script version in the
+[bundle tooltip](../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership).
 
 Example skeleton:
 
@@ -164,9 +164,7 @@ from __future__ import print_function
 __title__ = "Room Readiness Audit"
 __version__ = "v1.0"
 
-# Major Imports divider from COMMENTS.md goes here.
-
-import os
+# Use the Imports divider shown in the comment and docstring guide.
 
 from pyrevit import DB, forms, revit, script
 
@@ -206,14 +204,10 @@ if __name__ == '__main__':
 
 ## Imports
 
-Prefer explicit imports for new code. PEP 8 discourages wildcard imports
-because they hide where names come from and make automated checks weaker.
-
-Recommended for new command code:
-
-```python
-from pyrevit import DB, forms, revit, script
-```
+Import only the modules the command uses. Prefer explicit imports so readers
+can see where names come from. The pushbutton starter uses
+`from pyrevit import script` for `script.get_output()`. Add `DB`, `forms`, or
+`revit` when the implementation uses them.
 
 Use direct Autodesk or .NET imports when the local codebase already does so or
 when the explicit type is clearer:

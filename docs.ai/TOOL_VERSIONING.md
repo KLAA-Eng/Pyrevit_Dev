@@ -46,7 +46,7 @@ Python command scripts retain these two literal metadata assignments:
 
 ```python
 __title__ = "Room Readiness Audit"
-__version__ = "v1.0"
+__version__ = "v1.3"
 ```
 
 The version contains no label, date, or extension release channel. Do not assign
@@ -55,15 +55,15 @@ remain normal code documentation. Other required pyRevit execution settings are
 unaffected by this metadata rule.
 
 `bundle.yaml` owns the matching title, author attribution, and tooltip. Preserve
-existing execution settings and other metadata. A localized title uses `en_us`
-for the script-title comparison; preserve other translations. Use a literal YAML
-block (`|`) for the tooltip to retain line breaks:
+existing execution settings and other metadata. Compare localized titles
+against `en_us` and keep the other translations. Use a literal YAML block
+(`|`) for the tooltip and separate its sections with 69 underscores.
 
 ```yaml
 title: Room Readiness Audit
 author: KL&A
 tooltip: |
-  Version: v1.1
+  Version: v1.3
   Date: 10.02.2026
   Status: Unreleased
   _____________________________________________________________________
@@ -74,18 +74,33 @@ tooltip: |
   _____________________________________________________________________
   How-to:
 
-  -> Open a project and click the button.
-  -> Review the pyRevit output report.
+  1. Open a project.
+  2. Click Room Readiness Audit.
+  3. Review the pyRevit output report.
   _____________________________________________________________________
-  Last update:
-  - [10.02.2026] v1.1 - Planned correction for Department validation.
+  Last Updates:
+  - [10.02.2026] v1.3 - Corrected Department validation.
+  - [09.18.2026] v1.2 - Added room numbers to the report.
+  - [09.04.2026] v1.1 - Grouped results by level.
 ```
 
-For a released command, omit `Status: Unreleased`; `Date` is the main-delivery
-date from the ledger. The tooltip displays only the current version's compact
-summary. It must not include an Author line. For URL and compiled commands
-without `script.py`, the SPEC tool version supplies the version that the bundle
-tooltip displays.
+Use numbered instructions under `How-to`. Describe Shift-click separately
+when the bundle has a configuration entry point. Under `Last Updates`, list
+the three most recent tool updates from newest to oldest, or all available
+updates when there are fewer than three. Include the date, version, and a
+short change summary in each bullet. The first bullet uses the same date
+and version as the tooltip header. Existing tooltips with the singular
+heading remain valid until reformatted. Keep attribution in the bundle
+`author` field and credit additional authors in `authors` where applicable.
+
+For a released command, use the main-delivery date and omit
+`Status: Unreleased`. For URL and compiled commands without `script.py`,
+use the SPEC tool version in the tooltip.
+
+The [pushbutton template](../bundles/_Templates/_Template.pushbutton/README.md)
+uses fictional names, versions, and workflow steps to show this format.
+Replace the sample values with the new command’s metadata and Git-backed
+history when making a copy.
 
 ## Adjacent SPEC and Git evidence
 
@@ -121,8 +136,8 @@ focused tests so new commands start with conforming metadata.
 
 The check verifies title equality, pure tool versions, matching tooltip and
 SPEC versions, bundle authors, valid `MM.DD.YYYY` dates, release-ledger
-references, unreleased-status rules, required tooltip sections, prohibited
-script metadata, and SPEC identity/history fields. It supports scalar, English
-localized, and literal-block metadata forms without importing Revit or requiring
-a YAML package. It cannot classify a change as meaningful or prove live Revit
+references, unreleased-status rules, tooltip sections, prohibited script
+metadata, and SPEC identity and history fields. It accepts either update
+heading and supports scalar, English-localized, and literal-block metadata
+without importing Revit or requiring a YAML package. It cannot classify a change as meaningful or prove live Revit
 behavior; release review establishes those facts.

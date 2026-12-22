@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-__title__   = "Samples - C# to Python"
+__title__   = "C# to Python"
 __version__ = "v1.0"
 __doc__     = """Version = 1.0
 Date    = 06.15.2024
@@ -301,4 +301,3 @@ def ElementOverride():
         t.Commit()
 
 ElementOverride()
-

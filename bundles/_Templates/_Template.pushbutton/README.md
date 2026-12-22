@@ -1,39 +1,44 @@
-# Pushbutton starter
+# Pushbutton Template
 
-Use this starter to add a command that runs when someone clicks a ribbon
-button. The standard action prints `Pushbutton starter ran.` in the pyRevit
-output window. It uses no active Revit document, selection, or custom helper.
-The baseline is pyRevit 7.0 with IronPython.
+A copyable pyRevit pushbutton with an example tooltip, local help page, and
+optional Shift-click settings. In the starter, a normal click prints the
+Alt-click shortcut for opening the source folder. Shift-click opens the sample
+note preference.
 
-1. Copy `_Template.pushbutton` into a panel or an eligible stack or button
-   group in the target UI extension. Choose a discoverable folder name such
-   as `Review Status.pushbutton`. Use a stem that starts with neither `.`
-   nor `_`. The canonical source stays in the starter catalog outside the
-   extension tree.
-2. Replace the placeholder identity in [SPEC.md](SPEC.md). Update `__title__`
-   and `__version__` in [script.py](script.py), and keep the title, attribution,
-   and versioned help current in [bundle.yaml](bundle.yaml). Update the
-   parent's `layout` with the exact `Review Status` stem where it uses a
-   layout list.
-3. In the target Revit session, find the button in the chosen panel or group
-   and click it. Confirm the inherited action before replacing it with your
-   own command behavior.
+## Copy the starter
 
-Shift-click to open the optional [configuration script](config.py). It shows
-the current value of a sample note preference and lets you set it with Yes or
-No. Cancel or closing the dialog preserves the value. The normal action
-still prints the same starter message. Remove `config.py` from a copy that
-only needs the normal action. pyRevit then falls back to `script.py` on
-Shift-click. [pyRevit click modes](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/click-modes/#shift-click-config-or-alternative-mode)
+1. Copy `_Template.pushbutton` to a panel or compatible stack or command group
+   in your UI extension. Give it a discoverable name such as
+   `Review Status.pushbutton` and add `Review Status` to the parent's
+   `layout` if the parent uses one.
+2. Set the command title and version in [script.py](script.py). Add the matching
+   title, tooltip, attribution, and availability in [bundle.yaml](bundle.yaml).
+   Replace the fictional workflow and authors in the metadata and the example
+   content in [help.html](help.html).
+3. Fill in the copied [SPEC.md](SPEC.md) with the real command contract and
+   version evidence. Use an active Revit document and select an element to try
+   the starter's normal click and Shift-click behavior before adapting it.
 
 ## Script format
 
-Start with the UTF-8 declaration, any required future imports, and the two
-metadata assignments. Use a three-line divider and a plain-text label for
-major sections. Add command setup, helpers, and classes between imports and
-`main()` as the action grows. Keep Revit document and selection access inside
-the workflow that uses them. End with the guarded call to `main()`. See the
-[Python script layout](../../../docs/knowledge/python-pyrevit.md#script-layout)
+Start with the UTF-8 declaration, any required future imports, and the title
+and version assignments. Give each divider a plain-text label between its
+equals-sign and hyphen lines. Replace the starter's `[Subtitle]` placeholders
+with labels that describe what the code does. Import only the modules the
+command uses. See the [script layout](../../../docs/knowledge/python-pyrevit.md#script-layout)
 and [divider format](../../../docs/knowledge/python-comments.md#ascii-art-section-dividers).
 
-See the [technical contract](SPEC.md) and [starter catalog](../README.md).
+## Bundle format
+
+Keep the tooltip, author attribution, and help URL in `bundle.yaml`. Use
+numbered steps in `How-to` and show the three most recent updates in
+`Last Updates`, newest first. The starter illustrates the format with a
+fictional workflow and three fictional updates. For a new command, use the
+updates that have evidence in its own SPEC. Choose one of the `context`
+forms shown in the YAML comments to control when the button is available.
+[Repository metadata rules](../../../docs.ai/TOOL_VERSIONING.md#script-and-bundle-ownership)
+
+Use [config.py](config.py) when the command needs a Shift-click action. This
+example saves a preference after Yes or No. Canceling preserves the previous
+choice. If the copied command uses the same action for both clicks, remove
+`config.py`. [pyRevit click modes](https://docs.pyrevitlabs.io/latest/build-extensions/scripting/click-modes/#shift-click-config-or-alternative-mode)

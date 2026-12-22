@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-__title__   = "Samples - Transactions"
+__title__   = "API Transactions"
 __version__ = "v1.0"
 __doc__     = """Version = 1.0
 Date    = 06.15.2024
@@ -122,4 +122,3 @@ t2.Start()
 t2.Commit()
 
 tg.Assimilate() # Combine All Transacitons into one
-
