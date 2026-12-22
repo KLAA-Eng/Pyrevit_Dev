@@ -77,7 +77,7 @@ when transitioning. A layout-only rename does not increment tool versions.
    Keep live-validation limits separate from delivery status.
 4. Add the release to `CHANGELOG.md`: channel/tag, affected commands, user-visible
    changes, actual live evidence or **no new live Revit claim**, known limits,
-   and the previous published rollback tag. Update README release-status references.
+   and the previous published rollback tag.
 5. Add a ledger row for the release with `Pending merge` and `Pending publication`;
    record intended tag and delivery date. Do not invent the future squash SHA.
 6. Set `version.json` to the release version/channel/date and generate metadata:
@@ -95,7 +95,8 @@ when transitioning. A layout-only rename does not increment tool versions.
    ```
 
    This runs full discovery, the visible-command metadata audit, working/staged
-   whitespace checks, and extension version/build/changelog/ledger consistency.
+   whitespace checks, README release-status links, and extension
+   version/build/changelog/ledger consistency.
    It is read-only apart from ordinary test temporary files and Python caches.
    Preserve its actual counts and skip reasons; do not hard-code a previous test
    count as the expected number. It does not prove live Revit or Excel behavior.
@@ -165,7 +166,7 @@ commit. If the PR head changes after validation, recheck the new scope and check
 3. Set `version.json` to the agreed next numeric version, `channel: "dev"`, and
    synchronization date. Regenerate build metadata. Leave the next version only
    under **Unreleased** in the changelog; keep the published release as the latest
-   release entry. Update README identity/current-layout links.
+   release entry. Check README links that reference the ribbon layout.
 4. Run the release check, including local delivery evidence:
 
    ```powershell

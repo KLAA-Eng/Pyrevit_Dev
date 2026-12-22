@@ -20,7 +20,7 @@ locations rather than creating a parallel documentation structure.
 | Handoffs | New `docs/knowledge/<topic>-handoff.md` documents summarize verified progress and link to the owning SPEC, plan or tracker, decisions, and evidence. They are dated snapshots, not a second task ledger. |
 | Historical evidence | Dated records under [docs/knowledge/reviews/](../docs/knowledge/reviews/README.md) own the checks, findings, and review outcomes for their recorded baseline. Current plans link to that evidence when applicable. |
 | Significant decisions | A named `docs/knowledge/<topic>-decision.md` record owns consequential design rationale, with an owner, date, status, alternatives, and consequences. Plans and handoffs link to it; successor records preserve and supersede earlier decisions. |
-| Development workflow | [DEV_MERGE.md](DEV_MERGE.md) owns review and merge into `master-dev`. The [team documentation index](../docs/README.md) routes prototype creation and promotion. |
+| Development workflow | [DEV_MERGE.md](DEV_MERGE.md) owns review and merge into `master-dev`. [PROTOTYPE_CREATION.md](PROTOTYPE_CREATION.md) and [PROTOTYPE_PROMOTION.md](PROTOTYPE_PROMOTION.md) own the prototype workflows. |
 | Release governance | [RELEASING.md](RELEASING.md) owns release procedure. [TOOL_VERSIONING.md](TOOL_VERSIONING.md) owns tool-version policy. The [delivery ledger](releasing/tool-version-delivery-ledger.md) owns main-delivery evidence. |
 
 When resuming an effort, verify prior claims against current source and
@@ -32,6 +32,8 @@ superseded task/status sections to that authority.
 | Location | What to use it for |
 | --- | --- |
 | [DEV_MERGE.md](DEV_MERGE.md) | Author handoff, independent review, and merge to the development branch. |
+| [PROTOTYPE_CREATION.md](PROTOTYPE_CREATION.md) | Create, validate, and submit a DevSandbox command. |
+| [PROTOTYPE_PROMOTION.md](PROTOTYPE_PROMOTION.md) | Move an evaluated prototype into a production ribbon panel. |
 | [RELEASING.md](RELEASING.md) | Authoritative extension release workflow. |
 | [TOOL_VERSIONING.md](TOOL_VERSIONING.md) | Independent command versions and metadata rules. |
 | [releasing/tool-version-delivery-ledger.md](releasing/tool-version-delivery-ledger.md) | Mainline delivery evidence used by command version histories. |

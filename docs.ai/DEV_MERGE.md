@@ -2,7 +2,7 @@
 
 Use this runbook to merge a topic branch into `master-dev`. For extension
 publication, use the [release workflow](RELEASING.md). For a prototype moving
-to a regular ribbon panel, complete the [promotion runbook](../docs/processes/promote-prototype-tool.md)
+to a regular ribbon panel, complete the [promotion runbook](PROTOTYPE_PROMOTION.md)
 as part of the change.
 
 ## Roles

@@ -25,9 +25,9 @@ reviewer for approval and merge.
 
 Before changing a command, read its adjacent `SPEC.md` and `bundle.yaml`.
 For a new DevSandbox command, follow the
-[prototype creation runbook](processes/create-prototype-tool.md). For placement
+[prototype creation runbook](../docs.ai/PROTOTYPE_CREATION.md). For placement
 in a production ribbon panel, follow the
-[prototype promotion runbook](processes/promote-prototype-tool.md).
+[prototype promotion runbook](../docs.ai/PROTOTYPE_PROMOTION.md).
 
 ## Revit support and validation
 

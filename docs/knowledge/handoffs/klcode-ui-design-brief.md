@@ -26,7 +26,7 @@ Palantir blueprint repo: https://github.com/palantir/blueprint
 Adobe Spectrum: https://spectrum.adobe.com
 
 ### 1. Design Philosophy & Visual Synthesis
-Synthesize these four open-source design references into a single cohesive system, favor directly copying over the code onstead of recreating yourself, this first pass should mainly update colors. This system should be comprehensive, unless it is clear an element wouldnt be useful bring that element into our system. Additionaly follow this design guide ():
+Synthesize these four open-source design references into a single cohesive system, favor directly copying over the code onstead of recreating yourself, this first pass should mainly update colors. This system should be comprehensive, unless it is clear an element wouldnt be useful bring that element into our system. Additionaly follow this design guide (https://www.freecad.org/dev/design/):
 1. **VS Code (Base Shell & Workbench Architecture):**
    - Clean, low-fatigue dark mode primary palette (`#1E1E1E` canvas/editor base, `#252526` sidebars, `#2D2D30` elevated panels, `#333333` title/activity bars) plus a crisp Light Mode counterpart (`#FFFFFF` / `#F3F3F3` / `#E8E8E8`) designed to blend natively inside Autodesk Revit.
    - Workbench layout rules: Activity Bar (`48px` wide), Primary/Secondary Sidebars (min `220px`), Bottom Solver/Console Panel, and a `22px` Status Bar for active units (`kN, m` / `kip, ft`), coordinate readouts, and grid/snap toggles.

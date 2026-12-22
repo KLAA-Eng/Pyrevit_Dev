@@ -6,9 +6,8 @@ documentation. Development uses `master-dev` and the **KL&A Tools_dev** ribbon
 tab (`KL&A Tools_dev.tab/`). Releases use `main` and **KL&A Tools**
 (`KL&A Tools.tab/`).
 
-> **Development checkout.** The latest published release is
-> [`0.0.13-beta`](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.13-beta),
-> dated October 22, 2026. This checkout identifies itself as `v0.0.14-dev`.
+See [release status](#release-status) for the checkout version, current
+development version, and published releases.
 
 ## Ribbon tour
 
@@ -164,23 +163,19 @@ for a useful report.
 
 ## Release status
 
-| Version | Channel | Release date | Notes |
-| --- | --- | --- | --- |
-| `0.0.13-beta` | Beta | 2026-10-22 | Latest published release; representative Carbon/Excel workflow and other documented live-acceptance limits remain open. |
-| `0.0.14-dev` | Dev | Not released | Current development identity on `master-dev`. |
+- [Version of this checkout](version.json)
+- [Current development version on `master-dev`](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/master-dev/version.json)
+- [Published release history](https://github.com/KLAA-Eng/Pyrevit_Dev/releases)
 
-`version.json` is the single human-edited extension version source. After
-changing it, regenerate `lib/build_info.py` with the provided script; do not
-edit the generated file directly. Release versions, beta-to-stable promotion,
-tags, validation evidence, and in-Revit verification are defined in
-[Release workflow](docs.ai/RELEASING.md). Published release notes live in
-[CHANGELOG.md](CHANGELOG.md).
+See the [release workflow](docs.ai/RELEASING.md) for version changes, build
+metadata, publication, and verification. The [changelog](CHANGELOG.md)
+records release notes and known limits.
 
 ## DevSandbox prototypes
 
-Use the [prototype creation runbook](docs/processes/create-prototype-tool.md)
+Use the [prototype creation runbook](docs.ai/PROTOTYPE_CREATION.md)
 to start a tool in DevSandbox and the
-[prototype promotion runbook](docs/processes/promote-prototype-tool.md) to
+[prototype promotion runbook](docs.ai/PROTOTYPE_PROMOTION.md) to
 move an evaluated prototype into a regular ribbon panel.
 
 ## Repository layout
@@ -197,7 +192,7 @@ docs/                Contributor/design guides, active plans, and durable knowle
 docs/plans/          Active plans and task ledgers
 docs/knowledge/      Reusable knowledge, decisions, and new handoff snapshots
 version.json         Human-edited version source
-docs.ai/             Agent documentation routing and authoritative release governance
+docs.ai/             Agent routing and runbooks for development and releases
 ```
 
 Command entry points should stay thin: they adapt pyRevit/Revit, WPF, Excel,
