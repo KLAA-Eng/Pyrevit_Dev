@@ -1,0 +1,75 @@
+# Project Architecture Specification: Cross-Platform Structural CAD/FEA App
+
+## 1. Core Stack & Licensing
+* **UI Framework:** Avalonia UI (.NET 8+) — MIT License
+* **CAD & 3D Viewport Kernel:** Open CASCADE Technology (OCCT 7.7+) — LGPL 2.1 License
+* **Target Platforms:** Windows, macOS, Linux (Cross-platform desktop)
+* **Primary Languages:** C# (Application, UI, Domain Model, Solver Orchestration) & C++ (OCCT Interop Wrapper)
+
+---
+
+## 2. High-Level System Architecture
+The application follows a strict separation between the **Analytical/Physical Domain Model**, the **C++ CAD Kernel Wrapper**, and the **Avalonia MVVM Presentation Layer**.
+
+```text
++---------------------------------------------------------------+
+
+|                  Avalonia UI (C# / AXAML)                     |
+|  - Ribbons, Property Grids, Model Tree, Tabular Data Grids    |
++-------------------------------+-------------------------------+
+                                | MVVM Data Binding
++-------------------------------v-------------------------------+
+
+|               Core Structural Domain (Pure C#)                |
+|  - Nodes, Members, Sections, Materials, Load Cases, Results   |
++-------------------------------+-------------------------------+
+                                | P/Invoke (Flat C API)
++-------------------------------v-------------------------------+
+
+|              OCCT Native Interop Bridge (C++)                 |
+|  - B-Rep Geometry Generation, Booleans, Meshing, V3d_View     |
++-------------------------------+-------------------------------+
+                                | Native Window Handle (HWND / NSView / X11)
++-------------------------------v-------------------------------+
+
+|             Avalonia NativeControlHost Viewport               |
++---------------------------------------------------------------+
+```
+
+---
+
+## 3. Implementation Blueprint for Agent
+
+### Step 1: C++ OCCT Interop Layer (`OcctBridge`)
+* **Do not** expose raw C++ classes directly to C#. Create a clean `extern "C"` flat C API compiled into a shared library (`OcctBridge.dll` / `.dylib` / `.so`) using CMake.
+* **Core Responsibilities:**
+  * Initialize `Aspect_DisplayConnection`, `OpenGl_GraphicDriver`, `V3d_Viewer`, and `V3d_View`.
+  * Attach `V3d_View` to an OS-specific window handle passed from Avalonia (`Aspect_Window`).
+  * Manage an `AIS_InteractiveContext` for rendering, highlighting, and sub-shape selection (vertices, edges, faces, whole shapes).
+  * Expose C functions for structural primitives (e.g., `CreateBeamExtrusion`, `ApplyBooleanCut`, `UpdateMemberColor`, `RenderFrame`, `ResizeViewport`).
+  * Forward mouse/keyboard input events (`OnMouseMove`, `OnMouseDown`, `OnMouseWheel`) from C# to OCCT's `AIS_ViewController` for orbit/pan/zoom and selection.
+
+### Step 2: Avalonia Viewport Control (`OcctViewportHost`)
+* Create a C# control inheriting from `Avalonia.Controls.NativeControlHost`.
+* Override `CreateNativeControlCore(IPlatformHandle parent)` to pass `parent.Handle` to `OcctBridge` and initialize the 3D view.
+* Override `DestroyNativeControlCore` to cleanly dispose of OCCT native handles.
+* Hook into Avalonia pointer/wheel events and pass coordinates (scaled by `VisualRoot.RenderScaling` for HiDPI screens) into the C++ `AIS_ViewController`.
+* Trigger viewport redraws on resize and camera/model state changes.
+
+### Step 3: Domain Model & Synchronization
+* Keep the source of truth in pure C# (e.g., `StructuralModel`, `Node`, `FrameElement`, `ShellElement`).
+* Maintain a bidirectional lookup map (`Dictionary<Guid, IntPtr>`) linking C# domain entity IDs to native `AIS_Shape` pointers in `OcctBridge`.
+* When a user selects a shape in OCCT, fire a callback/event back to C# with the entity `Guid` to update Avalonia property grids and data tables.
+
+---
+
+## 4. Reference Implementations & Tooling
+* **Reference Architecture:** Follow the pattern demonstrated in `BIMCoderLiang/OCCT-Avalonia` (NativeControlHost + C++ P/Invoke bridge).
+* **Build System:** Use CMake for the C++ `OcctBridge` project, linking against `TKernel`, `TKMath`, `TKBRep`, `TKTopAlgo`, `TKPrim`, `TKBO`, `TKV3d`, and `TKOpenGl`.
+* **Package Management:** Use `vcpkg` or prebuilt OCCT binaries to resolve cross-platform C++ dependencies cleanly across Windows, macOS, and Linux.
+
+---
+
+## 5. Initial Milestone Deliverables
+1. **CMake + C++ Bridge:** Minimal shared library that initializes an empty `V3d_View` with a coordinate triad (`AIS_Trihedron`) and renders a single extruded wide-flange steel profile (`BRepPrimAPI_MakePrism`).
+2. **Avalonia Host:** Working cross-platform Avalonia window embedding `OcctViewportHost` with smooth mouse orbit, pan, zoom, and entity click-selection returning an ID to a C# label.
