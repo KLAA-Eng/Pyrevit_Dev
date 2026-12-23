@@ -68,12 +68,48 @@ review a narrow alternative rather than silently changing runtimes or forking.
 
 ## Dependency and loading strategy
 
-Prefer official BHoM release binaries with matching schema/engine/adapter versions.
-The local main checkouts describe a candidate 9.3-era set, while public RAM
-develop differed during discovery. Resolve an actual coherent release and record
-exact tags/commits, download URLs, assembly identities, SHA-256 hashes, transitive
-packages, and notices in a local `dependency-lock.json` before using its binaries.
-Do not label a guessed release number as a verified dependency set.
+**Source decision (12.23.2026, user):** obtain BHoM from GitHub source
+([github.com/BHoM](https://github.com/BHoM)), kept as local repositories, never
+from NuGet or the installer. Clone each repository once as a sibling of the
+extension, `C:\Users\kbui\Dev _ PyRevit\.ref.bhom.<repository>`, following the
+discovery convention; the user approved creating these folders outside strHUB.
+Check each out at its `v9.3.β.0` release tag (detached, no local edits):
+
+| Repository | Tag commit | Projects needed (subset only) |
+| --- | --- | --- |
+| `BHoM/BHoM` | `6da99e04ba` | oM projects actually referenced |
+| `BHoM/BHoM_Engine` | `d5e38ac46c` | engines actually referenced (e.g. Base, Reflection, Serialiser, Versioning, Geometry, Spatial, Physical, Structure) |
+| `BHoM/BHoM_Adapter` | `99ed86d252` | `BHoM_Adapter`, `Adapter_Engine`, `Adapter_oM` |
+| `BHoM/Localisation_Toolkit` | `66421e359f` | `Units_Engine`, `Units_oM` |
+| `BHoM/RAM_Toolkit` | `a5746e25a4` | `RAM_oM`, `RAM_Engine`, `RAM_Adapter` |
+
+Resolve full commit SHAs from the tags and record them, assembly identities,
+SHA-256 hashes of built outputs, and LGPL notices in `dependency-lock.json`.
+Export source from the local clones with `git archive` into
+`artifacts/dependencies/src/`; never build in, or modify, a clone. Build only the needed projects, in
+dependency order, so engines with unneeded third-party packages (e.g.
+`Humans_Engine`, `Verification_Engine`, `Search_Engine`) stay out of the closure.
+
+The upstream projects still declare third-party `PackageReference`s (for
+example MongoDB.Bson, Mono.Reflection, Mono.Cecil, DeepCloner,
+CompareNETObjects, UnitsNet, Microsoft.Windows.Compatibility) and RAM
+references the community `Interop.RamDataAccessLib_v15_x64` interop package.
+**Third-party decision (12.23.2026, user):** download the exact package files
+once into a local offline folder, `C:\Users\kbui\Dev _ PyRevit\.ref.bhom.packages`,
+and record their SHA-256 hashes in the lock. Builds restore only from that
+folder, with nuget.org and all other feeds disabled in a strHUB-owned
+`NuGet.config`; no build contacts NuGet.
+
+**RAM interop decision (12.23.2026, user):** build `RAM_Engine` and
+`RAM_Adapter` against the installed RAM 2025 interop,
+`C:\Program Files\Common Files\Bentley\Engineering\RAMDataAccess_2_0\RamDataAccess.dll`,
+not the community `Interop.RamDataAccessLib_v15_x64` package, which is
+therefore excluded from the offline package folder. Reference it in place and
+never copy or redistribute it. The swap is made by a strHUB-owned build override
+that removes the upstream `PackageReference` and adds a reference to the
+installed file; the exported upstream source is not edited. Upstream code was
+written against the v15 interface, so a compile error or type/namespace mismatch
+is recorded evidence and returns to a human decision, not a silent source patch.
 
 Required closure includes core oM/engines, Structure/Geometry/Spatial/Physical
 types and helpers actually used, serialization and its packages, adapter modules,
@@ -94,9 +130,12 @@ offers `ToJson`/`FromJson`. Test these actual facilities before introducing
 replacement infrastructure. Do not assume that custom paths for one loader
 also redirect dataset, settings, or versioning lookups.
 
-Do not run upstream solution builds with their deployment targets. If suitable
-release binaries are unavailable, assess a source-build recipe against licenses,
-references and post-build effects before executing it. A need to change runtime
+Do not run upstream solution builds with their deployment targets. Upstream
+projects resolve BHoM references through `$(ProgramData)\BHoM\Assemblies` and
+copy outputs to `C:\ProgramData\BHoM\Assemblies` after building. The intended
+recipe redirects the former to a staging folder under `artifacts/` and disables
+the latter with an override target; both are unverified until Task 1 proves
+nothing is written outside strHUB. A need to change runtime
 behavior or install outside strHUB returns to a decision checkpoint.
 
 ## Geometry, mapping, and transfer contract
@@ -193,6 +232,7 @@ do not change the architecture or acceptance requirements.
 
 | Group | Dependency-ordered tasks | Human checkpoint |
 | --- | --- | --- |
+| Preliminary | [0: raw Revit snapshot JSON](todo.md#task-0) (converted to BHoM in Task 5) | Reviewed at [local worker](todo.md#checkpoint-a-worker) |
 | A: local foundation | [1: dependencies](todo.md#task-1), [2: build harness](todo.md#task-2), [3: worker activation](todo.md#task-3) | [Local worker](todo.md#checkpoint-a-worker) |
 | A: transfer boundary | [4: envelope/report contract](todo.md#task-4), [5: BHoM payload](todo.md#task-5), [6: Revit bridge](todo.md#task-6) | [Boundary readiness](todo.md#checkpoint-a-boundary) |
 | A: actual host | [7: diagnostic command](todo.md#task-7), [8: host/worker round trip](todo.md#task-8) | [A: runtime qualification](todo.md#checkpoint-a) |
@@ -282,7 +322,7 @@ not rollback. Cleanup of owned development assets is a separate explicit action.
 Spec: approved by the user's statement, "I approve the spec. Create the plan
 documents." Plan revision 1 and its compatibility design: approved by the
 user's statement, "i approve the plan create the tasks dpocument".
-Detailed task breakdown revision 1: [todo.md](todo.md), pending task approval.
+Detailed task breakdown revision 2: [todo.md](todo.md), pending task approval.
 Implementation: not started.
 
 The architecture, slice order and checkpoints are approved for task breakdown.

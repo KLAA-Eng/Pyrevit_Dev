@@ -1,6 +1,7 @@
 # strHUB qualification tasks
 
-Revision: 1. Date: 10.29.2026. Status: **Draft for task approval**.
+Revision: 2. Date: 12.23.2026. Status: **Draft for task approval**.
+Revision 2 adds the minor preliminary [Task 0](#task-0) Revit snapshot.
 Capability: `strhub-revit-ramss-proof`.
 Requirements: [approved spec](../SPEC.md).
 Design: [approved plan revision 1](plan.md).
@@ -9,7 +10,7 @@ Evidence cases: [compatibility design](compatibility.md).
 This is the sole task/checkpoint completion authority. All tasks are initially
 unchecked; implementation, dependency staging and live probes have not started.
 Plan approval authorizes this breakdown, not execution. Task approval is required
-before Task 1. At every checkpoint below, present evidence and wait for human
+before Task 0 or Task 1. At every checkpoint below, present evidence and wait for human
 approval before beginning the next group. Do not repeat an already recorded
 approval unless the baseline or relevant design changes.
 
@@ -46,9 +47,44 @@ paths if PATH is unavailable; do not change the user's global environment.
 | WORKER | `powershell.exe -NoProfile -File .\scripts\qualify.ps1 -Scenario WorkerRuntime -RunId ('worker-' + [guid]::NewGuid().ToString('N'))` |
 | SYNTHETIC | `powershell.exe -NoProfile -File .\scripts\qualify.ps1 -Scenario SyntheticBay -RunId ('synthetic-' + [guid]::NewGuid().ToString('N'))` |
 | FAILURES | `powershell.exe -NoProfile -File .\scripts\qualify.ps1 -Scenario Failures -RunId ('failures-' + [guid]::NewGuid().ToString('N'))` |
+| PYTEST | From the extension root: `python -B -m unittest discover -s 'KL&A Tools_dev.tab/05 DevSandbox.panel/strHUB.pulldown/tests' -p 'test_*.py'` |
 | METADATA | From the extension root: `python -B scripts/check_tool_metadata.py` |
 | DIFF | From the extension root: `git diff --check -- 'KL&A Tools_dev.tab/05 DevSandbox.panel/strHUB.pulldown'` |
 | HOST | In the actual Revit 2026 host, run the stage supported by DevSandbox > strHUB > Export to RAM SS; retain host/runtime/loaded-path evidence |
+
+## Preliminary: raw Revit source snapshot
+
+<a id="task-0"></a>
+
+### Task 0: Capture a raw Revit source snapshot as JSON
+
+Dependencies: task approval; independent of Tasks 1-3 and needs no BHoM
+dependency. Scope: Small (minor preliminary step), 6 authored files, four of
+them command metadata/helpers.
+Coverage: Q-08 (preliminary source observation only); AC-002, AC-003.
+
+- [ ] Create the minimal DevSandbox command bundle with matching titles, v0.0,
+  versioned tooltip, author and adjacent operational SPEC referencing the parent
+  qualification spec. Its only stage reads the current selection and writes a
+  versioned snapshot JSON to a new owned `artifacts/snapshots/<run-id>/` folder;
+  keep IronPython 2.7 compatibility.
+- [ ] For each selected element record document identity, ElementId/UniqueId,
+  category, family/type, structural type and type name, plus the raw stored
+  physical data: beam location-curve endpoints, column insertion point with
+  base/top levels and offsets, and referenced level names/elevations, in Revit
+  internal units with the units stated. Ineligible or unreadable elements are
+  listed with a reason, not dropped.
+- [ ] Read-only: no transaction, datum/unit conversion, BHoM objects or RAM
+  activity. The snapshot is a raw source record, not a strHUB engineering schema;
+  Task 5 converts it to BHoM, and Task 14 still qualifies the physical-axis rule.
+
+Verification: PYTEST for the host-independent snapshot formatting, METADATA, then
+HOST on a small selection; compare the JSON with the element properties shown in
+Revit and confirm the document has no unsaved changes afterwards.
+
+Files: `bundle.yaml`, `Export to RAM SS.pushbutton/script.py`,
+`Export to RAM SS.pushbutton/bundle.yaml`, `Export to RAM SS.pushbutton/SPEC.md`,
+`lib/revit_snapshot.py`, `tests/test_revit_snapshot.py`.
 
 ## A: local foundation
 
@@ -56,23 +92,41 @@ paths if PATH is unavailable; do not change the user's global environment.
 
 ### Task 1: Lock and stage BHoM dependencies
 
-Dependencies: task approval. Scope: Medium, 3 authored files.
+Dependencies: task approval. Scope: Medium, 5 authored files.
 Coverage: Q-01; AC-001, AC-010.
 
-- [ ] Resolve one coherent release set with actual origins, versions, hashes,
-  required transitive packages and license/notices; include the required core,
-  Localisation, RAM and Revit helper dependencies rather than guessing from
-  sibling checkouts.
-- [ ] DEPS stages only local host/worker load sets and checks the lock; incomplete
-  pins, missing references and hash mismatches fail explicitly. Do not execute
-  an upstream installer/build or modify a reference checkout.
+- [ ] Build `RAM_Engine`/`RAM_Adapter` against the installed RAM 2025 interop
+  (user decision, 12.23.2026; see the plan) through a strHUB build override that
+  replaces the community `Interop.RamDataAccessLib_v15_x64` reference. Record the
+  DLL's path, assembly identity and hash; do not copy it. Compile or type
+  mismatches with the v15-era source stop the task for a decision.
+- [ ] Clone the five GitHub repositories as sibling `.ref.bhom.<repository>`
+  folders checked out at their `v9.3.β.0` tags, and lock full SHAs, the needed
+  project subset and LGPL/third-party notices. The Revit toolkit is deferred.
+- [ ] Download the exact third-party package closure once into
+  `.ref.bhom.packages` and record each file's SHA-256. A strHUB `NuGet.config`
+  restores only from that folder with every online feed disabled; a missing
+  package fails the build instead of being fetched.
+- [ ] DEPS exports the pinned source with `git archive`, builds the needed
+  projects in dependency order into a staging folder under `artifacts/`, and
+  hashes the outputs into separate host/worker load sets. Incomplete pins,
+  missing references and hash mismatches fail explicitly. Prove the
+  `$(ProgramData)` redirection and disabled post-build copy leave
+  `C:\ProgramData\BHoM` untouched (before/after inventory). Never run an
+  upstream installer or solution deployment, or modify a local clone.
 - [ ] Generated assets are locally ignored; local path/dataset/discovery gaps
   are reported instead of being hidden by a global BHoM install.
 
 Verification: run DEPS; deliberately test an invalid hash in a disposable copy of
-the lock and confirm rejection. Retain the closure/load-set inventory for Q-01.
+the lock and confirm rejection; run the build with the network unavailable or
+an online feed blocked to show it restores only locally; compare
+`C:\ProgramData\BHoM` before and after.
+Retain the closure/load-set inventory for Q-01.
 
-Files: `dependency-lock.json`, `scripts/prepare-dependencies.ps1`, `.gitignore`.
+Files: `dependency-lock.json`, `scripts/prepare-dependencies.ps1`, `NuGet.config`,
+`build/UpstreamOverrides.targets` (ProgramData redirection, disabled post-build
+copy, RAM interop swap), `.gitignore`. The sibling clones and package folder are local sources, not
+authored files.
 
 <a id="task-2"></a>
 
@@ -104,7 +158,8 @@ Dependencies: Tasks 1-2. Scope: Medium, 4 authored files.
 Coverage: Q-03; AC-001, AC-009.
 
 - [ ] A net48/x64 worker with an STA entry point reports runtime, actual COM
-  registration/server and locked interop identities without Revit references.
+  registration/server and locked interop identities without Revit references;
+  confirm the installed RAM 2025 interop recorded in Task 1 is the one loaded.
 - [ ] WorkerRuntime activates, queries and releases DataAccess without creating
   a database or touching user sessions; capture native exception/HRESULT details.
 - [ ] Qualification runs use unique owned directories and return explicit
@@ -121,7 +176,7 @@ Files: `src/StrHub.RamWorker/StrHub.RamWorker.csproj`,
 
 ### Preparatory checkpoint: local worker
 
-- [ ] Review Tasks 1-3, dependency closure, output locality and actual worker
+- [ ] Review the Task 0 snapshot, Tasks 1-3, dependency closure, output locality and actual worker
   activation/release evidence; do not infer Revit compatibility from this pass.
 - [ ] Human approval recorded here before Task 4. If a global install, fork or
   different runtime is required, obtain a decision before dependent work.
@@ -156,7 +211,7 @@ Files: `src/StrHub.Core/TransferEnvelope.cs`, `src/StrHub.Core/ReportWriter.cs`,
 
 ### Task 5: Qualify typed BHoM payload serialization
 
-Dependencies: Task 4. Scope: Medium, 5 authored files.
+Dependencies: Tasks 0, 4. Scope: Medium, 5 authored files.
 Coverage: Q-04; AC-001, AC-004.
 
 - [ ] Use BHoM's serializer on representative nodes/bars, sections/materials,
@@ -164,6 +219,10 @@ Coverage: Q-04; AC-001, AC-004.
   and required references in the worker.
 - [ ] Unresolved types, generic fallback objects, identity loss and inconsistent
   dependency identities are explicit failures, not repaired silently.
+- [ ] Convert a retained Task 0 snapshot into typed BHoM nodes/bars and write
+  it with BHoM's serializer as a BHoM JSON file beside the snapshot. Unmapped
+  fields or sections are reported, not defaulted; this is a representative input
+  and does not qualify the physical-axis rule.
 - [ ] Capture a net10 test-host to net48-worker round trip; label it as a
   test-host result, pending actual Revit-host verification in Task 8.
 
@@ -209,12 +268,12 @@ Approval/evidence: pending.
 
 ### Task 7: Add the pyRevit diagnostic entry point
 
-Dependencies: Tasks 4-6 and boundary-readiness checkpoint. Scope: Medium, 5 authored files.
+Dependencies: Tasks 0, 4-6 and boundary-readiness checkpoint. Scope: Medium, 5 authored files.
 Coverage: Q-02; AC-001, AC-003.
 
-- [ ] Create the local pulldown/command bundle with matching titles, v0.0,
-  versioned tooltip, author and adjacent operational SPEC referencing the parent
-  qualification spec; keep IronPython 2.7 compatibility.
+- [ ] Extend the Task 0 command bundle; keep its matching titles, v0.0, versioned
+  tooltip, author and adjacent operational SPEC accurate for the new diagnostic
+  stage; keep IronPython 2.7 compatibility.
 - [ ] The thin command loads the bridge by verified local path and runs its
   current diagnostic stage on the valid Revit API thread, reporting unavailable
   later stages without pretending to export.
@@ -654,10 +713,10 @@ Approval/evidence: pending.
 
 ## Approval record and implementation handoff
 
-Spec and plan revision 1 are approved. Task breakdown revision 1: pending human
+Spec and plan revision 1 are approved. Task breakdown revision 2: pending human
 approval. Implementation has not started; the first executable work after task
-approval is Task 1, followed in dependency order by Tasks 2-3 and the local-worker
-checkpoint. Approval of this task document does not preapprove later checkpoints.
+approval is the minor Task 0 snapshot and Task 1, followed in dependency order by
+Tasks 2-3 and the local-worker checkpoint. Approval of this task document does not preapprove later checkpoints.
 
 Carry [SPEC.md](../SPEC.md), [plan.md](plan.md), this task authority and
 [compatibility.md](compatibility.md) together into implementation or a new session.
