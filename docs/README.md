@@ -8,7 +8,8 @@ Coding guides, reviews, decisions, and handoffs are indexed under `knowledge/`.
 | Area | Purpose |
 | --- | --- |
 | [Contributor guide](CONTRIBUTING.md) | Roles, day-to-day changes, validation, and where to get help. |
-| [Merge a development PR](../docs.ai/DEV_MERGE.md) | Author handoff, independent approval, merge, and verification on the development branch. |
+| [Author a development PR](../docs.ai/DEV_PR_AUTHOR.md) | Prepare a topic branch, run focused checks, and hand off the PR. |
+| [Approve and merge a development PR](../docs.ai/DEV_PR_APPROVER.md) | Independently review, approve, merge, and verify the change on `master-dev`. |
 | [Create a DevSandbox prototype](../docs.ai/PROTOTYPE_CREATION.md) | Template selection, ribbon placement, and validation before review. |
 | [Promote a prototype](../docs.ai/PROTOTYPE_PROMOTION.md) | Move a prototype into a production ribbon panel and verify the destination. |
 | [Release the extension](../docs.ai/RELEASING.md) | Prepare, publish, verify, and synchronize an extension release. |

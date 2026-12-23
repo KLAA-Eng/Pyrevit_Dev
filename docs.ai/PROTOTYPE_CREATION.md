@@ -1,14 +1,14 @@
 # Creating a DevSandbox prototype
 
 This is the development workflow for adding an experimental command for
-evaluation in Revit. Follow the [development merge workflow](DEV_MERGE.md)
-to integrate the prototype into `master-dev`.
+evaluation in Revit. Follow the [author runbook](DEV_PR_AUTHOR.md) to submit the
+prototype for review into `master-dev`.
 
 ## Responsibility and authorization
 
 The PR author creates the bundle, documents its operating limits, and records
 validation evidence. A different authorized reviewer approves and merges the
-PR as defined in the [development merge workflow](DEV_MERGE.md).
+PR using the [approver runbook](DEV_PR_APPROVER.md).
 
 ## Identities and evidence
 

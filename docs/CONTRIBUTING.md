@@ -19,9 +19,10 @@ owner; never push directly to `main`. See the
 
 ## Day-to-day change flow
 
-Follow the [development merge runbook](../docs.ai/DEV_MERGE.md) to prepare a
-topic branch, submit evidence, and hand off the PR to a different authorized
-reviewer for approval and merge.
+Follow the [author runbook](../docs.ai/DEV_PR_AUTHOR.md) to prepare a topic
+branch, submit evidence, and hand off the PR. A different authorized reviewer
+follows the [approver runbook](../docs.ai/DEV_PR_APPROVER.md) to review, approve,
+merge, and verify the change.
 
 Before changing a command, read its adjacent `SPEC.md` and `bundle.yaml`.
 For a new DevSandbox command, follow the

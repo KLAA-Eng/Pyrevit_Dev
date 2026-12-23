@@ -202,10 +202,11 @@ it can be tested without Revit.
 ## Contributing
 
 Read the [contributor guide](docs/CONTRIBUTING.md) and the affected command's
-adjacent `SPEC.md` and `bundle.yaml`. The
-[development merge runbook](docs.ai/DEV_MERGE.md) covers topic PRs into
-`master-dev`. The [release workflow](docs.ai/RELEASING.md) covers delivery
-to `main` and publication. Find code and design references in the
+adjacent `SPEC.md` and `bundle.yaml`. For topic PRs into `master-dev`, use the
+[author runbook](docs.ai/DEV_PR_AUTHOR.md) to submit changes and the
+[approver runbook](docs.ai/DEV_PR_APPROVER.md) to review, merge, and verify them.
+The [release workflow](docs.ai/RELEASING.md) covers delivery to `main` and
+publication. Find code and design references in the
 [team documentation](docs/README.md).
 
 ## Test locally

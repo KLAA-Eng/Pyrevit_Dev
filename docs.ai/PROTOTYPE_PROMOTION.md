@@ -9,7 +9,7 @@ prototype into a regular ribbon panel. The
 The PR author proposes the placement, updates the affected bundles, and
 records the promotion evidence. A different authorized reviewer confirms
 the decision and verifies the merge through the
-[development merge workflow](DEV_MERGE.md).
+[approver runbook](DEV_PR_APPROVER.md).
 
 ## Identities and evidence
 
@@ -79,8 +79,8 @@ shows a pre-move checklist with outstanding acceptance recorded.
    host versions, results, and any pending live acceptance.
 3. In the development PR, link the decision and evidence, identify the
    old and new locations, and describe how to restore the previous bundle
-   and layout if needed. Use the [development merge workflow](DEV_MERGE.md)
-   for independent approval, merge, and verification.
+   and layout if needed. Use the [author runbook](DEV_PR_AUTHOR.md) to submit
+   and hand off the PR.
 
 ## Completion and recovery
 
