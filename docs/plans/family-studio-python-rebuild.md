@@ -105,8 +105,8 @@ accepted.
 | ID | Delivered evidence / completion condition | Blockers | State |
 | --- | --- | --- | --- |
 | FSP-001 | Decision and this plan accepted by the owner. Indexes updated: plans README, knowledge README, docs.ai README. CTA-003 marked superseded in the acceptance plan. Open questions answered. V1 declared archived (frozen in place) with the [inventory](#appendix-a-v1-archive-and-retirement-inventory) accepted. | None | **Done 2026-12-24**: owner accepted in session; indexes, CTA-003, and the compiled-WPF successor note updated in the FSP-001 commit |
-| FSP-002 | Feasibility spike in DevSandbox, recorded as a dated review. In installed Revit and pyRevit (versions recorded), confirm: background `OpenDocumentFile` of a library `.rvt`; view, schedule, and sheet enumeration; `ImageExportOptions` thumbnails; `CopyElements` of a drafting view and a schedule into the active document; `LoadFamily` plus `PromptForFamilyInstancePlacement`; `BasicFileInfo.Extract` version reading across 2024–2027; a modeless window driving `ExternalEvent`; timing for opening a file, listing items, and rendering a single preview. | FSP-001; owner runs Revit | Not started |
-| FSP-003 | `lib/family_studio/` core with no Revit imports: item models (family, type, view, schedule, sheet), in-memory session catalog, and a per-user JSON store for tags, favorites, recent items, and custom thumbnails (atomic write, schema version). The store's keys survive a re-scan. Unit tests pass. | FSP-001 | Not started |
+| FSP-002 | Feasibility spike in DevSandbox, recorded as a dated review. In installed Revit and pyRevit (versions recorded), confirm: background `OpenDocumentFile` of a library `.rvt`; view, schedule, and sheet enumeration; `ImageExportOptions` thumbnails; `CopyElements` of a drafting view and a schedule into the active document; `LoadFamily` plus `PromptForFamilyInstancePlacement`; `BasicFileInfo.Extract` version reading across 2024–2027; a modeless window driving `ExternalEvent`; timing for opening a file, listing items, and rendering a single preview. | FSP-001; owner runs Revit | In progress: spike extension built locally 2026-12-24; owner runs it in Revit 2024 and 2026 (2027 after install) |
+| FSP-003 | `lib/family_studio/` core with no Revit imports: item models (family, type, view, schedule, sheet), in-memory session catalog, and a per-user JSON store for tags, favorites, recent items, and custom thumbnails (atomic write, schema version). The store's keys survive a re-scan. Unit tests pass. | FSP-001 | Locally verified 2026-12-24 under CPython (`tests/family_studio_core_test.py`, 30 tests; full suite 290 OK). IronPython import check in Revit pending with FSP-006 |
 | FSP-004 | Folder scanner ported from V1 to Python: deterministic ordering, `.rvt`/`.rfa` discovery under the chosen folder, symlink and reparse-point rejection, per-file failure containment, SHA-256 duplicate and variant detection. V1's persisted change detection and reconciliation are deferred with the persisted index. Relevant V1 test cases pass. | FSP-003 | Not started |
 | FSP-005 | Search and filter engine: tokenized match over name, category, type, parameter, and tag; facet counts; duplicate and variant flags; bounded result sets. Unit tests pass. | FSP-003 | Not started |
 | FSP-006 | Revit adapters: `.rfa` metadata and preview extraction, library `.rvt` item extraction with thumbnails, `BasicFileInfo` version checks, an upgraded-copy cache for older files, and the Refresh Library orchestration with cancel and progress. Transfer services: load, place, duplicate or rename type, and copy views and schedules with a duplicate-types handler. Every model write runs in one named transaction. | FSP-002, FSP-003 | Not started |
@@ -117,8 +117,11 @@ accepted.
 | FSP-011 | Retirement after FSP-010: apply every **Remove** and **Update** row in [Appendix A](#appendix-a-v1-archive-and-retirement-inventory), and tag **Preserve** rows as historical. Re-run the reference scan (`git grep -i "familystudio\|family studio\|family_studio"`) to confirm that only Preserve rows and the new Python command still match. Keep `src/KLCode.Wpf` for Startup Importer. | FSP-010; owner approval | Not started |
 | FSP-012 | PR from the topic branch into `master-dev` with the decision, SPEC, tests, review record, and acceptance evidence. A technical owner or backup reviewer merges it. | FSP-011 | Not started |
 
-FSP-004 and FSP-005 can proceed in parallel after FSP-003. FSP-006 must wait
-for the FSP-002 findings.
+FSP-002 and FSP-003 run in parallel (owner direction, 2026-12-24). FSP-002
+scripts live in a private, local-only pyRevit extension outside the repository,
+so throwaway spike buttons carry no SPEC or bundle governance; only the dated
+review record of their results is committed. FSP-004 and FSP-005 can proceed in
+parallel after FSP-003. FSP-006 must wait for the FSP-002 findings.
 
 ## Verification and recovery
 
