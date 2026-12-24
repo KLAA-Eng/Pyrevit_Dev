@@ -3,8 +3,10 @@
 Owner-approved behavior (2026-12-24, rebuild plan question 2):
 
 - match: open with no message.
-- older: warn that Revit upgrades the file in memory (slower, never saved);
-  the user chooses Continue or Cancel.
+- older: warn that Revit upgrades the file in memory (never saved), which
+  can take several minutes; the user chooses Continue or Cancel, and the UI
+  makes Cancel the default. FSP-002 measured 471 s to upgrade a 2020 library
+  in Revit 2024, against 5.9 s for the matching 2024 library.
 - newer: block, because Revit cannot open newer files.
 - unknown: the saved version could not be read; open, and report it.
 """
@@ -83,9 +85,12 @@ def gate(file_name, file_version, running_version):
             'status': status,
             'action': CONFIRM,
             'message': ('{} is saved in Revit {}. You are running Revit {}. '
-                        'Revit must upgrade it in memory, which is slower. '
-                        'The library file is not changed. Continue?').format(
-                            file_name, file_version, running_version),
+                        'Revit must upgrade it in memory, which can take '
+                        'several minutes and slow your computer. The library '
+                        'file is not changed. Choosing the Revit {} library '
+                        'is recommended. Continue anyway?').format(
+                            file_name, file_version, running_version,
+                            running_version),
         }
     return {
         'status': status,

@@ -24,6 +24,8 @@ remains the parity reference.
 **In scope**
 
 - Library roots containing `.rfa` folders and library `.rvt` files.
+- Families stored inside library `.rvt` files, as well as `.rfa` files. The
+  FSP-002 baseline library holds 354 families, mostly detail items.
 - Family items from the active project.
 - Search across name, category, type, parameter, and tag, with faceted filters.
 - Thumbnails, a selected-item preview, and details.
@@ -40,6 +42,14 @@ remains the parity reference.
 - Vendor content integration.
 - Shared multi-user curation or approval workflows.
 - Translations beyond the English locale fallback.
+
+**Design principle: adapt to the library, not a convention** (owner direction,
+2026-12-24). Search, filters, and grouping work on whatever names, categories,
+sheets, and parameters a library file contains. Nothing depends on KL&A's
+current naming conventions, which may change. Convention-specific behavior,
+such as hiding housekeeping items (for example `z_` names) or grouping drafting
+views by the library sheet they are placed on, is offered only as an optional
+user setting and is never built in.
 
 **UI standard:** start from `lib/GUI/_templates/KLCodeMainTemplate.xaml`, load
 `WPF_styles.xaml` through `my_WPF.add_wpf_resource()`, and use the shared filter
@@ -109,11 +119,11 @@ accepted.
 | FSP-003 | `lib/family_studio/` core with no Revit imports: item models (family, type, view, schedule, sheet), in-memory session catalog, and a per-user JSON store for tags, favorites, recent items, and custom thumbnails (atomic write, schema version). The store's keys survive a re-scan. Unit tests pass. | FSP-001 | Locally verified 2026-12-24 under CPython (`tests/family_studio_core_test.py`, 30 tests; full suite 290 OK). IronPython import check in Revit pending with FSP-006 |
 | FSP-004 | Folder scanner ported from V1 to Python: deterministic ordering, `.rvt`/`.rfa` discovery under the chosen folder, symlink and reparse-point rejection, per-file failure containment, SHA-256 duplicate and variant detection. V1's persisted change detection and reconciliation are deferred with the persisted index. Relevant V1 test cases pass. | FSP-003 | Not started |
 | FSP-005 | Search and filter engine: tokenized match over name, category, type, parameter, and tag; facet counts; duplicate and variant flags; bounded result sets. Unit tests pass. | FSP-003 | Not started |
-| FSP-006 | Revit adapters: `.rfa` metadata and preview extraction, library `.rvt` item extraction with thumbnails, `BasicFileInfo` version checks, an upgraded-copy cache for older files, and the Refresh Library orchestration with cancel and progress. Transfer services: load, place, duplicate or rename type, and copy views and schedules with a duplicate-types handler. Every model write runs in one named transaction. | FSP-002, FSP-003 | Not started |
+| FSP-006 | Revit adapters: `.rfa` metadata and preview extraction, library `.rvt` item extraction with thumbnails, `BasicFileInfo` version checks, an upgraded-copy cache for older files, and the Refresh Library orchestration with cancel and progress. Transfer services: load, place, duplicate or rename type, and copy views and schedules with a duplicate-types handler. Every model write runs in one named transaction. Background opens handle Revit failures and warnings automatically (logged, never a blocking dialog). FSP-002 found that an upgrade-on-open warnings dialog blocks the script until dismissed. | FSP-002, FSP-003 | Not started |
 | FSP-007 | Modeless WPF window from `KLCodeMainTemplate.xaml` containing: folder prompt, version-mismatch messages, Families/Views toggle, search field, facets, thumbnail/checkbox result list, preview and detail pane, action buttons, progress/status, `ExternalEvent` dispatcher. Window logic stays in a view-model helper with tests. The window is registered in the UI Gallery, and the design-system guide is updated. | FSP-005, FSP-006 | Not started |
 | FSP-008 | New `Family Studio.pushbutton` in DevSandbox: `script.py` (`__title__`, `__version__` only), `bundle.yaml` (title, author, versioned tooltip), icon, and `SPEC.md` from the template with the tool ID, path aliases, version inputs, and history. It sits beside the existing invokebutton during parity. | FSP-007 | Not started |
 | FSP-009 | Local verification: full Python test suite and repository checks pass; `git diff` reviewed; review record filed under `docs/knowledge/reviews/`. | FSP-008 | Not started |
-| FSP-010 | Live Revit acceptance in each required version: open, search, filter, preview, refresh with cancel, load/place cancellation, view and schedule copy, duplicate-type reporting, transaction rollback, 100% and high-DPI rendering, keyboard focus, Close. Screenshots and results recorded. | FSP-009; owner hosts and fixtures | Not started |
+| FSP-010 | Live Revit acceptance in each required version: open, search, filter, preview, refresh with cancel, load/place cancellation, view and schedule copy, duplicate-type reporting, transaction rollback, 100% and high-DPI rendering, keyboard focus, Close. Library access timed three ways: local copy (FSP-002 baseline 5.9 s for a matching library), shared server over a direct connection, and shared server over VPN. Screenshots and results recorded. | FSP-009; owner hosts and fixtures | Not started |
 | FSP-011 | Retirement after FSP-010: apply every **Remove** and **Update** row in [Appendix A](#appendix-a-v1-archive-and-retirement-inventory), and tag **Preserve** rows as historical. Re-run the reference scan (`git grep -i "familystudio\|family studio\|family_studio"`) to confirm that only Preserve rows and the new Python command still match. Keep `src/KLCode.Wpf` for Startup Importer. | FSP-010; owner approval | Not started |
 | FSP-012 | PR from the topic branch into `master-dev` with the decision, SPEC, tests, review record, and acceptance evidence. A technical owner or backup reviewer merges it. | FSP-011 | Not started |
 

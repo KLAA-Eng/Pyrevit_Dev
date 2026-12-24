@@ -50,6 +50,8 @@ class VersionRuleTests(unittest.TestCase):
         self.assertEqual(decision['action'], versions.CONFIRM)
         self.assertIn('2024', decision['message'])
         self.assertIn('2026', decision['message'])
+        self.assertIn('several minutes', decision['message'])
+        self.assertIn('Revit 2026 library is recommended', decision['message'])
 
     def test_newer_version_is_blocked(self):
         decision = versions.gate('Details.rvt', 2027, 2025)
