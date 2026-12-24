@@ -29,6 +29,12 @@ owns the remaining verification tasks; archived status statements and the
 handoff snapshot do not declare current completion. The original design assets
 remain together in the [design reference package](../docs/knowledge/handoffs/family-studio-startup-importer/README.md).
 
+Family Studio is being rebuilt in IronPython under the
+[Family Studio Python rebuild plan](../docs/plans/family-studio-python-rebuild.md)
+and its [decision record](../docs/knowledge/family-studio-python-rebuild-decision.md).
+That plan supersedes the compiled-tools plan's Family Studio task. The C# V1
+is frozen in place until its retirement task.
+
 For another resumed effort, verify prior claims against current source and
 select one active plan or tracker. Preserve old evidence and explicitly link
 superseded task/status sections to that authority.
@@ -50,7 +56,9 @@ superseded task/status sections to that authority.
 | [Release and promotion reviews](../docs/knowledge/reviews/releases/README.md) | Dated tool-promotion and release review records. |
 | [Plan archive](../docs/plans/archive/README.md) | Prior V1 and green-window implementation plans, retained as historical context. |
 | [Compiled-tools handoff](../docs/knowledge/family-studio-startup-importer-handoff.md) | Recorded 2026-09-01 source/build evidence and remaining live checks. |
-| [Compiled-WPF decision](../docs/knowledge/compiled-wpf-decision.md) | Recorded adapter decision, alternatives, and historical validation matrix. |
+| [Compiled-WPF decision](../docs/knowledge/compiled-wpf-decision.md) | Recorded adapter decision, alternatives, and historical validation matrix. Superseded for Family Studio only. |
+| [Family Studio Python rebuild plan](../docs/plans/family-studio-python-rebuild.md) | Active task authority for the IronPython rebuild and V1 retirement inventory. |
+| [Family Studio Python rebuild decision](../docs/knowledge/family-studio-python-rebuild-decision.md) | Accepted rationale for the IronPython rebuild. |
 | [Design reference package](../docs/knowledge/handoffs/family-studio-startup-importer/README.md) | Original HTML prototypes, design notes, and supporting assets. |
 
 Read the relevant command's adjacent `SPEC.md` and current source before using

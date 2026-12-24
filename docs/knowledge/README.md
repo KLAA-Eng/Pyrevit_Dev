@@ -28,7 +28,8 @@ the [active plan or tracker](../plans/README.md); update task status only there.
 | [Comment guide](python-comments.md) | Living comments, docstrings, and command-documentation conventions. |
 | [Design-system guide](../DESIGNSYSTEM.md) | Living UI tokens, resources, and component inventory. |
 | [Review archive](reviews/README.md) | Dated audits, release reviews, promotion reviews, and their evidence. |
-| [Compiled-WPF decision](compiled-wpf-decision.md) | Recorded compiled adapter rationale, alternatives, and source-checkpoint validation. |
+| [Compiled-WPF decision](compiled-wpf-decision.md) | Recorded compiled adapter rationale, alternatives, and source-checkpoint validation. Superseded for Family Studio only. |
+| [Family Studio Python rebuild decision](family-studio-python-rebuild-decision.md) | Accepted 2026-12-24 decision to rebuild Family Studio in IronPython with an in-memory catalog and the shared WPF template. |
 | [Compiled-tools handoff](family-studio-startup-importer-handoff.md) | The 2026-09-01 implementation snapshot; follow its linked plan for task status. |
 | [Design reference package](handoffs/family-studio-startup-importer/README.md) | Original Family Studio and Startup Importer prototypes, design notes, and assets. |
 

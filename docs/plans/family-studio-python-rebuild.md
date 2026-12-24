@@ -1,0 +1,211 @@
+# Family Studio Python rebuild
+
+- Task authority: this plan; no separate tracker is selected.
+- Responsible team: KL&A engineering. Execution: repository owner with an AI
+  assistant.
+- Established: 2026-12-24 on `dev.family-studio-review` from `master-dev`
+  `00c8d6d`.
+- State: **Accepted 2026-12-24.** FSP-001 is complete; FSP-002 is next.
+- Decision: [Family Studio Python rebuild decision](../knowledge/family-studio-python-rebuild-decision.md)
+  (Accepted).
+
+## Goal and scope
+
+Replace the C# Family Studio V1 with an IronPython pyRevit command. It is a
+searchable, previewable browser for families and for views, schedules, and
+sheets in library `.rvt` files, and it transfers the selected items into the
+active model.
+
+The behavior contract will live in the new command's adjacent `SPEC.md`
+(task FSP-008). Until then, the current
+[V1 SPEC](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md>)
+remains the parity reference.
+
+**In scope**
+
+- Library roots containing `.rfa` folders and library `.rvt` files.
+- Family items from the active project.
+- Search across name, category, type, parameter, and tag, with faceted filters.
+- Thumbnails, a selected-item preview, and details.
+- Tags, custom thumbnails, favorites, and recent items.
+- Multi-select checkbox transfer (the Insert Views from File analog).
+- Load, Load & Place, Duplicate type, and Rename type.
+- Copying drafting views, legends, schedules, and sheets, with duplicate-type
+  handling reported.
+
+**Out of scope for this effort**
+
+- Editing or saving library source files.
+- Transferring model-dependent views (plans, sections, 3D) as model content.
+- Vendor content integration.
+- Shared multi-user curation or approval workflows.
+- Translations beyond the English locale fallback.
+
+**UI standard:** start from `lib/GUI/_templates/KLCodeMainTemplate.xaml`, load
+`WPF_styles.xaml` through `my_WPF.add_wpf_resource()`, and use the shared filter
+field, list, checkbox, button, header, and close styles. Any local override is
+documented under "Local GUI Overrides" in the
+[design-system guide](../DESIGNSYSTEM.md).
+
+## Owner questions (all answered 2026-12-24)
+
+1. Where do library roots live (local, network share, ACC/BIM 360), and should
+   the index be per-user (`%APPDATA%`) or shared beside the library?
+   **Answered 2026-12-24:** libraries are on the KL&A shared server. Family
+   Studio prompts the user for the directory holding the library `.rvt` or
+   `.rfa` files; library locations are not hard-coded or preconfigured.
+   **Index: no persisted catalog for now.** Each session prompts for a folder,
+   scans it on demand, and holds the catalog in memory, the way native
+   Insert Views from File behaves. Previews are rendered on demand for the
+   selected item rather than exported for every item up front. A persisted
+   index (shared beside the library or per user) is a deferred option if scan
+   time proves too slow in FSP-002 or FSP-010. Tags, favorites, recent items,
+   and custom thumbnails still persist per user in `%APPDATA%`, keyed by
+   library file path plus item identity.
+2. Which Revit versions must be supported at acceptance (2024, 2025, 2026,
+   2027)?
+   **Answered 2026-12-24:** Revit 2024, 2025, 2026, and 2027. The server keeps
+   a separate library per Revit version, and the user is responsible for
+   choosing the one that matches their running Revit. Family Studio reads each
+   selected file's saved version *before* opening it (`BasicFileInfo.Extract`;
+   check the member's availability across 2024–2027 in FSP-002) and tells the
+   user when it does not match the running Revit:
+   - **Newer than the running Revit:** the file is not opened, because Revit
+     cannot open it. A message names both versions.
+   - **Older than the running Revit:** a warning names both versions and
+     explains that Revit must upgrade the file in memory, which is slower. The
+     source file is never saved. The user chooses Continue or Cancel.
+   - **`.rfa` folders with mixed versions:** each mismatched item is flagged in
+     the results list with its saved version, and a summary appears in the
+     status bar.
+   - **Matching version:** opens with no message.
+   Owner confirmed all four behaviors on 2026-12-24.
+   FSP-010 live acceptance runs in all four versions.
+3. Which library `.rvt` files and `.rfa` folders can serve as non-confidential
+   test fixtures?
+   **Answered 2026-12-24:** the owner will save a full, untrimmed copy of the
+   production library to their local desktop, so testing matches real use. The
+   owner supplies its location only when sandbox testing (FSP-002) needs it.
+   Fixtures stay out of Git. Review records describe the library generically
+   rather than recording workstation paths. Because the copy is untrimmed,
+   screenshots and evidence in committed review records must not show
+   confidential content; the owner reviews them before commit.
+4. Should the window be a modeless window or a pyRevit dockable pane? This
+   depends on FSP-002 results and the installed pyRevit version.
+   **Answered 2026-12-24:** a modeless floating window launched from the ribbon
+   button. It uses the full `KLCodeMainTemplate.xaml` chrome and runs Revit
+   actions through `ExternalEvent`. A dockable pane is deferred: window logic
+   stays in a host-independent view-model so a pane could be added later.
+
+## Task ledger
+
+States: Not started / In progress / Implemented / Locally verified / Live
+accepted.
+
+| ID | Delivered evidence / completion condition | Blockers | State |
+| --- | --- | --- | --- |
+| FSP-001 | Decision and this plan accepted by the owner. Indexes updated: plans README, knowledge README, docs.ai README. CTA-003 marked superseded in the acceptance plan. Open questions answered. V1 declared archived (frozen in place) with the [inventory](#appendix-a-v1-archive-and-retirement-inventory) accepted. | None | **Done 2026-12-24**: owner accepted in session; indexes, CTA-003, and the compiled-WPF successor note updated in the FSP-001 commit |
+| FSP-002 | Feasibility spike in DevSandbox, recorded as a dated review. In installed Revit and pyRevit (versions recorded), confirm: background `OpenDocumentFile` of a library `.rvt`; view, schedule, and sheet enumeration; `ImageExportOptions` thumbnails; `CopyElements` of a drafting view and a schedule into the active document; `LoadFamily` plus `PromptForFamilyInstancePlacement`; `BasicFileInfo.Extract` version reading across 2024–2027; a modeless window driving `ExternalEvent`; timing for opening a file, listing items, and rendering a single preview. | FSP-001; owner runs Revit | Not started |
+| FSP-003 | `lib/family_studio/` core with no Revit imports: item models (family, type, view, schedule, sheet), in-memory session catalog, and a per-user JSON store for tags, favorites, recent items, and custom thumbnails (atomic write, schema version). The store's keys survive a re-scan. Unit tests pass. | FSP-001 | Not started |
+| FSP-004 | Folder scanner ported from V1 to Python: deterministic ordering, `.rvt`/`.rfa` discovery under the chosen folder, symlink and reparse-point rejection, per-file failure containment, SHA-256 duplicate and variant detection. V1's persisted change detection and reconciliation are deferred with the persisted index. Relevant V1 test cases pass. | FSP-003 | Not started |
+| FSP-005 | Search and filter engine: tokenized match over name, category, type, parameter, and tag; facet counts; duplicate and variant flags; bounded result sets. Unit tests pass. | FSP-003 | Not started |
+| FSP-006 | Revit adapters: `.rfa` metadata and preview extraction, library `.rvt` item extraction with thumbnails, `BasicFileInfo` version checks, an upgraded-copy cache for older files, and the Refresh Library orchestration with cancel and progress. Transfer services: load, place, duplicate or rename type, and copy views and schedules with a duplicate-types handler. Every model write runs in one named transaction. | FSP-002, FSP-003 | Not started |
+| FSP-007 | Modeless WPF window from `KLCodeMainTemplate.xaml` containing: folder prompt, version-mismatch messages, Families/Views toggle, search field, facets, thumbnail/checkbox result list, preview and detail pane, action buttons, progress/status, `ExternalEvent` dispatcher. Window logic stays in a view-model helper with tests. The window is registered in the UI Gallery, and the design-system guide is updated. | FSP-005, FSP-006 | Not started |
+| FSP-008 | New `Family Studio.pushbutton` in DevSandbox: `script.py` (`__title__`, `__version__` only), `bundle.yaml` (title, author, versioned tooltip), icon, and `SPEC.md` from the template with the tool ID, path aliases, version inputs, and history. It sits beside the existing invokebutton during parity. | FSP-007 | Not started |
+| FSP-009 | Local verification: full Python test suite and repository checks pass; `git diff` reviewed; review record filed under `docs/knowledge/reviews/`. | FSP-008 | Not started |
+| FSP-010 | Live Revit acceptance in each required version: open, search, filter, preview, refresh with cancel, load/place cancellation, view and schedule copy, duplicate-type reporting, transaction rollback, 100% and high-DPI rendering, keyboard focus, Close. Screenshots and results recorded. | FSP-009; owner hosts and fixtures | Not started |
+| FSP-011 | Retirement after FSP-010: apply every **Remove** and **Update** row in [Appendix A](#appendix-a-v1-archive-and-retirement-inventory), and tag **Preserve** rows as historical. Re-run the reference scan (`git grep -i "familystudio\|family studio\|family_studio"`) to confirm that only Preserve rows and the new Python command still match. Keep `src/KLCode.Wpf` for Startup Importer. | FSP-010; owner approval | Not started |
+| FSP-012 | PR from the topic branch into `master-dev` with the decision, SPEC, tests, review record, and acceptance evidence. A technical owner or backup reviewer merges it. | FSP-011 | Not started |
+
+FSP-004 and FSP-005 can proceed in parallel after FSP-003. FSP-006 must wait
+for the FSP-002 findings.
+
+## Verification and recovery
+
+- Run the focused `tests/` modules for `lib/family_studio` after each core task,
+  then the full suite before FSP-009.
+- Live mutation tests use disposable projects only. Library source files are
+  opened read-only and never saved.
+- The V1 invokebutton stays in place until FSP-011, so DevSandbox always has a
+  working Family Studio path. Rolling back the effort means reverting the topic
+  branch. The V1 source is untouched until retirement.
+- Release gates are those in [RELEASING.md](../../docs.ai/RELEASING.md). This plan
+  does not authorize release or promotion beyond DevSandbox.
+
+## Appendix A: V1 archive and retirement inventory
+
+V1 is **archived by freezing it in place**. Its source, bundle, and binaries
+stay where they are and are not edited during the rebuild. Moving them now
+would break `startup.py`, two test suites, and the UI Gallery launcher while
+the V1 button is still the working fallback. This inventory was captured
+2026-12-24 at `00c8d6d` by scanning tracked files and references. Re-scan
+before acting on it.
+
+Dispositions:
+
+- **Remove**: delete in FSP-011.
+- **Update**: edit to drop V1 references in FSP-011.
+- **Preserve**: dated evidence or history. It is never deleted; tag it as
+  superseded where the docs governance requires.
+
+### A.1 V1 source: `src/KLCode.FamilyStudio/` (58 tracked files)
+
+| Path | Contents | Disposition | Port to Python first? |
+| --- | --- | --- | --- |
+| `KLCode.FamilyStudio.sln`, `Directory.Build.props`, `Directory.Build.targets`, `DEPENDENCIES.md`, `README.md` | Solution and build configuration | Remove | No |
+| `App/KLCode.FamilyStudio.Indexer/` (6) | Filesystem indexer CLI | Remove | Yes: scan and reconcile rules feed FSP-004 |
+| `Library/KLCode.FamilyStudio.Core/` (15) | Config, indexing, models, search, repository interfaces | Remove | Yes: models feed FSP-003, search feeds FSP-005 |
+| `Library/KLCode.FamilyStudio.Database/` (4) | SQLite repository and migrations | Remove | Partly: migration-versioning idea only |
+| `Revit/KLCode.FamilyStudio.Revit/` (17) | Commands, services, WPF views, `.addin` manifest | Remove | Yes: LoadFamily acceptance rule and preview export feed FSP-006 |
+| `Tests/KLCode.FamilyStudio.Core.Tests/` (8), `Tests/KLCode.FamilyStudio.Database.Tests/` (3) | C# tests | Remove | Yes: test cases are re-expressed as Python tests |
+
+### A.2 V1 command bundle: `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/`
+
+| Path | Disposition | Note |
+| --- | --- | --- |
+| `bin/` (27 files): FamilyStudio Core/Database/Revit DLLs and PDBs; `KLCode.Wpf*` copies; SQLite and `System.*` runtime DLLs | Remove | Confirm that Startup Importer ships its own `KLCode.Wpf*` copies before deleting |
+| `bundle.yaml` | Remove | Replaced by the new pushbutton bundle |
+| `SPEC.md` | Remove, history carried over | Its version history row moves into the new pushbutton `SPEC.md`, and the old path becomes a path alias |
+| `PLAN.md` | Remove | Navigation pointer only |
+| `icon.png`, `icon.dark.png` | Reuse or remove | Can move to the new bundle |
+| Release tab `KL&A Tools.tab/...` | None present | Nothing to remove |
+
+### A.3 Live references outside V1 (Update in FSP-011)
+
+| File | Reference | Required change |
+| --- | --- | --- |
+| `startup.py` (lines ~56–95) | At every pyRevit startup: preloads V1 DLLs, sets `KLCODE_FAMILY_STUDIO_DATABASE` and `KLCODE_FAMILY_STUDIO_NATIVE_SQLITE`, prepends the V1 `bin` to `PATH` | Remove the block; the Python command needs no startup preload |
+| `tests/compiled_command_bundles_test.py` | Expects the Family Studio invokebutton and csproj | Drop the Family Studio case and keep Startup Importer |
+| `src/KLCode.Wpf/Tests/KLCode.Wpf.Source.Tests/DesignSystemResourceContractTests.cs` | Checks the V1 XAML and csproj | Drop the Family Studio paths and keep the Startup Importer contracts |
+| `lib/ui_gallery/launchers.py` | Catalogs the V1 compiled window; the alert entry names Family Studio | Replace with the new Python window entry |
+| `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/bundle.yaml` | Layout lists the invokebutton | Point to the new pushbutton |
+| `KL&A Tools_dev.tab/.../UI Gallery.pushbutton/SPEC.md` | Mentions the V1 window | Update the catalog description |
+| `README.md` | Command list | Describe the Python command |
+| `docs/DESIGNSYSTEM.md` | Compiled-window table and alert row | Remove the V1 row; add the Python window under Windows |
+| `docs/knowledge/compiled-wpf-decision.md` | Lists Family Studio as a compiled consumer | Successor note added in FSP-001; preserve the record |
+| `docs/plans/compiled-tools-acceptance.md` | CTA-003 and the Family Studio scope links | CTA-003 marked superseded in FSP-001; drop the Family Studio scope links in FSP-011 |
+| `docs.ai/README.md`, `docs/knowledge/README.md`, `docs/plans/README.md` | Index rows | New decision and plan added in FSP-001; revise the old Family Studio wording in FSP-011 |
+| `CHANGELOG.md` | Past entries | Preserve; add a new entry at delivery |
+
+### A.4 Historical evidence (Preserve, never delete)
+
+- `docs/knowledge/family-studio-startup-importer-handoff.md`
+- `docs/knowledge/handoffs/family-studio-startup-importer/`, including `Family Studio.dc.html`
+- `docs/knowledge/reviews/2026-10-05/` (README, reviews, finding register, `evidence/*.csv`)
+- `docs/knowledge/reviews/design-system/2026-10-26-design-system-and-gui-review.md`
+- `docs/plans/archive/`: `family-studio-v1.md`, `family-studio-green-browser.md`, `compiled-wpf-foundation.md`, `startup-importer-green-windows.md`, README
+
+### A.5 Outside the repository
+
+| Item | Disposition |
+| --- | --- |
+| Per-user `%APPDATA%\KLCode\FamilyStudio\*.sqlite` and thumbnail caches | Not migrated. Document in the new SPEC that users may delete them. The new command uses its own index location. |
+| `KLCode.FamilyStudio.Revit2024.addin` deployments under ProgramData, if any were installed | Owner to confirm whether any exist; remove them manually |
+
+## Prior context
+
+- [Compiled-tools acceptance plan](compiled-tools-acceptance.md): CTA-003 is
+  superseded on acceptance.
+- [Compiled-tools handoff](../knowledge/family-studio-startup-importer-handoff.md)
+- [Design reference package](../knowledge/handoffs/family-studio-startup-importer/README.md)
+- [Plan archive](archive/README.md)

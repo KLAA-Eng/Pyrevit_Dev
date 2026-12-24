@@ -10,6 +10,10 @@
 > is resolved. Current verification belongs to the
 > [acceptance plan](../plans/compiled-tools-acceptance.md); current UI guidance
 > belongs to the [design-system guide](../DESIGNSYSTEM.md).
+>
+> **Successor (2026-12-24):** for Family Studio only, this record is superseded
+> by the [Family Studio Python rebuild decision](family-studio-python-rebuild-decision.md).
+> The compiled adapter remains in force for Startup Importer.
 
 ## Completed foundation decision record
 
