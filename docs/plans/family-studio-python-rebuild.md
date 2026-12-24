@@ -3,7 +3,7 @@
 - Task authority: this plan; no separate tracker is selected.
 - Responsible team: KL&A engineering. Execution: repository owner with an AI
   assistant.
-- Established: 2026-12-24 on `dev.family-studio-review` from `master-dev`
+- Established: 2026-12-24 on `dev.family-studio` from `master-dev`
   `00c8d6d`.
 - State: **Accepted 2026-12-24.** FSP-001 is complete; FSP-002 is next.
 - Decision: [Family Studio Python rebuild decision](../knowledge/family-studio-python-rebuild-decision.md)

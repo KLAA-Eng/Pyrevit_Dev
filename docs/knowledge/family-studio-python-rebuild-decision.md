@@ -1,7 +1,7 @@
 # Family Studio Python rebuild decision
 
 > Status: **Accepted** by the repository owner on 2026-12-24. Owner: KL&A
-> engineering, repository owner. Branch: `dev.family-studio-review` from
+> engineering, repository owner. Branch: `dev.family-studio` from
 > `master-dev` at `00c8d6d`. This record supersedes the
 > [compiled-WPF decision](compiled-wpf-decision.md) **for Family Studio only**.
 > The compiled adapter (`src/KLCode.Wpf`) and Startup Importer are unaffected.
