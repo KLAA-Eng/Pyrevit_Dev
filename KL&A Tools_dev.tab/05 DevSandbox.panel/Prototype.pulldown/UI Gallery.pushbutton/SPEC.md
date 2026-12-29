@@ -31,8 +31,8 @@ Provides a safe launcher gallery for the pyRevit and KL&A dialog families used
 by this extension. Seeded previews use fictional data and never start a Revit
 transaction or call a document-changing command. pyRevit forms that require
 active model state or an interactive Revit pick are cataloged but disabled.
-The gallery also catalogs the compiled Family Studio, Startup Importer, and
-shared compiled-alert windows. Those rows remain disabled because their
+The gallery also catalogs the compiled Startup Importer and shared
+compiled-alert windows. Those rows remain disabled because their
 constructors require compiled Revit host state and must not be approximated by
 the IronPython preview harness.
 Manage Keynotes, its record editor, and its paste preview are also cataloged
@@ -79,7 +79,9 @@ that are cataloged for discovery but cannot open from this IronPython command.
 
 The current development checkout adds five catalog-only compiled-WPF surfaces:
 the shared KL&A alert, Family Studio, and the Startup Importer source picker,
-review, and blocking-issues dialogs. `tests/ui_gallery_launchers_test.py`
+review, and blocking-issues dialogs. The compiled Family Studio entry was
+removed on 2026-12-29 with the C# Family Studio; its IronPython successor is
+registered when its window is built. `tests/ui_gallery_launchers_test.py`
 enforces one UI Gallery entry for every repository Window XAML source under
 the pyRevit, shared-library, and compiled-add-in source roots. These catalog
 changes are included in planned v0.4.

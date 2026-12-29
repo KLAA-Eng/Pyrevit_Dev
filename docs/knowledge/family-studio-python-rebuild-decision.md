@@ -10,8 +10,9 @@
 ## Context
 
 Family Studio V1 is a C# solution (`src/KLCode.FamilyStudio`) delivered as a
-DevSandbox `.invokebutton`. Its
-[SPEC](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md>)
+DevSandbox `.invokebutton`. Its SPEC (removed with V1 on 2026-12-29; read it
+in Git at commit `7667be8`, path
+`KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md`)
 describes a SQLite catalog of `.rfa` files, a compiled WPF browser, and
 Load / Load & Place. It does not index `.rvt` content.
 
@@ -63,6 +64,12 @@ Rebuild Family Studio as a pure **IronPython pyRevit pushbutton**:
 Retire `src/KLCode.FamilyStudio` and the `.invokebutton` only after the Python
 command reaches the parity defined in the plan.
 
+> **Amended 2026-12-29 (owner):** V1 was retired early, before parity, once
+> FSP-002 had proven the Python techniques. Its source, bundle, binaries, and
+> live references were removed on `dev.family-studio`; dated history records
+> were kept. DevSandbox on this branch has no Family Studio command until the
+> Python pushbutton (FSP-008) lands. V1 remains readable in Git at `7667be8`.
+
 ## Alternatives considered
 
 1. **Keep and extend the C# solution.** Rejected. It keeps the per-runtime build
@@ -98,10 +105,10 @@ command reaches the parity defined in the plan.
 ## Consequences
 
 - **New command bundle.** A new `Family Studio.pushbutton` replaces the
-  `.invokebutton` after parity. It keeps tool ID `devsandbox.family-studio` and
+  `.invokebutton` (removed early on 2026-12-29; see the amendment above). It keeps tool ID `devsandbox.family-studio` and
   records the bundle change as a path alias, following
   [TOOL_VERSIONING.md](../../docs.ai/TOOL_VERSIONING.md).
-- **Retirement work.** These are removed or updated as described in the plan:
+- **Retirement work** (done 2026-12-29). These were removed or updated as described in the plan:
   `src/KLCode.FamilyStudio`, the bundle `bin` artifacts,
   `tests/compiled_command_bundles_test.py` expectations, `startup.py`
   database selection, `lib/ui_gallery/launchers.py`, the DevSandbox

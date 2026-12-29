@@ -65,7 +65,6 @@ coverage.xml
 pyrightconfig.json
 
 .dotnet
-.family-studio
 
 .venv*
 .vscode

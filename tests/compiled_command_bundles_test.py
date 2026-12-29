@@ -59,7 +59,6 @@ class CompiledCommandBundlesTest(unittest.TestCase):
 
         command_classes = {
             "Startup Importer": "StartupImportCommand",
-            "Family Studio": "FamilyStudioCommand",
         }
 
         for command_name, command_class in command_classes.items():
@@ -119,11 +118,6 @@ class CompiledCommandBundlesTest(unittest.TestCase):
                 "KLA.ModelStartupImporter.Revit",
                 "KLA.ModelStartupImporter.Revit.csproj",
             ),
-            os.path.join(
-                REPO_ROOT, "src", "KLCode.FamilyStudio", "Revit",
-                "KLCode.FamilyStudio.Revit",
-                "KLCode.FamilyStudio.Revit.csproj",
-            ),
         )
 
         for source_path in source_paths:
@@ -141,6 +135,17 @@ class CompiledCommandBundlesTest(unittest.TestCase):
             startup_text.index("_compiled_wpf_assembly),"),
             startup_text.index("_startup_importer_ui_assembly),"),
         )
+
+    def test_retired_compiled_family_studio_is_not_preloaded(self):
+        # The C# Family Studio was removed in favour of the Python rebuild,
+        # which needs no startup preload.
+        startup_text = _read_text(os.path.join(REPO_ROOT, "startup.py"))
+        for retired in ("Family Studio", "FamilyStudio", "FAMILY_STUDIO"):
+            self.assertNotIn(retired, startup_text)
+        self.assertFalse(os.path.exists(
+            os.path.join(PROTOTYPE_ROOT, "Family Studio.invokebutton")))
+        self.assertFalse(os.path.exists(
+            os.path.join(REPO_ROOT, "src", "KLCode.FamilyStudio")))
 
 
 if __name__ == "__main__":

@@ -261,8 +261,7 @@ host-specific bindings and event handlers.
 
 | Window | XAML path | Invoked by | Size | Gallery status |
 | --- | --- | --- | --- | --- |
-| KL&A compiled alert | `src/KLCode.Wpf/Views/KlaAlertWindow.xaml` | Family Studio and Startup Importer commands | `440 x 300` | Catalog only; requires the compiled Revit host. |
-| Family Studio | `src/KLCode.FamilyStudio/Revit/KLCode.FamilyStudio.Revit/Views/FamilyStudioWindow.xaml` | `KLCode.FamilyStudio.Revit.Commands.FamilyStudioCommand` | `1180 x 740` | Catalog only; requires the compiled Revit host. |
+| KL&A compiled alert | `src/KLCode.Wpf/Views/KlaAlertWindow.xaml` | Startup Importer command | `440 x 300` | Catalog only; requires the compiled Revit host. |
 | Startup Importer source picker | `src/KLA.ModelStartupImporter/KLA.ModelStartupImporter.UI/Views/StartupSourcePickerWindow.xaml` | `KLA.ModelStartupImporter.Revit.StartupImportCommand` | `560 x 470` | Catalog only; requires the compiled Revit host. |
 | Startup Importer review | `src/KLA.ModelStartupImporter/KLA.ModelStartupImporter.UI/Views/StartupImportReviewWindow.xaml` | `KLA.ModelStartupImporter.Revit.StartupImportCommand` | `860 x 640` | Catalog only; requires the compiled Revit host. |
 | Startup Importer blocking issues | `src/KLA.ModelStartupImporter/KLA.ModelStartupImporter.UI/Views/BlockingIssuesWindow.xaml` | `KLA.ModelStartupImporter.Revit.StartupImportCommand` | `560 x 520` | Catalog only; requires the compiled Revit host. |

@@ -130,10 +130,6 @@ public sealed class DesignSystemResourceContractTests
     public void ApprovedHandoffWindows_UseExactDimensionsAndRequiredChrome()
     {
         AssertWindowContract(
-            "src/KLCode.FamilyStudio/Revit/KLCode.FamilyStudio.Revit/Views/FamilyStudioWindow.xaml",
-            "1180", "740",
-            "SearchBox", "Results", "GridResults", "Thumbnail", "BatchLoadButton", "EmptyState");
-        AssertWindowContract(
             "src/KLA.ModelStartupImporter/KLA.ModelStartupImporter.UI/Views/StartupSourcePickerWindow.xaml",
             "560", "470",
             "ChecklistStatus", "SettingsStatus");
@@ -152,9 +148,6 @@ public sealed class DesignSystemResourceContractTests
     [TestMethod]
     public void RevitConsumers_ReferenceTheAdapter()
     {
-        AssertProjectReferencesAdapter(
-            "src/KLCode.FamilyStudio/Revit/KLCode.FamilyStudio.Revit/" +
-            "KLCode.FamilyStudio.Revit.csproj");
         AssertProjectReferencesAdapter(
             "src/KLA.ModelStartupImporter/KLA.ModelStartupImporter.Revit/" +
             "KLA.ModelStartupImporter.Revit.csproj");
@@ -188,13 +181,6 @@ public sealed class DesignSystemResourceContractTests
             FindRepositoryRoot(),
             "src/KLCode.Wpf/ThemeBootstrapper.cs"));
         StringAssert.Contains(bootstrapper, "Assembly.GetName().Name");
-
-        string familyProject = File.ReadAllText(Path.Combine(
-            FindRepositoryRoot(),
-            "src/KLCode.FamilyStudio/Revit/KLCode.FamilyStudio.Revit/" +
-            "KLCode.FamilyStudio.Revit.csproj"));
-        StringAssert.Contains(familyProject, "KLCode.Wpf_2024.dll");
-        StringAssert.Contains(familyProject, "KLCode.Wpf.dll");
 
         string startupPackaging = File.ReadAllText(Path.Combine(
             FindRepositoryRoot(),

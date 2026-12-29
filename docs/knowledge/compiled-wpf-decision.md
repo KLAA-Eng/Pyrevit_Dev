@@ -13,7 +13,9 @@
 >
 > **Successor (2026-12-24):** for Family Studio only, this record is superseded
 > by the [Family Studio Python rebuild decision](family-studio-python-rebuild-decision.md).
-> The compiled adapter remains in force for Startup Importer.
+> The compiled adapter remains in force for Startup Importer. The C# Family
+> Studio was removed from the repository on 2026-12-29; Family Studio rows
+> below are historical.
 
 ## Completed foundation decision record
 
