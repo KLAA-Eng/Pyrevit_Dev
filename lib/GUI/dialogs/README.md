@@ -310,35 +310,13 @@ model mutation or live before/after preview; the caller owns any later action.
 
 ## Gallery and verification
 
-Gallery has one row per shared family, with Variant beside State. Search includes
-variant names; each family's variant and state are remembered for the session.
-Selection offers Sheets, Revisions, Open Documents, List Single and List Multiple.
-Message offers Without Details and With Details, each with Normal, Empty, Warning,
-Error, Success, Disabled and Long content; With Details keeps diagnostics in
-Empty. Command Switch offers Commands only and Commands with toggles. KLC-Rename
-offers Views, Sheets and Generic. Other shared
-variants retain five standard states.
-The duplicate Message/Selection templates and Form are retired; Options and
-Review remain. Confirmation/Parameter previews remain removed. Action Choice has
-Commands, Commands + Details, Commands + Checkbox, Full Content and Standard
-Buttons variants, each with the same seven preview states as Message.
+See [WPF Studio and Gallery](../../../docs/DESIGNSYSTEM.md#wpf-studio-and-gallery)
+for the preview families and variants. The [UI Gallery command spec](<../../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md#behavior-and-gui>)
+describes preview behavior, fictional fixtures, and host checks.
 
-Run the Python suite and Windows probe in
-[DESIGNSYSTEM.md](../../../docs/DESIGNSYSTEM.md#validation). Probes check actual
-controls, bounded layout, regression cases and results without showing windows.
-Direct keyboard-handler dispatch does not prove live input/focus. Revit data,
-owner/modal lifetime, pointer-driven resize flicker, keyboard traversal and DPI
-remain explicitly identified host acceptance checks.
-
-The opt-in `-ShowFocusProbe` Windows run briefly opens owned fictional
-windows: UIA identifies the search field, initial Command Switch focus stays on
-the neutral panel, and programmatically focused buttons/checks retain their
-normal borders. Rename also opens with neutral body focus and no field selected.
-Text opens neutrally, with a blank center title and watermark empty/typed checks.
-Action Choice fixtures verify default focus, Enter-only action activation,
-checkbox Space behavior and permitted/blocked cancellation.
-An additional owned Switch fixture checks capture, context-menu preservation,
-outside routed clicks and modal dismissal. This does not establish physical keyboard/pointer routing or
-Revit ownership. Shared button/check/radio/toggle styles use no focus adorner;
-there is no light-green frame around the focused control/checkbox text and no
-white underline/square-border override. Keyboard operation is retained.
+Choose checks from the [design-system validation guide](../../../docs/DESIGNSYSTEM.md#validation).
+For a focused WPF check of owned fictional dialogs, run
+[validate_ui_gallery_wpf.ps1](../../../scripts/validate_ui_gallery_wpf.ps1)
+from the repository root with `-ShowFocusProbe`. It exercises initial focus,
+UI Automation search, the Text watermark, Action Choice activation and
+cancellation, and Command Switch pointer capture and outside-click dismissal.

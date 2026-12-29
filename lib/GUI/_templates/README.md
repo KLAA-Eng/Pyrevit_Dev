@@ -54,10 +54,13 @@ the detail divider can resize.
 
 ## Validation
 
-Run `scripts/validate_ui_gallery_wpf.ps1` from the repository root. Optional
-OutputDirectory saves actual WPF renders of all ten reference states and
-minimum-size specimens. The probe checks binding, actions, chrome, disabled text,
-columns and bounds. It does not establish live Revit ownership, physical input,
-Narrator, DPI or model operations. The [active plan](../../../docs/plans/custom-window-consolidation.md)
-owns current acceptance; [earlier template evidence](../../../docs/knowledge/reviews/design-system/2026-10-28-template-family.md)
-records the historical three-template baseline.
+Use [WPF Studio and Gallery](../../../docs/DESIGNSYSTEM.md#wpf-studio-and-gallery)
+to verify template fixtures. The [validation guide](../../../docs/DESIGNSYSTEM.md#validation)
+describes which checks cover layout, interactions, and live Revit behavior.
+
+To save offscreen WPF renders of the ten template states and minimum-size
+specimens, run [validate_ui_gallery_wpf.ps1](../../../scripts/validate_ui_gallery_wpf.ps1)
+from the repository root with `-OutputDirectory`.
+The [consolidation plan](../../../docs/plans/custom-window-consolidation.md)
+tracks acceptance, and the [earlier template evidence](../../../docs/knowledge/reviews/design-system/2026-10-28-template-family.md)
+records the historical baseline.

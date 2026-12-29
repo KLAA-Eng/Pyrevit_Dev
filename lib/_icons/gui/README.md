@@ -14,26 +14,16 @@ The owner selected the Lucide family, mappings and lighter outline treatment on
 - [`lib/GUI/Resources/klIcons.xaml`](../../GUI/Resources/klIcons.xaml) is generated framework-native WPF geometry only — one
   `klicon<Role>` per role plus the KLCode logo as one self-contained `klcLogo` template — a leaf that defines no
   brushes. Windows need no SVG renderer or added runtime package.
-- `scripts/generate_gui_icons.py` owns semantic role mappings and generation.
-  Run it after changing sources; `--check` detects stale generated resources.
+- [generate_gui_icons.py](../../../scripts/generate_gui_icons.py) owns semantic
+  role mappings and generation. From the repository root, regenerate with
+  `python -B scripts/generate_gui_icons.py` and check the output with
+  `python -B scripts/generate_gui_icons.py --check`.
 
-`KLCodeFoundation.xaml` merges the geometry and owns the presenter, bound to
-tokens (`klcIconSize`, `KlaIconCanvas`, `klcIconStroke`, `KlaDisabledTextBrush`).
-Windows apply it through the sized Components presenters, `klcIcon16` and `klcIcon32` (`xIcon` is the unsized alias the older windows still use). The presenter is the only way to draw a GUI icon: it follows its parent's
-foreground and turns gray when disabled. There are no fixed-color ImageSources
-(removed 2026-10-31).
-
-```xml
-<ContentControl Style="{StaticResource klcIcon16}"
-                Content="{StaticResource kliconSearch}"/>
-```
-
-The presenter uses 16-unit dimensions and a 24-unit source canvas, with a 2-unit
-stroke; `klcIcon32` is the severity size, and `xxxIcon12` / `24` / `48` wait in the xxx tier until a window uses one. Foreground inherits from its parent control; disabled icons use the
-shared `KlaDisabledTextBrush`. Decorative icons do not intercept clicks or focus.
-Do not create per-window copies or replace source SVGs with screenshots.
-See the [design-system usage examples](../../../docs/DESIGNSYSTEM.md#in-window-gui-icons)
-for icon-only and icon/text actions, fixed-color images and accessible naming.
+[KLCodeFoundation.xaml](../../GUI/Resources/KLCodeFoundation.xaml) merges the
+generated geometry and defines the presenter. Disabled icons use
+`klcTextColorDisabled`. Keep artwork in the shared SVG sources. For presenter
+sizes, markup and accessible naming, see the
+[design-system icon guidance](../../../docs/DESIGNSYSTEM.md#in-window-gui-icons).
 
 | Semantic role | Geometry | Status |
 | --- | --- | --- |

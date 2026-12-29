@@ -4,9 +4,9 @@
 
 This repository is a pyRevit extension. User-facing commands live under
 `KL&A Tools_dev.tab/` during development and `KL&A Tools.tab/` in releases.
-Reusable Python helpers live in `lib/`, and scripts in `scripts/` generate
-build metadata. The standard `pyRevitTools` extension provides model preflight
-checks.
+Use the [shared library guide](lib/CONTEXT.md) to find reusable Python helpers,
+WPF resources, and focused checks. Scripts in `scripts/` generate build metadata.
+The standard `pyRevitTools` extension provides model preflight checks.
 
 Use [the agent documentation index](docs.ai/README.md) for documentation
 ownership and release governance. Active plans belong in
