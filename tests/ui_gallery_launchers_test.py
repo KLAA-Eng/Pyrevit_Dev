@@ -87,6 +87,23 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertFalse(by_id['kla-family-studio']['can_launch'])
         self.assertEqual('Compiled Revit host required',
                          by_id['kla-family-studio']['sample_data_label'])
+        for launcher_id in ('kla-keynotes-edit-record', 'kla-keynotes-manager',
+                            'kla-keynotes-paste-preview'):
+            row = by_id[launcher_id]
+            self.assertFalse(row['uses_seed_data'])
+            self.assertFalse(row['can_launch'])
+            self.assertEqual('Host/model data required', row['sample_data_label'])
+
+    def test_keynotes_windows_are_cataloged_without_preview_states(self):
+        by_id = dict((row['id'], row) for row in gallery_entries(PROJECT_ROOT, {}))
+        for launcher_id in ('kla-keynotes-edit-record', 'kla-keynotes-manager',
+                            'kla-keynotes-paste-preview'):
+            row = by_id[launcher_id]
+            self.assertTrue(row['source_path'])
+            self.assertFalse(row['can_launch'])
+            self.assertEqual([], row['states'])
+            self.assertEqual('Host/model data required', row['preview_status'])
+            self.assertTrue(row['unavailable_reason'])
 
     def test_sheet_review_has_no_registered_launcher(self):
         self.assertIsNone(launcher_by_id('kla-sheet-review-preview'))

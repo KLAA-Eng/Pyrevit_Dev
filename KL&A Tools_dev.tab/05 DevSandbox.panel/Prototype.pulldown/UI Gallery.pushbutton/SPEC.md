@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Tool ID | `devsandbox.ui-gallery` |
-| Tool version | `v0.5` |
+| Tool version | `v0.6` |
 | Status | Unreleased; isolated WPF verified; live Revit acceptance pending |
 | Status/origin | Prototype; KL&A custom tool. |
 | Main delivery | Unreleased |
@@ -19,7 +19,8 @@
 | v0.2 | 0.0.5.beta | 08.20.2026 | Deliver additional prototype/room/recall previews and safe catalog launch permissions. | 8cd45f8 |
 | v0.3 | 0.0.6beta | 09.15.2026 | Deliver expanded host picker and themed previews with repaired launcher/resource paths. | 300f8d4 |
 | v0.4 | 0.0.11 | 10.12.2026 | Point rename previews to the promoted Core windows; retain the previous shared forms as labeled legacy previews. | Development promotion; pending owner merge to main. |
-| v0.5 | Unreleased | 10.31.2026 | Add standalone inventory, origin labels, source column, tool callers, interactive states, faithful Recall, deferred compiled status, the Options and Review references, shared-dialog family previews with variants, and the `**` marker on Gallery-supplied text. | Gallery source and dated verification records; pending next main delivery. |
+| v0.5 | 0.0.14 | 12.04.2026 | Catalog the three Manage Keynotes windows with launching disabled because they require the active keynote workflow. | Catalog update `bf678dd`. |
+| v0.6 | Unreleased | 12.29.2026 | Add standalone inventory, origin labels, source column, tool callers, interactive states, faithful Recall, deferred compiled status, the Options and Review references, shared-dialog family previews with variants, and the `**` marker on Gallery-supplied text. | Gallery source and dated verification records; pending next main delivery. |
 
 Versions reconstruct meaningful main-release deliveries. Intermediate dev work
 is grouped into its delivered snapshot; meaningful changes absent from current
@@ -46,13 +47,12 @@ exercise immediate command links, common buttons, caller help, checkbox state,
 severity and expandable diagnostics using fictional input. Other shared
 variants retain Normal, Empty, Error, Disabled and Long content. Separate
 confirmation and parameter-selection previews remain removed. These source
-files are version inputs for this same unreleased v0.5 delivery.
+files are version inputs for this same unreleased v0.6 delivery.
 
 These adapters use the real opt-in dialog factories and explicit result
 contracts, with simulated footer navigation. No production tool class, query,
 transaction or workflow is invoked. The existing pyRevit previews remain
-available for comparison. The catalog contains 37 entries and 22 Window
-sources, with five compiled previews still deferred.
+available for comparison. Five compiled previews remain deferred.
 
 The Form reference was removed by the owner. Options and Review now load
 `KLC-OptionsTemp.xaml` and `KLC-ReviewTemp.xaml`; their stable preview IDs remain.
@@ -75,7 +75,7 @@ above. Read-only Revit collectors exist for future caller adoption but are not
 run by Gallery.
 [Refinement evidence](../../../../docs/knowledge/reviews/design-system/2026-10-29-dialog-refinement.md)
 owns the new regression/render checks. The Command Switch pill styles, now in
-`lib/GUI/Resources/KLCodeComponents.xaml`, are also a v0.5 version input.
+`lib/GUI/Resources/KLCodeComponents.xaml`, are also a v0.6 version input.
 
 The owner's subsequent polish uses template-sized 432 x 576 shared selectors,
 Search above the aligned 24-high Group dropdown with Lucide Layers-2, centered
@@ -92,6 +92,10 @@ Provide a visual review workspace for standalone windows used by this extension.
 The owner approved this scope on 10.27.2026: interactive state previews, explicit
 origin labels, and calling-tool lists, with production GUI fixes deferred.
 Docked panels, host progress overlays, and balloon notifications are excluded.
+
+Manage Keynotes, its record editor, and its paste preview remain listed
+with opening disabled because they require the active keynote workflow.
+Open them through Core Tools > Manage Keynotes.
 
 The task authority is the [Gallery coverage plan](<../../../../docs/plans/ui-gallery-coverage.md>).
 The [verification record](<../../../../docs/knowledge/reviews/design-system/2026-10-27-ui-gallery-verification.md>)

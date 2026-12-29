@@ -15,7 +15,7 @@ development version, and published releases.
 | --- | --- |
 | **KL&A Resources** | Links to General Notes Type Details and Revit Standards. |
 | **KL&A Tools** | Engineering-note visibility controls and Carbon GWP Pull. |
-| **Core Tools** | View and sheet renaming, revision utilities, 2D overrides, sheet duplication, view-range tools, legend copying, and model-history helpers. |
+| **Core Tools** | View and sheet renaming, revision utilities, 2D overrides, sheet duplication, view-range tools, legend copying, model history, and keynote management. |
 | **Outreach/Feedback** | Build details, feedback, and a prototype request form. |
 | **Dev-Sandbox** | Development prototypes, compiled tools, diagnostics, Dynamo access, and the UI Gallery. |
 
@@ -40,6 +40,7 @@ appropriate model before project use.
 | ViewRange | Core Tools | Review or adjust active-view range settings. | Core | Yes |
 | Copy Legends to Other Documents | Core Tools | Copy selected legends into open destination documents. | Core | Yes, in destination document |
 | Who Did That | Core Tools | Inspect available model-history information. | Core | No |
+| Manage Keynotes | Core Tools | Browse, edit, import, export, and reload project keynotes and place keynote tags. | Core | Yes; also writes keynote files |
 | About KL&A Tools | Outreach/Feedback | Show version, Git, pyRevit, Revit, and loaded-path details. | Beta | No |
 | Suggestions | Outreach/Feedback | Open the KL&A feedback form with optional context prefilled. | Beta | No |
 | Prototype Request | Outreach/Feedback | Open the KL&A prototype request form in the default browser. | Core | No |
@@ -67,8 +68,15 @@ Each user-facing command has a neighboring `SPEC.md` that documents its
 inputs, outputs, exclusions, and validation boundary. For example:
 
 - [Carbon GWP Pull specification](<KL&A Tools_dev.tab/02 KL&A Tools.panel/Carbon GWP Pull.pushbutton/SPEC.md>)
+- [Manage Keynotes specification](<KL&A Tools_dev.tab/03 Core Tools.panel/Manage Keynotes.pushbutton/SPEC.md>)
 - [Create View Detail Folders specification](<KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Create Detail Folders.pushbutton/SPEC.md>)
 - [UI Gallery specification](<KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md>)
+
+## Load the beta
+
+Use the team's configured pyRevit extension installation. Reload pyRevit and
+open **KL&A Tools > Outreach/Feedback > About KL&A Tools** to confirm the version
+identity and loaded extension path.
 
 ## Install for development
 

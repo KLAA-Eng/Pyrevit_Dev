@@ -110,6 +110,10 @@ def _prepare(row, extension_root):
         row['states'] = []
         row['preview_status'] = 'Source unavailable'
         row['unavailable_reason'] = 'This source is not present in the current checkout.'
+    elif not row['can_launch'] and row.get('sample_data_label') == 'Host/model data required':
+        row['states'] = []
+        row['preview_status'] = row['sample_data_label']
+        row['unavailable_reason'] = 'Open this window through its tool in the context of the active project.'
     return row
 
 

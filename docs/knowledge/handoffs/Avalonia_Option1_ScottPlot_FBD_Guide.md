@@ -162,5 +162,5 @@ public partial class FbdSimulationView : UserControl
 
 ---
 
-> **Engineering Tip — Curved Moment Arrows & Distributed Loads:**  
+> **Engineering Tip — Curved Moment Arrows & Distributed Loads:**\
 > ScottPlot does not include a built-in curved arc arrow, but you can generate one in 6 lines of C# by computing 20 points along a circle radius `(x + r*cos(theta), y + r*sin(theta))` using `plot.Add.ScatterLine()` and placing a small `plot.Add.Arrow()` tangent to the final two points. For distributed loads, render a translucent `Polygon` bounded by a loop of downward `Arrow` plottables.

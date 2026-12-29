@@ -175,5 +175,5 @@ public partial class InteractiveFbdView : UserControl
 
 ---
 
-> **Engineering Tip — Curved Moment Arrows in XAML:**  
+> **Engineering Tip — Curved Moment Arrows in XAML:**\
 > Use Avalonia's native `<Arc StartAngle="30" SweepAngle="260" Width="40" Height="40" Stroke="#2563EB" StrokeThickness="3" />` paired with a small triangular `Polygon` at the arc endpoint to represent bending moments (Mz) cleanly in MVVM.
