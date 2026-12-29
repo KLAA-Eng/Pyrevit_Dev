@@ -26,7 +26,11 @@ by the selected authority. Preserve prior evidence. Handoffs belong in
 | --- | --- |
 | [Custom window consolidation](custom-window-consolidation.md) | Shared design-system foundation, owner review of the main template, and later Python/compiled migration. |
 | [UI Gallery standalone coverage](ui-gallery-coverage.md) | Approved Gallery implementation, local evidence, pending live acceptance, and deferred compiled previews. |
+| [WPF Studio Gallery v1](klcode-wpf-gallery-v1.md) | Studio implementation and scope. The [Studio task ledger](klcode-wpf-gallery-v1-tasks.md#checkpoint-complete) records Studio acceptance and the Revit follow-up. |
+| [ModernWPF component adoption](modernwpf-component-adoption.md) | Shared style pilot. The [adoption task ledger](modernwpf-component-adoption-tasks.md#task-7) tracks live Revit control checks. |
+| [pyRevit bundle training](pyrevit-bundle-training.md) | Template and example coverage. The [training task ledger](pyrevit-bundle-training-tasks.md#checkpoint-training-acceptance) records completion and remaining host work. |
 | [Compiled-tools acceptance](compiled-tools-acceptance.md) | Task authority for re-establishing current evidence and completing Family Studio/Startup Importer host acceptance. |
+| [Agent navigation cleanup](agent-navigation-cleanup.md) | Scope correction and task routing for command, WPF, and governance work. |
 | [Historical plans](archive/README.md) | Prior V1 and green-window plans; retained for rationale and provenance, not independent completion tracking. |
 
 ## Proposed and deferred work
@@ -35,4 +39,3 @@ by the selected authority. Preserve prior evidence. Handoffs belong in
 | --- | --- |
 | [Excel COM reliability](excel-com-reliability.md) | Proposed connection design and affected-host evidence checklist. |
 | [KLCode WPF control adoption](klcode-wpf-control-adoption.md) | Draft control adoption sequence for future review. |
-| [Agent navigation cleanup](agent-navigation-cleanup.md) | Deferred agent index correction and scoped ICM navigation work. |

@@ -1,6 +1,10 @@
 # Agent reference documentation
 
-The repository's only agent instruction file is [root AGENTS.md](../AGENTS.md).
+Start with [root AGENTS.md](../AGENTS.md) for repository-wide instructions.
+When working under `examples/`, also follow the [examples guidance](../examples/AGENTS.md)
+and any nested `AGENTS.md` files along the path to the files you are changing.
+Each nested file applies to its directory and descendants.
+
 Use this index for documentation ownership and release governance.
 [docs/README.md](../docs/README.md) maps contributor guides, active plans, and
 durable knowledge. Coding guides, reviews, and handoffs are filed under
@@ -29,15 +33,20 @@ superseded task/status sections to that authority.
 
 ## Governance runbooks and references
 
-| Location | What to use it for |
+| Task | Start here | Handoff |
+| --- | --- | --- |
+| Author a development PR | [PR author runbook](DEV_PR_AUTHOR.md) | Topic head, affected SPECs, and validation evidence in a PR into `master-dev`. |
+| Review and merge a development PR | [PR approver runbook](DEV_PR_APPROVER.md) | Independent approval and verified merged SHA in the PR. |
+| Create a DevSandbox prototype | [Prototype creation runbook](PROTOTYPE_CREATION.md) | Bundle, adjacent SPEC, and validation in a development PR. |
+| Promote an evaluated prototype | [Prototype promotion runbook](PROTOTYPE_PROMOTION.md) | Destination, version history, and acceptance evidence in a development PR. |
+| Release the extension | [Release runbook](RELEASING.md) | Release PR from `master-dev` to `main`, then verified publication and next development cycle. |
+
+| Version question | Source |
 | --- | --- |
-| [DEV_PR_AUTHOR.md](DEV_PR_AUTHOR.md) | Prepare, validate, and hand off a development PR. |
-| [DEV_PR_APPROVER.md](DEV_PR_APPROVER.md) | Independently review, approve, merge, and verify a development PR. |
-| [PROTOTYPE_CREATION.md](PROTOTYPE_CREATION.md) | Create, validate, and submit a DevSandbox command. |
-| [PROTOTYPE_PROMOTION.md](PROTOTYPE_PROMOTION.md) | Move an evaluated prototype into a production ribbon panel. |
-| [RELEASING.md](RELEASING.md) | Authoritative extension release workflow. |
-| [TOOL_VERSIONING.md](TOOL_VERSIONING.md) | Independent command versions and metadata rules. |
-| [releasing/tool-version-delivery-ledger.md](releasing/tool-version-delivery-ledger.md) | Mainline delivery evidence used by command version histories. |
+| Which extension version and channel are set? | [Extension identity](../version.json) and the [release identity rules](RELEASING.md#identities-and-evidence). |
+| Which version and metadata belong on a command? | [Tool versioning](TOOL_VERSIONING.md) and the command's adjacent `SPEC.md`. |
+| Which release delivered a tool change? | [Main-delivery ledger](releasing/tool-version-delivery-ledger.md) and the tool's SPEC history. |
+| What changed for users in a published release? | [Changelog](../CHANGELOG.md). |
 
 Read the relevant command's adjacent `SPEC.md` and current source before using
 a dated review or handoff as implementation guidance. Historical branch names,

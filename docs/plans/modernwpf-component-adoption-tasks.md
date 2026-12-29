@@ -226,7 +226,7 @@ The .NET Framework 4.8 Gallery resolved the canonical klcSlider key in
 Browse and Components. The stacked layout, source and Copy XAML input matched
 the sample. Native command and drag-event checks covered the continuous and
 stepped values, 50% and 150% bounds, five-point snap, disabled appearance,
-readouts, and keyboard focus ring. The [design system](../DESIGNSYSTEM.md#range-input-and-progress-feedback)
+readouts, and keyboard focus ring. The [design system](../DESIGNSYSTEM.md#numeric-entry-range-input-and-progress-feedback)
 documents the contract and usage.
 
 **Dependencies** · Studio comparison review selects Slider.
@@ -258,7 +258,7 @@ Browse and Components. The stacked layout retained 17 of 40 and the
 unknown-duration status, and the XAML pane and Copy XAML input matched the
 sample. The determinate fill matched 17/40, the indeterminate animation ran,
 and switching modes in both directions preserved those behaviors. The
-[design system](../DESIGNSYSTEM.md#range-input-and-progress-feedback) documents
+[design system](../DESIGNSYSTEM.md#numeric-entry-range-input-and-progress-feedback) documents
 the contract and usage.
 
 **Dependencies** · Studio comparison review selects ProgressBar. Coordinate edits to the shared dictionaries with Task 5.
@@ -304,11 +304,10 @@ check does not apply to this comparison.
 
 **Smoke check preparation · 2026-12-05**
 
-- In **DevSandbox → Prototypes → UI Gallery**, search for **Shared Slider and
-  ProgressBar**, choose **Normal**, and select **Open preview**. The reviewed
-  window uses the standard shared resource loader. Its window state and data
-  are local to the fixture. The [Gallery specification](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md#shared-slider-and-progressbar-smoke-check>)
-  lists the live checks.
+- Follow the [Gallery specification](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md#shared-numberbox-slider-and-progressbar-smoke-check>)
+  for the current entry name and launch steps. The reviewed window uses the
+  standard shared resource loader. Its state and data are local to the fixture.
+  This task records Slider and ProgressBar results.
 - CPython 3.14.8 ran the Gallery suite with 79 passed and one Windows symlink
   test skipped for missing privilege. All 8 window background checks passed.
 - The focused IronPython 2.7.12 / .NET Framework 4.8 WPF probe found the entry

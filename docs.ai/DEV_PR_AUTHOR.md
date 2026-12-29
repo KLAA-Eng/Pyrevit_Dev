@@ -30,8 +30,9 @@ you changed. Include affected callers when a shared helper changes.
 | Documentation | Run `git diff --check` and open any changed links from the edited page. |
 | Visible command metadata | Run `python scripts/check_tool_metadata.py` for bundle titles, versions, tooltips, authors, and SPECs. |
 | Find and Replace logic | Run `python -m unittest discover -s tests -p find_replace_workflow_test.py`. |
+| Shared WPF resources, dialogs, or previews | Trace callers and choose checks in the [shared GUI change guide](../lib/GUI/CONTEXT.md). |
 | UI Gallery launcher or window discovery | Run `python -m unittest discover -s tests -p ui_gallery_launchers_test.py`. |
-| Revit command behavior or UI | Exercise the affected workflow in Revit. Record the Revit and pyRevit versions, relevant model or input, and observed result. |
+| Revit command behavior or UI | Exercise the affected workflow in Revit and use the [acceptance evidence record](../docs/knowledge/revit-acceptance.md#evidence-record). |
 
 Record commands, results, skips, and any outstanding host checks. Limit
 compatibility claims to the environments covered by live evidence. See the

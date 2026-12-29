@@ -27,6 +27,7 @@ the [active plan or tracker](../plans/README.md); update task status only there.
 | [Python and pyRevit guide](python-pyrevit.md) | Living command structure and IronPython-compatible Python conventions. |
 | [Comment guide](python-comments.md) | Living comments, docstrings, and command-documentation conventions. |
 | [Design-system guide](../DESIGNSYSTEM.md) | Living UI tokens, resources, and component inventory. |
+| [Live Revit acceptance](revit-acceptance.md) | Host test procedure and copyable evidence record. |
 | [Review archive](reviews/README.md) | Dated audits, release reviews, promotion reviews, and their evidence. |
 | [Compiled-WPF decision](compiled-wpf-decision.md) | Recorded compiled adapter rationale, alternatives, and source-checkpoint validation. |
 | [GUI architecture review handoff](gui-architecture-review-handoff.md) | 2026-10-29 snapshot at `7e01901`: what the eight review commits changed, the Windows checks to run, and the five items that need a render or an owner decision. |

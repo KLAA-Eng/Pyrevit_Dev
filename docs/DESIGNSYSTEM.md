@@ -755,6 +755,9 @@ Materially changed tool behavior also requires its adjacent SPEC update.
 
 ## WPF Studio and Gallery
 
+Use the [shared GUI change guide](../lib/GUI/CONTEXT.md) to trace resource,
+window, dialog, and fixture changes through their consumers.
+
 The sibling `.dev.KLCodeWPF` workspace is the Windows XAML editing and preview
 environment. Open `KLCodeWPF.sln` in Rider, select **Debug | x64**, and run
 **Gallery** for the interactive preview picker or **Verify Gallery** for the
@@ -835,6 +838,12 @@ The repository's `validate_ui_gallery_wpf.ps1` and specialized WPF scripts are
 additional probes. Inspect their assertions against the current baseline before
 using them as evidence. Optional shown-window focus probes establish bounded
 fictional-window behavior, not physical Revit keyboard/pointer routing.
+
+Use the [Revit UI Gallery SPEC](<../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/SPEC.md#compatibility-and-validation>)
+to exercise the affected preview through the real Revit host with fictional
+inputs. For acceptance of a production workflow, run the affected command
+with representative data and record the result in the
+[live Revit acceptance record](knowledge/revit-acceptance.md).
 
 The [November 6 baseline record](knowledge/reviews/design-system/2026-11-06-wpf-baseline-adoption.md)
 and [November 9 adoption record](knowledge/reviews/design-system/2026-11-09-shared-dialog-adoption.md)
