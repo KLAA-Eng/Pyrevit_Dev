@@ -1,0 +1,24 @@
+# title is the command label. Keep it in sync with script.py.
+title: "Name"
+
+# tooltip describes the command and its current tool version.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Sets the ribbon title during initialization and prints a message on click.
+  _____________________________________________________________________
+  How-to:
+
+  1. Load a named copy under a compatible ribbon parent.
+  2. Reload pyRevit and find the initialized button.
+  3. Click the button to see the starter message.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Bundled on and off state icons.
+
+# author credits the command maintainer.
+author: KL&A

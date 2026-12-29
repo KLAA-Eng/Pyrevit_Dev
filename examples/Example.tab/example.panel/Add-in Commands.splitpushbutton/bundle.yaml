@@ -1,0 +1,8 @@
+# title sets the group label. The folder stem is the default label.
+title: Add-in Commands
+
+# layout orders child commands by their exact stems, without bundle suffixes.
+# The first child stays primary after a different command is chosen from the menu.
+layout:
+  - Run Bundled Command
+  - Run Loaded Command

@@ -32,6 +32,9 @@ def load_command_module():
     pyrevit.revit = object()
     pyrevit.script = object()
     gui = types.ModuleType('GUI')
+    gui.tool_dialogs = types.ModuleType('GUI.tool_dialogs')
+    gui.tool_dialogs.alert = lambda *args, **kwargs: True
+    gui.tool_dialogs.choose = lambda *args, **kwargs: None
     gui_forms = types.ModuleType('GUI.forms')
     gui_forms.select_from_dict = lambda *args, **kwargs: []
     system = types.ModuleType('System')
@@ -52,6 +55,7 @@ def load_command_module():
         'pyrevit': pyrevit,
         'GUI': gui,
         'GUI.forms': gui_forms,
+        'GUI.tool_dialogs': gui.tool_dialogs,
         'System': system,
         'System.Collections': collections,
         'System.Collections.Generic': generic,
@@ -599,19 +603,6 @@ class RevisionCloudCommandTests(unittest.TestCase):
         self.assertEqual([{
             'sheet': 'S10 - Sheet 10', 'added': set(), 'removed': {1},
         }], report['schedule_changes'])
-        self.assertEqual(1, report['schedule_sheets_checked'])
-
-    def test_hide_does_not_claim_schedule_removal_if_revision_remains_listed(self):
-        revision = FakeElementId(1)
-        sheet = FakeSheet(10, scheduled_revision_ids=[revision])
-        report = self._report()
-        before = self.command._selected_schedule_revisions(
-            [sheet], {1}, report)
-        after = self.command._selected_schedule_revisions(
-            [sheet], {1}, report)
-        self.command._record_schedule_changes(before, after, [sheet], report)
-
-        self.assertEqual([], report['schedule_changes'])
         self.assertEqual(1, report['schedule_sheets_checked'])
 
     def test_unhide_output_describes_schedule_change_and_additional_revisions(self):

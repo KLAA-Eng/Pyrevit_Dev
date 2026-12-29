@@ -6,6 +6,9 @@ of Revit and prevents filesystem XAML discovery from becoming executable.
 """
 from __future__ import unicode_literals
 
+from .template_data import TEMPLATE_FILES
+from .dialog_data import DIALOG_FILES, DIALOG_FAMILIES
+
 
 _LAUNCHERS = (
     {
@@ -19,26 +22,6 @@ _LAUNCHERS = (
         'uses_seed_data': False,
         'sample_data_label': 'Compiled Revit host required',
         'can_launch': False,
-    },
-    {
-        'id': 'kla-create-from-rooms',
-        'category': 'KL&A custom',
-        'title': 'Create from rooms',
-        'relative_path': 'lib/GUI/Tools/CreateFromRooms.xaml',
-        'called_by': 'lib/GUI/Tools/CreateFromRooms.py',
-        'description': 'Shared room-driven creation form with fictional room types.',
-        'uses_seed_data': True,
-        'can_launch': True,
-    },
-    {
-        'id': 'kla-custom-alert',
-        'category': 'KL&A custom',
-        'title': 'KL&A alert',
-        'relative_path': 'lib/GUI/CustomAlert.xaml',
-        'called_by': 'lib/GUI/CustomAlert.py show_alert()',
-        'description': 'Branded informational and warning dialog.',
-        'uses_seed_data': True,
-        'can_launch': True,
     },
     {
         'id': 'kla-duplicate-sheets',
@@ -63,20 +46,10 @@ _LAUNCHERS = (
         'can_launch': False,
     },
     {
-        'id': 'kla-find-replace',
-        'category': 'KL&A custom',
-        'title': 'Find and replace',
-        'relative_path': 'lib/GUI/FindReplace.xaml',
-        'called_by': 'lib/GUI/FindReplace.py',
-        'description': 'Branded rename form in safe preview mode.',
-        'uses_seed_data': True,
-        'can_launch': True,
-    },
-    {
         'id': 'kla-find-replace-sheets',
         'category': 'KL&A custom',
         'title': 'Find and replace sheets',
-        'relative_path': 'KL&A Tools.tab/03 Core Tools.panel/Rename.pulldown/FindReplace_Sheets.pushbutton/Script.xaml',
+        'relative_path': 'lib/GUI/dialogs/RenameDialog.xaml',
         'called_by': 'KL&A Tools.tab/03 Core Tools.panel/Rename.pulldown/FindReplace_Sheets.pushbutton/script.py',
         'description': 'Sheet rename form with fictional names and numbers.',
         'uses_seed_data': True,
@@ -86,7 +59,7 @@ _LAUNCHERS = (
         'id': 'kla-find-replace-views',
         'category': 'KL&A custom',
         'title': 'Find and replace views',
-        'relative_path': 'KL&A Tools.tab/03 Core Tools.panel/Rename.pulldown/FindReplace - Views.pushbutton/Script.xaml',
+        'relative_path': 'lib/GUI/dialogs/RenameDialog.xaml',
         'called_by': 'KL&A Tools.tab/03 Core Tools.panel/Rename.pulldown/FindReplace - Views.pushbutton/script.py',
         'description': 'View rename form with fictional drawing names.',
         'uses_seed_data': True,
@@ -124,56 +97,6 @@ _LAUNCHERS = (
         'uses_seed_data': False,
         'sample_data_label': 'Host/model data required',
         'can_launch': False,
-    },
-    {
-        'id': 'kla-legacy-rename-sheets',
-        'category': 'KL&A legacy',
-        'title': 'Legacy sheet rename form',
-        'relative_path': 'lib/GUI/RenameSheets.xaml',
-        'called_by': 'lib/GUI/RenameSheets.py (retired Core presentation)',
-        'description': 'Prior shared sheet rename form, retained as a safe historical preview.',
-        'uses_seed_data': True,
-        'can_launch': True,
-    },
-    {
-        'id': 'kla-legacy-rename-views',
-        'category': 'KL&A legacy',
-        'title': 'Legacy view rename form',
-        'relative_path': 'lib/GUI/RenameViews.xaml',
-        'called_by': 'lib/Renaming/BaseClass_FindReplace.py (retired default presentation)',
-        'description': 'Prior shared view rename form, retained as a safe historical preview.',
-        'uses_seed_data': True,
-        'can_launch': True,
-    },
-    {
-        'id': 'kla-main-template',
-        'category': 'KL&A custom',
-        'title': 'KLCode main template',
-        'relative_path': 'lib/GUI/_templates/KLCodeMainTemplate.xaml',
-        'called_by': 'UI Gallery.pushbutton template preview',
-        'description': 'Editable SelectFromDict baseline with fictional selectable items.',
-        'uses_seed_data': True,
-        'can_launch': True,
-    },
-    {
-        'id': 'kla-match-properties-recall',
-        'category': 'KL&A custom',
-        'title': 'Match properties recall',
-        'relative_path': 'lib/match/clipboard_window.xaml',
-        'called_by': 'lib/match/clipboard.py RecallWindow',
-        'description': 'Modeless recall window with fictional match parameters.',
-        'uses_seed_data': True,
-        'can_launch': True,
-    },
-    {
-        'id': 'kla-select-from-dict',
-        'category': 'KL&A custom',
-        'title': 'KL&A list selection',
-        'relative_path': 'lib/GUI/SelectFromDict.xaml',
-        'called_by': 'lib/GUI/SelectFromDict.py select_from_dict()',
-        'description': 'Branded selectable list with sample family types.',
-        'uses_seed_data': True,
-        'can_launch': True,
     },
     {
         'id': 'kla-startup-importer-blocking-issues',
@@ -411,6 +334,17 @@ _LAUNCHERS = (
         'can_launch': True,
     },
     {
+        'id': 'ui-gallery-shared-range-controls',
+        'category': 'DevSandbox',
+        'title': 'Shared NumberBox, Slider and ProgressBar',
+        'relative_path': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml',
+        'called_by': 'UI Gallery shared style smoke check',
+        'description': 'Try numeric entry, a stepped Slider, and both ProgressBar modes with fictional sheet-review values.',
+        'uses_seed_data': False,
+        'sample_data_label': 'Fictional values in XAML',
+        'can_launch': True,
+    },
+    {
         'id': 'ui-gallery-preview-fixture',
         'category': 'DevSandbox',
         'title': 'UI Gallery preview fixture',
@@ -436,12 +370,26 @@ def _with_sample_data_label(launcher):
 
 def gallery_launchers():
     """Return independent launcher dictionaries ordered by identifier."""
-    return [_with_sample_data_label(launcher) for launcher in _LAUNCHERS]
+    templates = [dict(id=identity, category='Template', title='Template - ' + identity.split('-')[1].title(),
+                      relative_path='lib/GUI/_templates/' + filename,
+                      called_by='UI Gallery reference template',
+                      description='Shared {} reference with fictional data and local actions.'.format(identity.split('-')[1]),
+                      uses_seed_data=True, can_launch=True)
+                 for identity, filename in TEMPLATE_FILES.items()]
+    dialogs = [dict(id=identity, category='Shared dialog', title=title,
+                    relative_path='lib/GUI/dialogs/' + DIALOG_FILES[choices[0][0]],
+                    variants=[dict(id=key, label=label) for key, label in choices],
+                    called_by='Shared dialog API; see the discovered tool callers',
+                    description='Shared production dialog with fictional preview data and explicit results. Tool callers are discovered from source.',
+                    uses_seed_data=True, can_launch=True)
+               for identity, title, choices in DIALOG_FAMILIES]
+    return [_with_sample_data_label(launcher)
+            for launcher in sorted(list(_LAUNCHERS) + templates + dialogs, key=lambda item: item['id'])]
 
 
 def launcher_by_id(launcher_id):
     """Return a launcher definition for an exact identifier, if available."""
-    for launcher in _LAUNCHERS:
+    for launcher in gallery_launchers():
         if launcher['id'] == launcher_id:
             return _with_sample_data_label(launcher)
     return None

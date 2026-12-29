@@ -2,16 +2,23 @@ title:
   en_us: "UI Gallery"
 tooltip:
   en_us: |-
-    Version: v0.5
-    Date: 12.04.2026
+    Version: v0.6
+    Date: 12.29.2026
+    Status: Unreleased
     _____________________________________________________________________
     Description:
-    Prototype: opens safe, seeded previews of pyRevit and KL&A dialogs. Previews use fictional data; host/model-dependent commands remain catalog entries until safe preview support exists.
+    Prototype: reviews standalone windows by origin, calling tools, and interactive sample state. Custom previews reuse repository XAML. Native picker selections are discarded; compiled previews remain deferred.
     _____________________________________________________________________
     How-to:
-    - Select a gallery row and choose Open Selected Window.
-    - Use the seeded preview controls; disabled rows identify dialogs requiring host/model or interactive input.
+    - Search by window or tool name, or filter Origin and Preview availability.
+    - Select a row to see the calling tools and preview availability.
+    - Choose a supported variant and preview state, then Open preview. All tool actions are simulated.
+    - Search Template - to review the Options and Review references.
+    - Select Shared dialog - Message and choose Warning or Success to preview those message severities.
+    - Search Shared dialog to review shared families, including Selection presets and KLC-Rename variants.
     _____________________________________________________________________
     Last update:
+    - [12.29.2026] v0.6 - Review standalone windows by origin and caller, with interactive shared dialog and template previews.
     - [12.04.2026] v0.5 - Catalog the three Manage Keynotes windows as host-dependent entries.
+    - [10.12.2026] v0.4 - Point rename previews to the promoted Core windows.
 author: KL&A

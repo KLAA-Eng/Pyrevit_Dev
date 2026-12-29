@@ -1,0 +1,337 @@
+# -*- coding: utf-8 -*-
+"""Gallery-only adapters over real repository XAML and fictional data.
+
+Production command classes are deliberately not loaded: their event handlers
+can modify models, files, or saved settings. WPF imports occur only after a
+known preview source and state have been checked.
+"""
+from __future__ import unicode_literals
+
+import os
+
+from .template_data import TEMPLATE_FILES
+from .dialog_data import DIALOG_FILES, DIALOG_FAMILIES, MESSAGE_STATES, ACTION_IDS, ACTION_STATES
+from .variants import preview_launcher
+
+from ui_gallery.scenarios import (alert_message, filtered_items, naming_values,
+                                  parse_offset, rename_samples, sample,
+                                  selection_items, set_checked, validate_state)
+
+
+DEFERRED_IDS = frozenset((
+    'kla-compiled-alert', 'kla-family-studio',
+    'kla-startup-importer-source-picker', 'kla-startup-importer-review',
+    'kla-startup-importer-blocking-issues'))
+
+SOURCES = {
+    'kla-duplicate-sheets': 'lib/GUI/DuplicateSheets.xaml',
+    'kla-find-replace-views': 'lib/GUI/dialogs/RenameDialog.xaml',
+    'kla-find-replace-sheets': 'lib/GUI/dialogs/RenameDialog.xaml',
+    'kla-steel-psf': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml',
+    'kla-view-range': 'KL&A Tools.tab/03 Core Tools.panel/ViewRange.pushbutton/MainWindow.xaml',
+    'ui-gallery-preview-fixture': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/PreviewFixture.xaml',
+    'ui-gallery-shared-range-controls': 'KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/UI Gallery.pushbutton/fixtures/SharedRangeControls.xaml',
+}
+
+
+SOURCES.update((identity, 'lib/GUI/_templates/' + filename) for identity, filename in TEMPLATE_FILES.items())
+SOURCES.update((identity, 'lib/GUI/dialogs/' + filename) for identity, filename in DIALOG_FILES.items())
+
+TOOL_RENAME_DIALOGS = {'kla-find-replace-views': 'dialog-rename',
+                       'kla-find-replace-sheets': 'dialog-rename-sheets'}
+
+def source_path(extension_root, relative_path):
+    """Resolve the stable tab alias without allowing paths outside the repo."""
+    relative_path = relative_path.replace('\\', '/')
+    if relative_path.startswith('KL&A Tools.tab/'):
+        development = os.path.join(extension_root, 'KL&A Tools_dev.tab')
+        if os.path.isdir(development):
+            relative_path = 'KL&A Tools_dev.tab/' + relative_path[len('KL&A Tools.tab/'):]
+    root = os.path.realpath(extension_root)
+    path = os.path.realpath(os.path.join(root, relative_path))
+    if not os.path.normcase(path).startswith(os.path.normcase(root + os.sep)):
+        raise ValueError('Preview source must remain inside the extension.')
+    return path
+
+
+def supports(launcher_id):
+    return launcher_id in SOURCES or any(identity == launcher_id for identity, unused, choices in DIALOG_FAMILIES)
+
+
+def create_custom(extension_root, launcher, state='Normal'):
+    """Construct an allowed preview without showing it (also supports host QA)."""
+    if launcher.get('variants'):
+        launcher = preview_launcher(launcher, launcher.get('variant_id'))
+    identifier = launcher['id']
+    if identifier in DEFERRED_IDS:
+        raise ValueError('Compiled window previews are deferred; this entry stays disabled.')
+    if identifier not in SOURCES:
+        raise ValueError('No reviewed custom preview adapter: {}'.format(identifier))
+    if identifier in ('dialog-message', 'dialog-message-plain'):
+        validate_state(state, MESSAGE_STATES)
+    elif identifier in ACTION_IDS:
+        validate_state(state, ACTION_STATES)
+    elif identifier == 'ui-gallery-shared-range-controls':
+        validate_state(state, ('Normal',))
+    else:
+        validate_state(state)
+    path = source_path(extension_root, SOURCES[identifier])
+    if not os.path.isfile(path):
+        raise ValueError('This window source is not present in this checkout.')
+    if identifier in TEMPLATE_FILES:
+        from .templates import create_template
+        return create_template(launcher, state, path)
+    if identifier in TOOL_RENAME_DIALOGS:
+        from .dialogs import create_dialog
+        request = dict(launcher, id=TOOL_RENAME_DIALOGS[identifier])
+        return create_dialog(request, state)
+    if identifier in DIALOG_FILES:
+        from .dialogs import create_dialog
+        return create_dialog(launcher, state)
+    window_type = _window_type()
+    return window_type(extension_root, launcher, state, path)
+
+
+def launch_custom(extension_root, launcher, state='Normal', owner=None):
+    """Show a real-XAML preview; all action results are local simulations.
+
+    ``owner`` (the Gallery window) owns the preview, as a tool window would own its dialog.
+    """
+    if launcher.get('variants'):
+        launcher = preview_launcher(launcher, launcher.get('variant_id'))
+    window = create_custom(extension_root, launcher, state)
+    if owner is not None:
+        from System.Windows import WindowStartupLocation
+        window.Owner = owner
+        window.WindowStartupLocation = WindowStartupLocation.CenterOwner
+    window.ShowDialog()
+    if launcher['id'] in DIALOG_FILES or launcher['id'] in TOOL_RENAME_DIALOGS:
+        return 'Fictional dialog result: {}.'.format(window.result.action)
+    return window.preview_result
+
+
+def _window_type():
+    # Loading pyRevit forms initializes the IronPython WPF support module.
+    from pyrevit import forms
+    import wpf
+    from System.Windows import Window
+    from System.Windows.Controls import Grid
+    from System.Windows.Input import MouseButtonState
+    from System.Windows.Media import Brushes, Color, SolidColorBrush
+    from GUI.window_chrome import load_window, fit_window_height
+
+    def refresh(control, items):
+        control.ItemsSource = None
+        control.ItemsSource = list(items)
+
+    class Level(object):
+        def __init__(self, name, value):
+            self.Name = name
+            self.IdValue = value
+
+    class ViewRangeData(object):
+        def __init__(self, state):
+            self.message = sample('Fictional plan view. Changes affect the preview only.')
+            self.unit_label = sample('ft')
+            self.available_levels = [Level(sample('Level 01 - Lobby'), 1),
+                                     Level(sample('Level 02 - Office'), 2), Level(sample('Roof'), 3)]
+            self.can_modify_view = state not in ('Empty', 'Disabled')
+            self.warning_message = (sample('Sample: Top must be above the cut plane.')
+                                    if state == 'Error' else '')
+            if state == 'Long content':
+                self.message = alert_message('Long content')
+                self.available_levels[0].Name = selection_items('Long content')[0].Name
+            self.cutplane_level_name = self.available_levels[0].Name
+            for prefix, value, rgb in (('topplane', '12', (0, 255, 0)),
+                                       ('cutplane', '4', (255, 0, 0)),
+                                       ('bottomplane', '0', (0, 0, 255)),
+                                       ('viewdepth', '-4', (255, 127, 0))):
+                brush = SolidColorBrush(Color.FromRgb(*rgb))
+                setattr(self, prefix + '_brush', brush)
+                setattr(self, prefix + '_elevation', '-' if state == 'Empty' else value)
+                setattr(self, prefix + '_new_value', '' if state == 'Empty' else value)
+                setattr(self, prefix + '_level_id', 1)
+            if state == 'Error':
+                self.topplane_new_value = sample('not a number')
+
+    class PreviewWindow(Window):
+        """One safe handler surface shared by explicitly allowlisted source windows."""
+        def __init__(self, root, launcher, state, path):
+            self.preview_root = root
+            self.preview_id = launcher['id']
+            self.preview_state = state
+            self.preview_result = ''
+            self._ready = False
+            self._updating = False
+            self._items = selection_items(state)
+            self._visible = list(self._items)
+            self._sample_names = [row.Name for row in selection_items(state)]
+            self._sample_numbers = [sample('A{:03d}'.format(i + 101))
+                                    for i in range(len(self._sample_names))]
+            self._duplicate_option = 'Duplicate'
+            title = '{} [Gallery: {}]'.format(launcher.get('title', 'Preview'), state)
+            if self.preview_id == 'ui-gallery-preview-fixture':
+                wpf.LoadComponent(self, path)
+                self.Title = title
+            else:
+                load_window(self, path, title, launcher.get('tool_version'), self._preview_navigation)
+            if hasattr(self, 'main_title'):
+                self.main_title.Text = launcher.get('title', 'Preview')
+            if hasattr(self, 'footer_version'):
+                self.footer_version.Text = 'Gallery - {}'.format(state)
+            self._initialize()
+            if self.preview_id == 'kla-view-range':
+                fit_window_height(self)
+            self._ready = True
+            if hasattr(self, 'main_ListBox'):
+                self._refresh_selection()
+            if state == 'Disabled':
+                self._disable_body()
+
+        def _initialize(self):
+            for group in ('input_', 'input_sheet_name_', 'input_sheet_number_',
+                          'UI_view_', 'UI_sheet_name_', 'UI_sheet_number_'):
+                values = naming_values(self.preview_state, numbers='number' in group)
+                for suffix in ('find', 'replace', 'prefix', 'suffix'):
+                    name = group + suffix
+                    if hasattr(self, name):
+                        getattr(self, name).Text = values[suffix]
+            if self.preview_id == 'kla-view-range':
+                self.DataContext = ViewRangeData(self.preview_state)
+            elif self.preview_id == 'ui-gallery-shared-range-controls':
+                from GUI.number_box import NumberBox
+                self._number_box = NumberBox(self.number_box, minimum=50, maximum=150, value=100, suffix='%')
+                self.decrease_number.Click += self._decrease_number
+                self.increase_number.Click += self._increase_number
+
+        def _decrease_number(self, sender, args):
+            self._number_box.step_by(-1)
+
+        def _increase_number(self, sender, args):
+            self._number_box.step_by(1)
+
+        def _disable_body(self):
+            if hasattr(self, 'window_body'):
+                self.window_body.IsEnabled = False
+                return
+            content = self.Content
+            if hasattr(content, 'Child'):
+                content = content.Child
+            if hasattr(content, 'Children'):
+                for child in content.Children:
+                    if Grid.GetRow(child) > 0:
+                        child.IsEnabled = False
+
+        def _preview_navigation(self, uri):
+            self.preview_result = 'Footer navigation simulated; no external page opened.'
+
+        def _feedback(self, message, error=False):
+            self.preview_result = message
+            forms.alert('Preview simulation only.\n\n' + message,
+                        title='UI Gallery preview', warn_icon=error)
+
+
+        def button_close(self, sender, args):
+            self.Close()
+
+        def header_drag(self, sender, args):
+            if args.LeftButton == MouseButtonState.Pressed:
+                self.DragMove()
+
+        def Hyperlink_RequestNavigate(self, sender, args):
+            args.Handled = True
+
+        def text_filter_updated(self, sender, args):
+            if self._ready and not self._updating:
+                self._refresh_selection()
+
+        def _refresh_selection(self):
+            self._visible = filtered_items(self._items, self.textbox_filter.Text or '')
+            self._updating = True
+            try:
+                refresh(self.main_ListBox, self._visible)
+            finally:
+                self._updating = False
+
+        def UIe_ItemChecked(self, sender, args):
+            # Steel PSF updates its row through the two-way IsChecked binding.
+            pass
+
+        def button_select_all(self, sender, args):
+            set_checked(self._visible, True)
+            self._refresh_selection()
+
+        def button_select_none(self, sender, args):
+            set_checked(self._visible, False)
+            self._refresh_selection()
+
+        def button_select(self, sender, args):
+            count = sum(1 for item in self._items if item.IsChecked)
+            self._feedback('{} fictional item(s) selected.'.format(count), count == 0)
+
+        def button_initialize_csv(self, sender, args):
+            self._feedback('Initialize CSV simulated. No folder picker or file write was performed.')
+
+        def button_append_csv(self, sender, args):
+            self._feedback('Append CSV simulated. No folder picker or file write was performed.')
+
+        def radiobutton_duplicate_option(self, sender, args):
+            self._duplicate_option = str(sender.Content)
+
+        def button_run(self, sender, args):
+            if self.preview_id == 'kla-duplicate-sheets':
+                groups = (('UI_view_', self._sample_names),
+                          ('UI_sheet_name_', self._sample_names),
+                          ('UI_sheet_number_', self._sample_numbers))
+                planned = []
+                for prefix, names in groups:
+                    values = [getattr(self, prefix + suffix).Text
+                              for suffix in ('find', 'replace', 'prefix', 'suffix')]
+                    targets, error = rename_samples(names, *values)
+                    if error:
+                        self._feedback(error, True)
+                        return
+                    planned.append(targets)
+                options = [name.replace('UI_checkbox_', '').replace('_', ' ')
+                           for name in ('UI_checkbox_views', 'UI_checkbox_legends',
+                                        'UI_checkbox_schedules', 'UI_checkbox_images',
+                                        'UI_checkbox_lines', 'UI_checkbox_text',
+                                        'UI_checkbox_clouds', 'UI_checkbox_dwgs',
+                                        'UI_checkbox_symbols', 'UI_checkbox_dimensions',
+                                        'UI_checkbox_additional_revisions')
+                           if getattr(self, name).IsChecked]
+                details = ['{} - {}\n  View: {}'.format(number, title, view)
+                           for view, title, number in zip(*planned)]
+                self._feedback('Duplicate simulated for {} fictional sheets using {}.\n'
+                               'Included: {}\n\n{}'.format(len(details), self._duplicate_option,
+                                                        ', '.join(options) or 'No optional content',
+                                                        '\n'.join(details)), not details)
+
+        def apply_changes_click(self, sender, args):
+            data = self.DataContext
+            try:
+                prefixes = ('topplane', 'cutplane', 'bottomplane', 'viewdepth')
+                offsets = [parse_offset(getattr(self, prefix + '_input').Text) for prefix in prefixes]
+                levels = [getattr(self, prefix + '_level_combo').SelectedValue
+                          if prefix != 'cutplane' else 1 for prefix in prefixes]
+                elevations = [offset + 12 * ((level or 1) - 1)
+                              for offset, level in zip(offsets, levels)]
+                if elevations != sorted(elevations, reverse=True):
+                    raise ValueError('Top must be above cut, bottom, and view depth.')
+                updated = ViewRangeData('Normal')
+                updated.available_levels = data.available_levels
+                for prefix, offset, level, elevation in zip(prefixes, offsets, levels, elevations):
+                    setattr(updated, prefix + '_new_value', str(offset))
+                    setattr(updated, prefix + '_level_id', level or 1)
+                    setattr(updated, prefix + '_elevation', str(elevation))
+                self.DataContext = updated
+                self.warning.Text = sample('Preview: changes applied to fictional values only.')
+            except ValueError as error:
+                self.warning.Text = sample('Preview: ' + str(error))
+            self.preview_result = self.warning.Text
+
+        def reset_values_click(self, sender, args):
+            self.DataContext = ViewRangeData('Normal')
+            self.warning.Text = ''
+
+    return PreviewWindow

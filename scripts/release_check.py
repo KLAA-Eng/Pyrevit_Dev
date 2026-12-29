@@ -16,6 +16,11 @@ import generate_build_info as generator
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAB_NAMES = ('KL&A Tools_dev.tab', 'KL&A Tools.tab')
+RELEASE_STATUS_LINKS = (
+    'version.json',
+    'https://github.com/KLAA-Eng/Pyrevit_Dev/blob/master-dev/version.json',
+    'https://github.com/KLAA-Eng/Pyrevit_Dev/releases',
+)
 
 
 def read_text(path):
@@ -83,8 +88,10 @@ def identity_errors(payload, build, changelog, readme, ledger, tabs):
     expected_tab = TAB_NAMES[0] if payload['channel'] == 'dev' else TAB_NAMES[1]
     if tabs != [expected_tab]:
         errors.append('identity requires exactly one active ribbon: ' + expected_tab)
-    if expected['VERSION_LABEL'] not in readme:
-        errors.append('README must state the current version identity')
+    readme_links = re.findall(r'\]\(([^)\s]+)\)', readme)
+    for target in RELEASE_STATUS_LINKS:
+        if target not in readme_links:
+            errors.append('README release status must link to ' + target)
     release_heading = '## {} - {}'.format(payload['version'], payload['release_date'])
     headings = re.findall(r'^## (\S+) - (\d{4}-\d{2}-\d{2})$', changelog, re.MULTILINE)
     if payload['channel'] == 'dev':
@@ -113,8 +120,6 @@ def identity_errors(payload, build, changelog, readme, ledger, tabs):
         latest = headings[0][0]
         if latest not in ledger:
             errors.append('latest published release is missing from the delivery ledger')
-        if latest not in readme:
-            errors.append('README must retain the latest published release version')
         if payload['channel'] == 'dev' and latest in ledger:
             row = ledger[latest]
             if not re.match(r'^[0-9a-f]{7,40}$', row[1]) or 'pending' in ' '.join(row).lower():
@@ -213,7 +218,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     results = [run_command('Full test discovery', [sys.executable, '-m', 'unittest', 'discover',
                                                  '-s', 'tests', '-p', '*_test.py']),
-               run_command('Visible-command metadata audit', [sys.executable, 'scripts/check_tool_metadata.py'])]
+               run_command('Visible-command metadata audit', [sys.executable, 'scripts/check_tool_metadata.py']),
+               run_command('Generated GUI artwork is current', [sys.executable, '-B', 'scripts/generate_gui_icons.py', '--check'])]
     for label, arguments in [('Working-tree whitespace', ['diff', '--check']),
                              ('Staged whitespace', ['diff', '--cached', '--check']),
                              ('Release-delta whitespace (fetch origin first)', ['diff', '--check', 'origin/main...HEAD'])]:

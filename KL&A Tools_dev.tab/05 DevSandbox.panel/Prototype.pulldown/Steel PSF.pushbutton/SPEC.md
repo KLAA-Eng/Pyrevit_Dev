@@ -64,7 +64,7 @@ read-only behavior before quantity results are relied upon.
 
 ## GUI and interaction
 
-Static UI/API references: forms.alert,forms.pick_folder,output.print_md,output.print_table,script.get_output,wpf.LoadComponent,
+Static UI/API references: tool_dialogs.alert,forms.pick_folder,output.print_md,output.print_table,script.get_output,wpf.LoadComponent,
 
 Use the command from its pyRevit button. Select stories in the branded dialog
 with the search box, `Select All`, and `Select None`. Click `Review Selected
@@ -73,6 +73,17 @@ raw CSV set in a selected folder after the report runs, or `Append CSV` to
 append to the Steel PSF raw CSV set in a selected folder after the report runs.
 Folder selection is prompted only after the report has been generated and only
 for initialize/append modes.
+
+The story-selection body uses `klcWindowShell` through
+`GUI.window_chrome.load_window`, passing the command title and `__version__`.
+Shared resources own chrome, search artwork, list/checkbox states, spacing and
+button dimensions. The 432 x 576 window retains the search/list, Select All /
+Select None secondary pair, Initialize CSV / Append CSV supporting pair, and main review
+action in that order. The list takes the remaining body height and long names
+wrap. Supporting actions are 104 x 28 and the main review action is 216 x 32,
+with 8-unit gaps between action rows. The picker centers over its Revit owner.
+Select All and Select None act on visible stories. All three report actions
+include every checked story, including stories hidden by the current filter.
 
 ## Current execution logic
 
@@ -126,3 +137,9 @@ environment before promotion or behavior changes.
 - Revisit a custom KLCode green-themed report window as a future UI item after
   the default pyRevit output workflow is validated and the desired table layout
   is specified.
+
+## Standard-dialog adoption — development (2026-11-08)
+
+OK notices use the shared Message dialog through `GUI.tool_dialogs.alert`. Existing message text, warning selection, acknowledgement, cancellation and early-stop behavior remain. Native file/folder pickers, progress, model operations and transaction boundaries are unchanged.
+
+This presentation change belongs to the next planned tool-version delivery; current released version metadata is retained until delivery. Local adapter tests do not establish live Revit ownership, focus, DPI, or model-effect acceptance.

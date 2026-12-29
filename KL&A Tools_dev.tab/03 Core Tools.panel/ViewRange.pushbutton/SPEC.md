@@ -21,23 +21,38 @@ Validate this command against a representative Revit fixture, its empty or cance
 
 ## GUI and interaction
 
-Static UI/API references: forms.Reactive,forms.WPFWindow,forms.alert,forms.reactive,script.get_output,
+Static UI/API references: forms.Reactive,forms.WPFWindow,tool_dialogs.alert,forms.reactive,script.get_output,
 
 Use the command from its pyRevit button. Where it exposes a dialog or selection
 workflow, make the required selection and review the result before confirming.
 
 The View Range window shows the four planes in a table headed **Plane**,
-**Elevation - ft**, **Level Offset**, and **Level**. These headings are static;
-the displayed elevation and offset values follow the model's length units.
-The heading text is bold 16, table values and controls are 14, and status
-messages are 12. The plane names are left-aligned under their centered header;
-other table content is centered by column, while numeric offsets remain
-right-aligned inside their fields. The instruction area reserves 40 layout
-units for its one- or two-line message. Apply and Reset use the main template's
-Arial 14 action-button text. Nearby vertical gaps use 8 layout
-units, with 16 between sections. Empty status messages take no space; longer
-messages can expand the window or scroll within the content area. The footer,
-KLCode palette, and four plane colors retain their existing treatment.
+**Elevation - ft**, **Level Offset - ft**, and **Level**. The headings are fixed.
+The elevation and offset values use the model's length unit.
+The window opts into `klcWindowShell`: its header and footer are both 24 units
+high, body padding follows the shared token (16 at the top/sides, 8 below), and the centered footer
+receives the calling command's pure version. Typography is Segoe UI: shared
+16-unit section/table headings and 12-unit values/status text. The plane names
+remain left-aligned under their centered heading. Elevations and level offsets
+are centered, including the text inside the 24-high offset fields. Level
+selectors use the shared dark ComboBox and item styles, including full-surface
+opening and disabled/focus states.
+
+The window has a minimum height of 328 units. The instruction area fits its
+content between 16 and 96 units and scrolls longer messages.
+Reset is centered 8 units above Apply Changes. Apply and Reset reuse the
+shared main and secondary button roles.
+The table uses token-based rows and spacer columns, with flexible elevation
+width and stretched level selectors. Text alignment is defined in window-local
+styles based on shared components; no shared style additions are required.
+Empty warnings take no space. Table/warning content can scroll independently
+of the action group when the resizable, height-sized window reaches its limit.
+
+`GUI.window_chrome.load_window()` delegates XAML loading to the installed
+pyRevit `load_xaml` method for this `forms.WPFWindow`, retaining its host owner,
+icon and Escape handling. The command still assigns its ViewModel, calls
+`show()` modelessly, and removes the drawing server/events on Closed. The
+shared loader does not show the window or own Revit event/transaction logic.
 
 ## Current execution logic
 
@@ -61,7 +76,7 @@ environment before promotion or behavior changes.
 | --- | --- |
 | Tool ID | `core.viewrange` |
 | Path aliases | `KL&A Tools.tab/03 Core Tools.panel/ViewRange.pushbutton` (0.0.0.beta–0.0.9); current `KL&A Tools_dev.tab/03 Core Tools.panel/ViewRange.pushbutton` |
-| Version inputs | `bundle.yaml`; `script.py`; `MainWindow.xaml`; `lib/GUI/Resources/WPF_styles.xaml` |
+| Version inputs | `bundle.yaml`; `script.py`; `MainWindow.xaml`; `lib/GUI/window_chrome.py`; `lib/GUI/Resources/KLCodeComponents.xaml`; `lib/GUI/Resources/KLCodeFoundation.xaml`; `lib/GUI/Resources/KLCodeTokens.xaml` |
 | Tool version | `v1.1` |
 | Status/origin | Maintained — KL&A adaptation of pyRevit; View Range UI refinement released in the 0.0.11 beta. |
 
@@ -71,3 +86,9 @@ environment before promotion or behavior changes.
 | --- | --- | --- | --- | --- |
 | `v1.0` | `0.0.6beta` | 09.15.2026 | KL&A adapted the shared window and branding behavior. | `300f8d4` |
 | `v1.1` | `0.0.11` | 10.12.2026 | Refined table headings, text size, column alignment, message space, and vertical spacing for the View Range editor. | `70af2e1`, `d8c1d4f`; pending owner merge to main. |
+
+## Standard-dialog adoption — development (2026-11-08)
+
+OK notices use the shared Message dialog through `GUI.tool_dialogs.alert`. Existing message text, warning selection, acknowledgement, cancellation and early-stop behavior remain. Native file/folder pickers, progress, model operations and transaction boundaries are unchanged.
+
+This presentation change belongs to the next planned tool-version delivery; current released version metadata is retained until delivery. Local adapter tests do not establish live Revit ownership, focus, DPI, or model-effect acceptance.

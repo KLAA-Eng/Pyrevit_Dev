@@ -5,8 +5,6 @@ import os
 import tempfile
 import unittest
 
-from repo_paths import TAB_NAME
-
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULE_SPEC = importlib.util.spec_from_file_location(
@@ -162,10 +160,33 @@ class CommandState(object):
         self.assertEqual(1, len(bundles))
         self.assertIn('05 DevSandbox.panel', bundles[0])
 
-    def test_canonical_hidden_template_conforms(self):
-        path = os.path.join(ROOT, TAB_NAME, '05 DevSandbox.panel',
-                            '_Templates', '_Template.pushbutton')
-        self.assertEqual([], checker.validate_bundle(path))
+    def test_command_and_ribbon_control_templates_conform(self):
+        templates = os.path.join(ROOT, 'examples', '_Templates')
+        for group in ('Commands', 'Ribbon Controls'):
+            for entry in sorted(os.scandir(os.path.join(templates, group)),
+                                key=lambda item: item.name):
+                if entry.is_dir():
+                    with self.subTest(template=entry.name):
+                        self.assertEqual([], checker.validate_bundle(entry.path))
+
+    def test_example_commands_and_ribbon_controls_conform(self):
+        panel = os.path.join(ROOT, 'examples', 'Example.tab', 'example.panel')
+        suffixes = checker.COMMAND_SUFFIXES + (
+            '.combobox', '.checkbox', '.panelbutton', '.nobutton',
+        )
+        for path, dirs, _ in os.walk(panel):
+            if '_Legacy' in dirs:
+                dirs.remove('_Legacy')
+            if path.endswith(suffixes):
+                with self.subTest(example=os.path.relpath(path, panel)):
+                    self.assertEqual([], checker.validate_bundle(path))
+
+    def test_pushbutton_config_entry_points(self):
+        templates = os.path.join(ROOT, 'examples', '_Templates', 'Commands')
+        default = os.path.join(templates, 'template.pushbutton', 'config.py')
+        configured = os.path.join(templates, 'template.config.pushbutton', 'config.py')
+        self.assertFalse(os.path.exists(default))
+        self.assertTrue(os.path.isfile(configured))
 
 
 if __name__ == '__main__':

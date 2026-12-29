@@ -1,0 +1,120 @@
+# -*- coding: utf-8 -*-
+"""Fictional, host-independent data and interactions for Gallery previews."""
+from __future__ import unicode_literals
+
+import math
+
+
+STATES = ('Normal', 'Empty', 'Error', 'Disabled', 'Long content')
+LONG_NAME = ('S101 - Coordination plan for the north and south structural '
+             'framing areas, transfer levels, and equipment supports')
+# Every piece of text the Gallery supplies starts with this marker, so a
+# reviewer can tell it apart from text that the window's own XAML or dialog
+# code provides. Numbers, keys and status values that code compares stay bare.
+SAMPLE_PREFIX = '**'
+
+
+def sample(text):
+    """Mark Gallery-supplied text; empty text and already-marked text pass through."""
+    if not text or text.startswith(SAMPLE_PREFIX):
+        return text
+    return SAMPLE_PREFIX + text
+
+
+def validate_state(state, supported=STATES):
+    if state not in supported:
+        raise ValueError('Unsupported preview state: {}'.format(state))
+    return state
+
+
+class PreviewItem(object):
+    """Simple WPF-bindable row; selection is confined to the preview instance."""
+    def __init__(self, name, checked=False, value='', category='Sample'):
+        self.Name = name
+        self.IsChecked = checked
+        self.IsSelected = checked
+        self.DisplayValue = value
+        self.Category = category
+
+
+def selection_items(state='Normal'):
+    validate_state(state)
+    if state == 'Empty':
+        return []
+    names = ['A101 - Floor Plan', 'A201 - Building Section',
+             'S101 - Foundation Plan', 'M101 - HVAC Plan']
+    if state == 'Long content':
+        names = ['{} - {:02d}'.format(LONG_NAME, i) for i in range(1, 31)]
+    return [PreviewItem(sample(name), i == 0 and state != 'Error')
+            for i, name in enumerate(names)]
+
+
+def filtered_items(items, text=''):
+    """Return visible rows for a case-insensitive text search."""
+    text = text.lower()
+    return [item for item in items if text in item.Name.lower()
+            or text in item.DisplayValue.lower()]
+
+
+def set_checked(items, value=None, toggle=False):
+    for item in items:
+        checked = not item.IsChecked if toggle else bool(value)
+        item.IsChecked = checked
+        item.IsSelected = checked
+
+
+def rename_samples(names, find='', replace='', prefix='', suffix='', action='Rename'):
+    """Plan exact sample-name changes without invoking a production command."""
+    names = list(names)
+    if action == 'Rename' and replace and not find:
+        return names, 'Enter Find text when Replace is supplied.'
+    if action == 'Uppercase':
+        targets = [name.upper() for name in names]
+    elif action == 'Lowercase':
+        targets = [name.lower() for name in names]
+    elif action == 'Rename':
+        targets = [prefix + name.replace(find, replace) + suffix for name in names]
+    else:
+        raise ValueError('Unsupported sample action: {}'.format(action))
+    if len(set(targets)) != len(targets):
+        return names, 'Sample target names collide; change the rename fields.'
+    return targets, ''
+
+
+def naming_values(state='Normal', numbers=False):
+    """Seed visible fields as well as sample outcomes for naming-form states."""
+    validate_state(state)
+    if state == 'Empty':
+        return dict((key, '') for key in ('find', 'replace', 'prefix', 'suffix'))
+    values = ({'find': 'A', 'replace': 'S', 'prefix': 'Sample-', 'suffix': '-R1'}
+              if numbers else {'find': 'Office', 'replace': 'Studio',
+                               'prefix': 'Sample - ', 'suffix': ' - Review'})
+    if state == 'Error':
+        values['find'] = ''
+    elif state == 'Long content':
+        values = {'find': LONG_NAME, 'replace': 'Revised - ' + LONG_NAME,
+                  'prefix': LONG_NAME + ' - ', 'suffix': ' - ' + LONG_NAME}
+    return dict((key, sample(value)) for key, value in values.items())
+
+
+def parse_offset(text):
+    """Validate complete decimal input, including pasted values and negatives."""
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        raise ValueError('Enter a finite decimal offset, such as 15 or -2.5.')
+    if math.isnan(value) or math.isinf(value):
+        raise ValueError('Enter a finite decimal offset, such as 15 or -2.5.')
+    return value
+
+
+def alert_message(state='Normal'):
+    validate_state(state)
+    if state == 'Empty':
+        return ''
+    if state == 'Error':
+        return sample('Sample validation failed. Correct the fictional input and try again.')
+    if state == 'Long content':
+        return sample('\n\n'.join('Sample issue {}: {}'.format(i, LONG_NAME)
+                                   for i in range(1, 9)))
+    return sample('Fictional preview data. Actions affect this preview only.')

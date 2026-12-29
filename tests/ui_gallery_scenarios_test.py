@@ -1,0 +1,72 @@
+"""Behavior checks for fictional Gallery data and local-only interactions."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'lib'))
+
+from ui_gallery.scenarios import (SAMPLE_PREFIX, STATES, alert_message, filtered_items,
+                                  naming_values, parse_offset, rename_samples,
+                                  sample, selection_items, set_checked)
+
+
+class GalleryScenarioTests(unittest.TestCase):
+    def test_each_state_has_independent_rows_and_empty_has_no_rows(self):
+        self.assertEqual([], selection_items('Empty'))
+        first = selection_items()
+        second = selection_items()
+        first[0].IsChecked = False
+        self.assertTrue(second[0].IsChecked)
+        self.assertGreater(len(selection_items('Long content')), len(second))
+        for state in STATES:
+            self.assertIsInstance(alert_message(state), str)
+
+    def test_gallery_text_carries_the_sample_marker_once(self):
+        self.assertEqual('**', SAMPLE_PREFIX)
+        self.assertEqual('', sample(''))
+        self.assertEqual('**Text', sample(sample('Text')))
+        for row in selection_items():
+            self.assertTrue(row.Name.startswith(SAMPLE_PREFIX), row.Name)
+        for state in STATES:
+            for value in naming_values(state).values():
+                self.assertTrue(not value or value.startswith(SAMPLE_PREFIX), value)
+            self.assertTrue(not alert_message(state) or alert_message(state).startswith(SAMPLE_PREFIX))
+
+    def test_filter_and_selection_keep_hidden_rows_intact(self):
+        rows = selection_items()
+        visible = filtered_items(rows, 'Foundation')
+        self.assertEqual(['**S101 - Foundation Plan'], [row.Name for row in visible])
+        set_checked(visible, True)
+        self.assertTrue(rows[0].IsChecked)
+        self.assertTrue(rows[2].IsChecked)
+
+    def test_sample_rename_rejects_invalid_request_without_modifying_input(self):
+        names = ['Office', 'Studio']
+        result, error = rename_samples(names, replace='North')
+        self.assertEqual(names, result)
+        self.assertIn('Find', error)
+        result, error = rename_samples(names, find='Office', replace='Studio')
+        self.assertEqual(names, result)
+        self.assertIn('collide', error)
+        self.assertEqual(['Office', 'Studio'], names)
+
+    def test_sample_rename_and_case_conversion_return_new_names(self):
+        names, error = rename_samples(['Office'], 'Office', 'Studio', 'A-', '-R1')
+        self.assertEqual(['A-Studio-R1'], names)
+        self.assertFalse(error)
+        self.assertEqual(['OFFICE'], rename_samples(['Office'], action='Uppercase')[0])
+
+    def test_offset_rejects_malformed_and_nonfinite_complete_input(self):
+        self.assertEqual(-2.5, parse_offset('-2.5'))
+        for value in ('', '1.2.3', 'nan', 'inf', None):
+            with self.assertRaises(ValueError):
+                parse_offset(value)
+
+    def test_unknown_states_and_actions_fail_explicitly(self):
+        with self.assertRaises(ValueError):
+            selection_items('Unknown')
+        with self.assertRaises(ValueError):
+            rename_samples(['A'], action='Delete')
+
+if __name__ == '__main__':
+    unittest.main()

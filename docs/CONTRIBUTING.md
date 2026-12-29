@@ -19,22 +19,29 @@ owner; never push directly to `main`. See the
 
 ## Day-to-day change flow
 
-1. Start from current `master-dev` and create a short-lived topic branch.
-2. Make one focused change. Read the affected command's `SPEC.md` and
-   `bundle.yaml` before changing a command.
-3. Update `SPEC.md` for every new or materially changed user-facing command.
-   Record meaningful development work as the next planned tool version. During
-   release preparation, convert it to the matching main-delivery version,
-   tooltip date, and SPEC history row together.
-4. Run the narrowest relevant automated or static checks, then record the
-   result in the pull request.
-5. Record relevant live Revit evidence and remaining acceptance limits for
-   changed behavior. Beta releases may retain documented limits; stable promotion
-   requires relevant live acceptance as defined in the release workflow.
-6. Open a pull request into `master-dev`. State the affected tools, user impact,
-   evidence, known limits, and rollback considerations.
-7. The technical owner or backup reviewer reviews and merges the approved pull
-   request into `master-dev`.
+Follow the [author runbook](../docs.ai/DEV_PR_AUTHOR.md) to prepare a topic
+branch, submit evidence, and hand off the PR. A different authorized reviewer
+follows the [approver runbook](../docs.ai/DEV_PR_APPROVER.md) to review, approve,
+merge, and verify the change.
+
+## Change a command
+
+1. For an existing command, use the [command catalog](../README.md#command-catalog)
+   to identify its panel and locate the bundle. Read its adjacent `SPEC.md`
+   and `bundle.yaml`, then follow the entry point's imports to any affected
+   [shared helpers](../lib/CONTEXT.md).
+2. For a new command, choose the matching [bundle starter](../examples/_Templates/README.md).
+   Use the linked fictional example to understand layout and required files.
+   Follow [prototype creation](../docs.ai/PROTOTYPE_CREATION.md) for a DevSandbox
+   experiment or [prototype promotion](../docs.ai/PROTOTYPE_PROMOTION.md) for an
+   evaluated prototype moving into a production panel. Use the [examples guidance](../examples/AGENTS.md)
+   when changing a training example or starter.
+3. Update the [command specification](#command-specifications) and metadata as
+   applicable. Run the [focused checks](../docs.ai/DEV_PR_AUTHOR.md#run-focused-checks)
+   for the changed command and callers. Use [live Revit acceptance](knowledge/revit-acceptance.md)
+   for affected host workflows.
+4. Hand off the SPEC, results, and any pending host checks in the
+   [development PR](../docs.ai/DEV_PR_AUTHOR.md#hand-off-to-the-approver).
 
 ## Revit support and validation
 
@@ -47,13 +54,16 @@ Automated tests and static checks are valuable but do not prove host behavior.
 Live validation must cover the relevant model transaction, native dialog,
 external application, file output, and user workflow boundary. Independent
 non-developer feedback is encouraged but is not a mandatory release gate.
+Use the [acceptance guide](knowledge/revit-acceptance.md) to record what ran
+on each host and link the evidence from the PR or owning task.
 
 ## Command specifications
 
 Use the adjacent `SPEC.md` as the team-facing command contract. It explains
 the workflow, inputs, effects, limitations, requirements, compatibility,
-validation evidence, release history, and backlog. Use the DevSandbox command
-template for a new command. All visible commands, including DevSandbox, must
+validation evidence, release history, and backlog. Use the
+[pushbutton template](../examples/_Templates/Commands/template.pushbutton/README.md)
+when adding a pushbutton. All visible commands, including DevSandbox, must
 record Tool ID, Path aliases, Version inputs, Tool version, Status/origin, and
 a history with Version, Main delivery, Date, Meaningful change, and Git
 evidence. Follow
