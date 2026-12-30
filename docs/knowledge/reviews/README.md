@@ -9,6 +9,7 @@ assets; it does not revalidate them or close any finding.
 | [2026-10-05 technical review](2026-10-05/README.md) | Comprehensive audit, finding register, validation plan, and original evidence files. |
 | [Design-system reviews](design-system/README.md) | Dated GUI and UI Gallery source reviews. |
 | [Release and promotion reviews](releases/README.md) | Release preparation, publication evidence, promotion decisions, and known acceptance limits. |
+| [Family Studio reviews](family-studio/README.md) | Dated evidence for the Family Studio Python rebuild, starting with the FSP-002 feasibility spike. |
 
 Current work belongs to a named [plan or tracker](../../plans/README.md).
 Link a finding's ID and evidence when scheduling it, then verify its present
