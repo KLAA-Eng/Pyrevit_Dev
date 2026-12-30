@@ -59,6 +59,12 @@ Rebuild Family Studio as a pure **IronPython pyRevit pushbutton**:
   Per-user data (tags, favorites, recent items, custom thumbnails) is kept as
   versioned JSON in `%APPDATA%`. A persisted JSON index is a deferred option if
   scan time proves too slow.
+  **Amended 2026-12-30 (owner decision):** reading an `.rfa` family's
+  category, types, and parameters takes 0.4–4 s per family from the shared
+  server (FSP-006 Part Atom check), so family details are cached per user in
+  `%LOCALAPPDATA%` as versioned JSON. Each entry is keyed by file path, size,
+  and last-write time, so a changed family is read again and a missing one is
+  dropped. Views, sheets, schedules, and previews are still read each session.
 
 Retire `src/KLCode.FamilyStudio` and the `.invokebutton` only after the Python
 command reaches the parity defined in the plan.
@@ -92,8 +98,9 @@ command reaches the parity defined in the plan.
   language. In-memory filtering of thousands of index entries is fast in
   IronPython.
 - **No database is needed.** IronPython has no `sqlite3` module. The session
-  catalog lives in memory. The only persisted data is small per-user JSON
-  (tags, favorites, recent items, custom thumbnails), written atomically.
+  catalog lives in memory. Persisted data is per-user JSON written atomically:
+  tags, favorites, recent items, and custom thumbnails, plus the family
+  details cache added on 2026-12-30.
 
 ## Consequences
 

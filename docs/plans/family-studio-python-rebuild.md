@@ -84,6 +84,13 @@ documented under "Local GUI Overrides" in the
    time proves too slow in FSP-002 or FSP-010. Tags, favorites, recent items,
    and custom thumbnails still persist per user in `%APPDATA%`, keyed by
    library file path plus item identity.
+   **Amended 2026-12-30:** FSP-006 measured 0.4–4 s per family to read an
+   `.rfa`'s category, types, and parameters from the shared server (Part Atom,
+   without opening the family). The owner chose a per-user family details
+   cache in `%LOCALAPPDATA%`, keyed by file path, size, and last-write time.
+   Families are listed instantly from the scan; details are read on selection
+   and cached, so later sessions show them at once. Library `.rvt` content and
+   previews are still read per session.
 2. Which Revit versions must be supported at acceptance (2024, 2025, 2026,
    2027)?
    **Answered 2026-12-24:** Revit 2024, 2025, 2026, and 2027. The server keeps
