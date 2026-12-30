@@ -311,8 +311,12 @@ class FamilyStudioModel(object):
                 'load': bool(usable),
                 'load_caption': 'Load' if count <= 1 else
                                 'Load {} Checked'.format(count),
+                # Load and Place always uses the highlighted family; checks
+                # only drive Load (owner feedback 2026-12-30).
                 'place': (selected is not None and selected.kind == FAMILY
-                          and not self.checked_items()),
+                          and version_status(selected.saved_version,
+                                             self.running_version)[0]
+                          != BLOCKED),
                 'insert': False,
                 'insert_caption': 'Insert',
             }

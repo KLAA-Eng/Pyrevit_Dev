@@ -159,7 +159,7 @@ class ModelTests(unittest.TestCase):
         self.model.check_all_shown()
         actions = self.model.actions()
         self.assertEqual(actions['load_caption'], 'Load 4 Checked')
-        self.assertFalse(actions['place'])  # place one selected family only
+        self.assertTrue(actions['place'])  # the highlighted family
         self.assertEqual(len(self.model.targets()), 4)
 
     def test_view_actions_use_checked_items_then_the_selection(self):
