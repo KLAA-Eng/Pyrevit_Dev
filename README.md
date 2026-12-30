@@ -54,6 +54,7 @@ appropriate model before project use.
 | Excel COM Smoke Test | Dev-Sandbox > Prototypes | Diagnose Excel automation with a disposable workbook and report script, helper, and assembly identity. | Prototype | No; creates temporary files and an Excel process |
 | Inspect Schedule Header | Dev-Sandbox > Prototypes | Export a selected schedule header's layout and cells to JSON and CSV. | Prototype | No; writes files |
 | Family Studio | Dev-Sandbox > Prototypes | Browse a local family catalog and load or place indexed families. | Prototype | Yes; also updates local catalog data |
+| Family Studio (Python) | Dev-Sandbox > Prototypes | Search and preview library families, views, legends, schedules, and sheets; load and place families or insert views. Python rebuild beside V1 during parity. | Prototype | Yes; loads families and inserts views |
 | Startup Importer | Dev-Sandbox > Prototypes | Review a Word/Excel startup checklist and import supported content from a controlled seed model and catalog. | Prototype | Yes |
 | Launch Dynamo Script | Dev-Sandbox > Prototypes | Launch the bundled Dynamo graph. Model effects depend on the graph. | Prototype | Depends on graph |
 | Launch Dynamo Player | Dev-Sandbox | Open Revit's Dynamo Player. Model effects depend on the graph subsequently run. | Prototype | No; launcher only |

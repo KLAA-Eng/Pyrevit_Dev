@@ -1,0 +1,28 @@
+title: Family Studio (Python)
+author: KL&A
+tooltip: |
+  Version: v0.1
+  Date: 12.30.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Prototype: search and preview families, views, legends, schedules, and
+  sheets in a library folder, then load and place families or insert
+  views into the active project. Python rebuild of Family Studio.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open a project and click Family Studio (Python).
+  2. Choose the library folder; the window reads it and names each file.
+  3. Search or filter, then select an item to preview it.
+  4. Choose Load, Load and Place, or Insert.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.30.2026] v0.1 - Rebuilt Family Studio in Python with .rvt library views, sheets, and previews.
+  - [09.28.2026] v0.0 - First main delivery of the compiled Family Studio browser (Load and Load and Place).
+context: doc-project
+min_revit_version: 2024
+max_revit_version: 2027
+engine:
+  persistent: true
