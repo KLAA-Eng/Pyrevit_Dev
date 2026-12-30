@@ -92,16 +92,19 @@ class FamilyDetails(object):
     Attributes:
         name: Family name.
         category: Revit category name, or ''.
-        saved_version: Saved Revit year, or None.
+        product_version: The Revit year that produced the XML, or None.
+            This is the running Revit, NOT the family's saved version
+            (FSP-006 check, 2026-12-30: older families reported 2026 in
+            Revit 2026). Use ``BasicFileInfo`` for the saved version.
         family_parameters: ``Parameter`` objects shared by every type.
         types: ``FamilyType`` objects in file order.
     """
 
-    def __init__(self, name, category='', saved_version=None,
+    def __init__(self, name, category='', product_version=None,
                  family_parameters=None, types=None):
         self.name = name
         self.category = category
-        self.saved_version = saved_version
+        self.product_version = product_version
         self.family_parameters = list(family_parameters or [])
         self.types = list(types or [])
 
@@ -135,7 +138,7 @@ class FamilyDetails(object):
         return {
             'name': self.name,
             'category': self.category,
-            'saved_version': self.saved_version,
+            'product_version': self.product_version,
             'family_parameters': [item.to_dict()
                                   for item in self.family_parameters],
             'types': [item.to_dict() for item in self.types],
@@ -145,7 +148,7 @@ class FamilyDetails(object):
     def from_dict(cls, data):
         return cls(
             data.get('name', ''), data.get('category', ''),
-            data.get('saved_version'),
+            data.get('product_version'),
             [Parameter.from_dict(item)
              for item in data.get('family_parameters', [])],
             [FamilyType.from_dict(item) for item in data.get('types', [])])
@@ -174,12 +177,12 @@ def parse(xml_data):
             category = _text(element.find(ATOM + 'term'))
             break
 
-    saved_version = None
+    product_version = None
     version = root.find('{0}link/{1}design-file/{1}product-version'.format(
         ATOM, PART_ATOM))
     version_text = _text(version)
     if version_text.isdigit():
-        saved_version = int(version_text)
+        product_version = int(version_text)
 
     family_parameters = []
     for group in root.findall('{0}features/{0}feature/{0}group'.format(
@@ -196,7 +199,7 @@ def parse(xml_data):
                       if element.tag != ATOM + 'title']
         types.append(FamilyType(type_name, parameters))
 
-    return FamilyDetails(name, category, saved_version, family_parameters,
+    return FamilyDetails(name, category, product_version, family_parameters,
                          types)
 
 

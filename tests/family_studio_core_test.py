@@ -219,6 +219,15 @@ class UserDataStoreTests(unittest.TestCase):
         store.save()
         self.assertEqual(self.new_store().tags_for(self.key), ['one', 'two'])
 
+    def test_non_ascii_tags_survive_save_and_load(self):
+        # COMPAT: IronPython's json failed on non-ASCII text in ASCII-only
+        # mode (found with a degree sign in the family details cache).
+        store = self.new_store()
+        store.add_tag(self.key, u'45\u00b0 b\u00e9ton')
+        self.assertTrue(store.save())
+        self.assertEqual(self.new_store().tags_for(self.key),
+                         [u'45\u00b0 b\u00e9ton'])
+
     def test_tags_are_case_insensitive_and_counted(self):
         store = self.new_store()
         other = drafting('Other', 'uid-2').key

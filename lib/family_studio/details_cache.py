@@ -118,7 +118,10 @@ class FamilyDetailsCache(object):
         temp_path = self.path + '.tmp'
         text = json.dumps({'schema_version': SCHEMA_VERSION,
                            'entries': self._entries},
-                          sort_keys=True, separators=(',', ':'))
+        # COMPAT: IronPython 2.7's json fails on non-ASCII text (such as a
+        # degree sign in a parameter value) unless ensure_ascii is False.
+                          sort_keys=True, separators=(',', ':'),
+                          ensure_ascii=False)
         with io.open(temp_path, 'w', encoding='utf-8') as handle:
             handle.write(text if isinstance(text, type(u''))
                          else text.decode('utf-8'))

@@ -119,7 +119,10 @@ class UserDataStore(object):
         if folder and not os.path.isdir(folder):
             os.makedirs(folder)
         temp_path = self.path + '.tmp'
-        text = json.dumps(self._data, indent=2, sort_keys=True)
+        # COMPAT: IronPython 2.7's json fails on non-ASCII text (such as a
+        # degree sign in a parameter value) unless ensure_ascii is False.
+        text = json.dumps(self._data, indent=2, sort_keys=True,
+                          ensure_ascii=False)
         with io.open(temp_path, 'w', encoding='utf-8') as handle:
             handle.write(text if isinstance(text, type(u'')) else text.decode('utf-8'))
         _replace_file(temp_path, self.path)

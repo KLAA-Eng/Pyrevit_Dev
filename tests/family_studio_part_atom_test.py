@@ -67,10 +67,11 @@ class ParseTests(unittest.TestCase):
     def setUp(self):
         self.details = parse(SAMPLE.encode('utf-8'))
 
-    def test_reads_name_category_and_version(self):
+    def test_reads_name_category_and_product_version(self):
         self.assertEqual(self.details.name, 'Sample Dowel')
         self.assertEqual(self.details.category, 'Detail Items')
-        self.assertEqual(self.details.saved_version, 2024)
+        # The Revit that produced the XML, not the family's saved version.
+        self.assertEqual(self.details.product_version, 2024)
 
     def test_category_comes_from_the_revit_grouping_scheme(self):
         # The classification category listed first is not the Revit one.
@@ -123,7 +124,7 @@ class ParseTests(unittest.TestCase):
                u'<title>Bare</title></entry>')
         details = parse(xml)
         self.assertEqual((details.name, details.category,
-                          details.saved_version, details.types),
+                          details.product_version, details.types),
                          ('Bare', '', None, []))
 
     def test_rejects_other_xml(self):
@@ -170,6 +171,21 @@ class CacheTests(unittest.TestCase):
         found = reloaded.get('l:/lib/DOWEL.rfa', 100, 1000.0)
 
         self.assertEqual(found.to_dict(), self.details.to_dict())
+
+    def test_non_ascii_values_are_saved_and_read_back(self):
+        # Revit 2026 found a degree sign in a real family; IronPython's json
+        # failed on it in ASCII-only mode.
+        xml = SAMPLE.replace('>Steel<', u'>45\u00b0 bend<', 1)
+        details = parse(xml)
+        cache = FamilyDetailsCache(self.path).load()
+        cache.put(u'L:\\Lib\\Dowel \u00e9.rfa', 1, 1.0, details)
+
+        self.assertTrue(cache.save())
+        with io.open(self.path, 'r', encoding='utf-8') as handle:
+            self.assertIn(u'45\u00b0 bend', handle.read())
+        found = FamilyDetailsCache(self.path).load().get(
+            u'L:\\Lib\\Dowel \u00e9.rfa', 1, 1.0)
+        self.assertEqual(found.types[0].parameters[2].value, u'45\u00b0 bend')
 
     def test_a_changed_file_is_not_served_from_the_cache(self):
         cache = FamilyDetailsCache(self.path).load()
