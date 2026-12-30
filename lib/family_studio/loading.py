@@ -329,3 +329,51 @@ def type_name_problem(new_name, existing_names, current_name=None):
 def suggested_duplicate_name(type_name, existing_names):
     """A free name for a duplicate, such as "W12X26 copy1"."""
     return unique_copy_name(type_name, existing_names)
+
+
+# Placement ------------------------------------------------------------------
+
+# Revit FamilyPlacementType names for families drawn in a view.
+VIEW_PLACEMENTS = ('ViewBased', 'CurveBasedDetail')
+
+# Views where model families can be placed (Revit ViewType names).
+MODEL_VIEWS = ('FloorPlan', 'CeilingPlan', 'EngineeringPlan', 'AreaPlan',
+               'Section', 'Elevation', 'ThreeD', 'Detail')
+
+# Views where detail and annotation families can be placed.
+DETAIL_VIEWS = ('FloorPlan', 'CeilingPlan', 'EngineeringPlan', 'AreaPlan',
+                'Section', 'Elevation', 'Detail', 'DraftingView', 'Legend')
+
+VIEW_LABELS = {
+    'ThreeD': 'a 3D view', 'DraftingView': 'a drafting view',
+    'Legend': 'a legend', 'DrawingSheet': 'a sheet', 'Schedule': 'a schedule',
+    'FloorPlan': 'a floor plan', 'CeilingPlan': 'a ceiling plan',
+    'EngineeringPlan': 'a structural plan', 'Section': 'a section',
+    'Elevation': 'an elevation', 'Detail': 'a detail view',
+}
+
+
+def placement_problem(family_label, placement_type, view_type):
+    """Why the active view cannot host the family, or '' when it can.
+
+    FSP-002 found that placing a beam from a view that cannot host it makes
+    Revit say "The command to place an instance of this family is
+    disabled". Checking first lets the window explain what to do instead.
+
+    Args:
+        family_label: Family name for the message.
+        placement_type: Revit ``FamilyPlacementType`` name.
+        view_type: Revit ``ViewType`` name of the active view.
+    """
+    view_label = VIEW_LABELS.get(view_type, u'this view ({})'.format(view_type))
+    if placement_type in VIEW_PLACEMENTS:
+        if view_type in DETAIL_VIEWS:
+            return ''
+        return (u'{} is drawn in a view and cannot be placed in {}. Open a '
+                u'plan, section, elevation, or drafting view, then try again.'
+                .format(family_label, view_label))
+    if view_type in MODEL_VIEWS:
+        return ''
+    return (u'{} is a model family and cannot be placed in {}. Open a plan, '
+            u'section, elevation, or 3D view, then try again.'
+            .format(family_label, view_label))

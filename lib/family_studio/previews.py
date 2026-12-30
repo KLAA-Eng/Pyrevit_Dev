@@ -113,6 +113,26 @@ class ScheduleTable(object):
             laid_out.append(cells)
         return laid_out
 
+    def positioned(self, section):
+        """``(row, column, TableCell)`` for each shown cell of ``section``.
+
+        Columns account for cells covered by merges from the left or above,
+        so a WPF Grid can place each cell with its row and column spans.
+        """
+        placed = []
+        taken = set()
+        for r, cells in enumerate(self.layout(section)):
+            column = 0
+            for cell in cells:
+                while (r, column) in taken:
+                    column += 1
+                placed.append((r, column, cell))
+                for dr in range(cell.row_span):
+                    for dc in range(cell.column_span):
+                        taken.add((r + dr, column + dc))
+                column += cell.column_span
+        return placed
+
     @property
     def column_count(self):
         rows = self.header_rows + self.body_rows

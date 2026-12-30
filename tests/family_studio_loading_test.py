@@ -330,5 +330,28 @@ class TypeNameTests(unittest.TestCase):
             'W12X26', ['W12X26', 'W12X26 copy1']), 'W12X26 copy2')
 
 
+class PlacementTests(unittest.TestCase):
+    def test_model_families_need_a_model_view(self):
+        self.assertEqual(loading.placement_problem(
+            'W Shapes', 'CurveDrivenStructural', 'FloorPlan'), '')
+        message = loading.placement_problem(
+            'W Shapes', 'CurveDrivenStructural', 'DraftingView')
+        self.assertIn('W Shapes is a model family', message)
+        self.assertIn('a drafting view', message)
+
+    def test_detail_families_need_a_view_that_shows_details(self):
+        self.assertEqual(loading.placement_problem(
+            'Strap', 'ViewBased', 'DraftingView'), '')
+        self.assertEqual(loading.placement_problem(
+            'Strap', 'CurveBasedDetail', 'Section'), '')
+        self.assertIn('cannot be placed in a 3D view',
+                      loading.placement_problem('Strap', 'ViewBased',
+                                                'ThreeD'))
+
+    def test_unknown_views_are_named(self):
+        self.assertIn('this view (Walkthrough)', loading.placement_problem(
+            'W Shapes', 'OneLevelBased', 'Walkthrough'))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -65,6 +65,18 @@ class ScheduleTableTests(unittest.TestCase):
         self.assertEqual(table.layout(previews.BODY), [])
         self.assertEqual(table.column_count, 3)
 
+    def test_positioned_cells_skip_columns_covered_from_above(self):
+        header = [['Wind', 'Vult', 'Vasd'], ['', '20', '50']]
+        table = ScheduleTable(header, [], 0,
+                              merges=[(previews.HEADER, 0, 0, 2, 1)])
+
+        placed = [(r, c, cell.text) for r, c, cell
+                  in table.positioned(previews.HEADER)]
+
+        self.assertEqual(placed, [(0, 0, 'Wind'), (0, 1, 'Vult'),
+                                  (0, 2, 'Vasd'), (1, 1, '20'),
+                                  (1, 2, '50')])
+
     def test_layout_clips_spans_to_the_shown_rows(self):
         table = ScheduleTable([['a', 'b'], ['c', 'd']], [], 0,
                               header_total=5,

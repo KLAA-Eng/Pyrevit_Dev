@@ -234,6 +234,15 @@ class RevitLoadHost(object):
 
     # Placement ---------------------------------------------------------------
 
+    def placement_info(self, type_id):
+        """``(family name, placement type name, active view type name)``."""
+        ui_document = self._ui_application.ActiveUIDocument
+        symbol = ui_document.Document.GetElement(type_id)
+        family = symbol.Family
+        view = ui_document.ActiveView
+        return (family.Name, str(family.FamilyPlacementType),
+                str(view.ViewType) if view is not None else '')
+
     def place(self, type_id):
         """Let the user place instances until Esc; returns how many."""
         ui_document = self._ui_application.ActiveUIDocument
