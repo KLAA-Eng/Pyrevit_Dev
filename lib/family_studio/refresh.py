@@ -107,7 +107,7 @@ class RefreshReport(object):
 
 def refresh(folder, host, catalog, details_cache, upgrade_cache=None,
             scan=None, catalog_reader=None, should_cancel=None,
-            progress=None, read_family_versions=True):
+            progress=None, read_family_versions=True, documents=None):
     """Scan a folder and fill the session catalog.
 
     The catalog is cleared first. The details cache may be pruned; call its
@@ -128,6 +128,9 @@ def refresh(folder, host, catalog, details_cache, upgrade_cache=None,
         progress: Optional callable given ``(stage, done, total, name)``.
         read_family_versions: Read each uncached family's saved version
             with the host (fast, no open), so mismatches show at once.
+        documents: Optional ``previews.DocumentPool``. Libraries read
+            successfully are handed to it and stay open for previews and
+            copies; without it they are closed.
 
     Returns:
         A ``RefreshReport``.
@@ -187,7 +190,7 @@ def refresh(folder, host, catalog, details_cache, upgrade_cache=None,
             break
         report_progress(STAGE_LIBRARIES, index, len(libraries), scan_file.name)
         report.libraries.append(_read_library(
-            scan_file, host, catalog, upgrade_cache))
+            scan_file, host, catalog, upgrade_cache, documents))
 
     report.seconds = round(time.time() - started, 3)
     return report
@@ -282,7 +285,7 @@ def _safe_version(host, path):
         return None
 
 
-def _read_library(scan_file, host, catalog, upgrade_cache):
+def _read_library(scan_file, host, catalog, upgrade_cache, documents=None):
     started = time.time()
     try:
         saved_version, is_workshared = host.read_saved_version(scan_file.path)
@@ -339,6 +342,12 @@ def _read_library(scan_file, host, catalog, upgrade_cache):
         outcome.item_count = catalog.add_many(items)
         outcome.opened_from = opened_from
         catalog.mark_source_loaded(scan_file.path)
+        if documents is not None:
+            # Reopen from the upgraded copy when one was just saved.
+            reopen_path = save_copy_to if outcome.upgrade_saved else open_path
+            documents.adopt(scan_file.path, document, reopen_path,
+                            is_workshared)
+            document = None
     except Exception as error:
         _skip(outcome, catalog, 'Could not be read: {}'.format(error), started)
     finally:
