@@ -9,8 +9,9 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 
 from family_studio.type_catalog import (  # noqa: E402
-    CatalogColumn, catalog_path_for, decode_catalog_bytes, parse_catalog,
-    partition_new_types, read_catalog, split_csv_line)
+    CatalogColumn, catalog_path_for, decode_catalog_bytes, family_name_for_file,
+    find_loaded_family, parse_catalog, partition_new_types, read_catalog,
+    split_csv_line)
 
 SAMPLE = (
     ',d##LENGTH##INCHES,bf##LENGTH##INCHES,A##AREA##SQUARE_INCHES,'
@@ -95,6 +96,29 @@ class PartitionNewTypesTest(unittest.TestCase):
 
     def test_nothing_new(self):
         self.assertEqual(partition_new_types(['A'], ['a']), ([], {'A': 'a'}))
+
+
+class FindLoadedFamilyTest(unittest.TestCase):
+
+    FAMILIES = [(11, 'W Shapes', 'framing'), (12, 'W Shapes', 'columns'),
+                (13, 'HSS Shapes', 'framing')]
+
+    def test_matches_name_and_category(self):
+        self.assertEqual(find_loaded_family(
+            r'\\server\lib\W Shapes.rfa', 'framing', self.FAMILIES), 11)
+        self.assertEqual(find_loaded_family(
+            '/lib/w shapes.RFA', 'columns', self.FAMILIES), 12)
+
+    def test_other_category_or_name_never_matches(self):
+        self.assertIsNone(find_loaded_family('W Shapes.rfa', 'walls', self.FAMILIES))
+        self.assertIsNone(find_loaded_family('C Shapes.rfa', 'framing', self.FAMILIES))
+
+    def test_ambiguous_match_returns_none(self):
+        families = self.FAMILIES + [(14, 'w shapes', 'framing')]
+        self.assertIsNone(find_loaded_family('W Shapes.rfa', 'framing', families))
+
+    def test_family_name_for_file(self):
+        self.assertEqual(family_name_for_file(r'C:\a\W Shapes.rfa'), 'W Shapes')
 
 
 class DecodeTest(unittest.TestCase):

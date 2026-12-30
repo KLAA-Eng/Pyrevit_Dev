@@ -236,6 +236,30 @@ def partition_new_types(picked_names, existing_names):
     return to_load, already
 
 
+def family_name_for_file(family_path):
+    """Return the family name Revit gives a loaded .rfa: its file base name."""
+    return os.path.splitext(os.path.basename(family_path))[0]
+
+
+def find_loaded_family(family_path, category_key, project_families):
+    """Return the id of the project family a .rfa would reload, or None.
+
+    Revit treats a family as already loaded when a project family in the
+    same category has the same name (case-insensitive) as the file. This
+    mirrors that rule, so it never selects a family from another category.
+    FSP-002 found that the load-then-roll-back alternative returns a
+    temporary replacement element in Revit 2026, so it cannot identify the
+    existing family.
+
+    ``project_families`` is an iterable of ``(family_id, name, category_key)``.
+    Returns None when nothing matches or the match is ambiguous.
+    """
+    wanted = family_name_for_file(family_path).strip().lower()
+    matches = [family_id for family_id, name, category in project_families
+               if category == category_key and name.strip().lower() == wanted]
+    return matches[0] if len(matches) == 1 else None
+
+
 def read_catalog(path):
     """Read and parse the catalog file at ``path``."""
     with io.open(path, 'rb') as handle:
