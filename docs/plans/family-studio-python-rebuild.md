@@ -5,7 +5,10 @@
   assistant.
 - Established: 2026-12-24 on `dev.family-studio` from `master-dev`
   `00c8d6d`.
-- State: **Accepted 2026-12-24.** FSP-001 done; FSP-002 in progress; FSP-003 locally verified; FSP-011 (V1 retirement) done early on 2026-12-29.
+- State: **Accepted 2026-12-24.** FSP-001 done; FSP-002 in progress; FSP-003
+  locally verified. FSP-011 was applied early on 2026-12-29 (`b8dfc1c`) and
+  reverted on 2026-12-30 by owner direction, because `master-dev` UI work
+  (#29) builds on the C# window; V1 now retires after parity as planned.
 - Decision: [Family Studio Python rebuild decision](../knowledge/family-studio-python-rebuild-decision.md)
   (Accepted).
 
@@ -17,10 +20,9 @@ sheets in library `.rvt` files, and it transfers the selected items into the
 active model.
 
 The behavior contract will live in the new command's adjacent `SPEC.md`
-(task FSP-008). Until then, the V1 SPEC remains the parity reference. V1 was
-removed on 2026-12-29 (FSP-011, owner-directed early retirement), so read the
-SPEC and any V1 source to port in Git at commit `7667be8`, for example
-`git show "7667be8:KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md"`.
+(task FSP-008). Until then, the current
+[V1 SPEC](<../../KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Family Studio.invokebutton/SPEC.md>)
+remains the parity reference.
 
 **In scope**
 
@@ -131,10 +133,10 @@ accepted.
 | FSP-005 | Search and filter engine: tokenized match over name, category, type, parameter, and tag; facet counts; duplicate and variant flags; bounded result sets. Unit tests pass. | FSP-003 | Not started |
 | FSP-006 | Revit adapters: `.rfa` metadata and preview extraction, library `.rvt` item extraction with thumbnails, `BasicFileInfo` version checks, an upgraded-copy cache for older files, and the Refresh Library orchestration with cancel and progress. Transfer services: load, place, duplicate or rename type, and copy views and schedules with a duplicate-types handler. Every model write runs in one named transaction. Background opens handle Revit failures and warnings automatically (logged, never a blocking dialog). FSP-002 found that an upgrade-on-open warnings dialog blocks the script until dismissed. Transfer techniques proven in FSP-002 test 04 (Revit 2024): (1) drafting views and legends are copied together with their owned elements in ONE document-to-document copy (a view-then-contents copy creates a second view); (2) legend reference planes arrive as model planes and are re-created as view-specific planes; (3) sheets are assembled in two committed phases inside one TransactionGroup (copy views, then create the sheet, copy sheet-owned elements, and place viewports/schedules at library coordinates with viewport type, rotation, detail number, and label offset), because Viewport.Create returns None for a view created in the same transaction; (4) a failures preprocessor records warnings and rolls back errors so no Revit failure dialog appears; (5) every Commit status is checked and a failed phase rolls back the whole group; (6) Revit opens a tab for each created view after the command returns, so a one-shot Idling handler closes tabs the import opened: it uses `UIDocument.RequestViewChange` to leave an imported active view (setting `ActiveView` during Idling throws "temporarily disabled"), closes each other imported tab in its own try block, and unsubscribes once none remain (verified: all tabs closed by the second idle tick). Name clashes use `lib/family_studio/naming.py` (" copy1", " copy2", ...). Family techniques proven in FSP-002 test 05 (Revit 2024 and 2026): (7) a same-named `.txt` type catalog beside the picked `.rfa` (any folder: local, mapped, or UNC) is read with `lib/family_studio/type_catalog.py`; every type is browsable with all catalog columns as a properties preview, and only picked types load via `LoadFamilySymbol`; (8) types already in the project are reused, never reloaded (`partition_new_types`, case-insensitive: `W12x26` matches `W12X26`); (9) the project family a file would reload is found by Revit's own rule, same name and category (`find_loaded_family`); load-then-roll-back returns a temporary replacement element in Revit 2026 and took about 7.7 s; (10) when a load would replace an existing family definition, show native Revit's three choices (overwrite version / overwrite version and parameter values / Cancel, Cancel default; owner decision 2026-12-30), asked once per operation from `IFamilyLoadOptions`; Cancel ends the whole operation as in native Revit, so nothing loads or is offered for placement; no extra 'add types without replacing the definition' choice (owner decision 2026-12-30: overwrite already loads only new types and keeps existing type values); verified in Revit 2027 with C Shapes; replacing a definition can give the family a new element id (seen in 2024), so reused types are re-read afterwards; (11) use `ElementId.Value`, because `IntegerValue` was removed in Revit 2026. (12) a picked type that already exists in ANOTHER family of the same category (for example `W6x16` in `W Shapes` and in `W Shapes - Copy`, which Revit treats as separate families because the file names differ) triggers one prompt: Use the existing types (default) / Load anyway as a separate family / Cancel (owner decision 2026-12-30; `find_types_in_other_families`). Placement lists show Family : Type. | FSP-002, FSP-003 | Not started |
 | FSP-007 | Modeless WPF window from `KLCodeMainTemplate.xaml` containing: folder prompt, version-mismatch messages (Cancel is the default for older libraries), double-click in the results list never transfers, loads, or opens anything and at most previews (owner rule 2026-12-24), placement checks that the active view can host the family first and explains why not (FSP-002: placing a beam from a view that cannot host it raised "The command to place an instance of this family is disabled"), Families/Views toggle, search field, facets, thumbnail/checkbox result list, preview and detail pane, action buttons, progress/status, `ExternalEvent` dispatcher. Window logic stays in a view-model helper with tests. The window is registered in the UI Gallery, and the design-system guide is updated. | FSP-005, FSP-006 | Not started |
-| FSP-008 | New `Family Studio.pushbutton` in DevSandbox: `script.py` (`__title__`, `__version__` only), `bundle.yaml` (title, author, versioned tooltip), icon, and `SPEC.md` from the template with the tool ID, path aliases, version inputs, and history, carrying over the V1 SPEC's version history and old path as a path alias (V1 SPEC readable at `7667be8`). | FSP-007 | Not started |
+| FSP-008 | New `Family Studio.pushbutton` in DevSandbox: `script.py` (`__title__`, `__version__` only), `bundle.yaml` (title, author, versioned tooltip), icon, and `SPEC.md` from the template with the tool ID, path aliases, version inputs, and history. It sits beside the existing invokebutton during parity. | FSP-007 | Not started |
 | FSP-009 | Local verification: full Python test suite and repository checks pass; `git diff` reviewed; review record filed under `docs/knowledge/reviews/`. | FSP-008 | Not started |
 | FSP-010 | Live Revit acceptance in each required version: open, search, filter, preview, refresh with cancel, load/place cancellation, view and schedule copy, duplicate-type reporting, transaction rollback, 100% and high-DPI rendering, keyboard focus, Close. Library access timed three ways: local copy (FSP-002 baseline 5.9 s for a matching library), shared server over a direct connection, and shared server over VPN. Screenshots and results recorded. | FSP-009; owner hosts and fixtures | Not started |
-| FSP-011 | Retirement after FSP-010: apply every **Remove** and **Update** row in [Appendix A](#appendix-a-v1-archive-and-retirement-inventory), and tag **Preserve** rows as historical. Re-run the reference scan (`git grep -i "familystudio\|family studio\|family_studio"`) to confirm that only Preserve rows and the new Python command still match. Keep `src/KLCode.Wpf` for Startup Importer. | FSP-010; owner approval | **Done 2026-12-29, early by owner direction** (before FSP-010): V1 source (58 files) and bundle (32 files) removed; `startup.py` preload, tests, C# design-system contract, UI Gallery entry, pulldown layout, `.gitignore`, README, design-system guide, acceptance plan, and indexes updated. Preserve rows kept (owner chose to keep history). Startup Importer verified to ship its own `KLCode.Wpf` copies and not to reference the removed `System.*` companions. |
+| FSP-011 | Retirement after FSP-010: apply every **Remove** and **Update** row in [Appendix A](#appendix-a-v1-archive-and-retirement-inventory), and tag **Preserve** rows as historical. Re-run the reference scan (`git grep -i "familystudio\|family studio\|family_studio"`) to confirm that only Preserve rows and the new Python command still match. Keep `src/KLCode.Wpf` for Startup Importer. | FSP-010; owner approval | Not started (early removal `b8dfc1c` reverted 2026-12-30; re-scan Appendix A, which must now also cover the #29 compiled smoke test, UI Gallery caller/window entries, and validation script) |
 | FSP-012 | PR from the topic branch into `master-dev` with the decision, SPEC, tests, review record, and acceptance evidence. A technical owner or backup reviewer merges it. | FSP-011 | Not started |
 
 FSP-002 and FSP-003 run in parallel (owner direction, 2026-12-24). FSP-002
@@ -149,20 +151,13 @@ parallel after FSP-003. FSP-006 must wait for the FSP-002 findings.
   then the full suite before FSP-009.
 - Live mutation tests use disposable projects only. Library source files are
   opened read-only and never saved.
-- V1 was removed early on 2026-12-29 by owner direction, so on this branch
-  DevSandbox has no Family Studio command until FSP-008. `master-dev` keeps V1
-  until this branch merges. Rolling back means reverting the topic branch;
-  V1 is readable in Git at `7667be8`.
+- The V1 invokebutton stays in place until FSP-011, so DevSandbox always has a
+  working Family Studio path. Rolling back the effort means reverting the topic
+  branch. The V1 source is untouched until retirement.
 - Release gates are those in [RELEASING.md](../../docs.ai/RELEASING.md). This plan
   does not authorize release or promotion beyond DevSandbox.
 
 ## Appendix A: V1 archive and retirement inventory
-
-> **Applied 2026-12-29:** every Remove and Update row below was carried out
-> early by owner direction (FSP-011); Preserve rows were kept. A.2's `SPEC.md`
-> history moves to the new SPEC in FSP-008 from Git (`7667be8`). The
-> `.gitignore` entry `.family-studio` and the A.3 rows were also removed; A.5
-> remains for the owner to confirm. The text below is the original inventory.
 
 V1 is **archived by freezing it in place**. Its source, bundle, and binaries
 stay where they are and are not edited during the rebuild. Moving them now

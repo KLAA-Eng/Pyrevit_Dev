@@ -24,6 +24,6 @@ by the selected authority. Preserve prior evidence. Handoffs belong in
 
 | Plan | Role |
 | --- | --- |
-| [Family Studio Python rebuild](family-studio-python-rebuild.md) | Task authority for rebuilding Family Studio as an IronPython pyRevit command; the C# V1 was removed on 2026-12-29. |
-| [Compiled-tools acceptance](compiled-tools-acceptance.md) | Task authority for re-establishing current evidence and completing Startup Importer host acceptance; its former Family Studio task (CTA-003) is superseded by the rebuild plan. |
+| [Family Studio Python rebuild](family-studio-python-rebuild.md) | Task authority for rebuilding Family Studio as an IronPython pyRevit command and retiring the frozen C# V1. |
+| [Compiled-tools acceptance](compiled-tools-acceptance.md) | Task authority for re-establishing current evidence and completing Startup Importer host acceptance; its Family Studio task (CTA-003) is superseded by the rebuild plan. |
 | [Historical plans](archive/README.md) | Prior V1 and green-window plans; retained for rationale and provenance, not independent completion tracking. |

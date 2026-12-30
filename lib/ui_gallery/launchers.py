@@ -13,8 +13,9 @@ _LAUNCHERS = (
         'category': 'Compiled add-in',
         'title': 'KL&A compiled alert',
         'relative_path': 'src/KLCode.Wpf/Views/KlaAlertWindow.xaml',
-        'called_by': 'KLA.ModelStartupImporter.Revit.StartupImportCommand',
-        'description': 'Shared compiled-WPF alert used by the Startup Importer add-in.',
+        'called_by': ('KLCode.FamilyStudio.Revit.Commands.FamilyStudioCommand; '
+                      'KLA.ModelStartupImporter.Revit.StartupImportCommand'),
+        'description': 'Shared compiled-WPF alert used by the Family Studio and Startup Importer add-ins.',
         'uses_seed_data': False,
         'sample_data_label': 'Compiled Revit host required',
         'can_launch': False,
@@ -48,6 +49,18 @@ _LAUNCHERS = (
         'description': 'Sheet duplication form with fictional selections.',
         'uses_seed_data': True,
         'can_launch': True,
+    },
+    {
+        'id': 'kla-family-studio',
+        'category': 'Compiled add-in',
+        'title': 'Family Studio',
+        'relative_path': ('src/KLCode.FamilyStudio/Revit/KLCode.FamilyStudio.Revit/'
+                          'Views/FamilyStudioWindow.xaml'),
+        'called_by': 'KLCode.FamilyStudio.Revit.Commands.FamilyStudioCommand',
+        'description': 'Compiled Revit family-browser workspace with search, results, and batch loading.',
+        'uses_seed_data': False,
+        'sample_data_label': 'Compiled Revit host required',
+        'can_launch': False,
     },
     {
         'id': 'kla-find-replace',

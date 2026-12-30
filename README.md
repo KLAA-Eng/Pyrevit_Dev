@@ -55,6 +55,7 @@ appropriate model before project use.
 | Steel PSF | Dev-Sandbox > Prototypes | Report steel pounds per floor area; optionally write CSV/Excel history. | Prototype | No; optional file output |
 | Excel COM Smoke Test | Dev-Sandbox > Prototypes | Diagnose Excel automation with a disposable workbook and report script, helper, and assembly identity. | Prototype | No; creates temporary files and an Excel process |
 | Inspect Schedule Header | Dev-Sandbox > Prototypes | Export a selected schedule header's layout and cells to JSON and CSV. | Prototype | No; writes files |
+| Family Studio | Dev-Sandbox > Prototypes | Browse a local family catalog and load or place indexed families. | Prototype | Yes; also updates local catalog data |
 | Startup Importer | Dev-Sandbox > Prototypes | Review a Word/Excel startup checklist and import supported content from a controlled seed model and catalog. | Prototype | Yes |
 | Launch Dynamo Script | Dev-Sandbox > Prototypes | Launch the bundled Dynamo graph. Model effects depend on the graph. | Prototype | Depends on graph |
 | Launch Dynamo Player | Dev-Sandbox | Open Revit's Dynamo Player. Model effects depend on the graph subsequently run. | Prototype | No; launcher only |
@@ -138,7 +139,7 @@ checkout rather than another installed copy.
 | Highlight Changed Elements | Prototype currently targets Revit 2024 or later. |
 | Steel PSF | Its fixture validation currently targets Revit 2024 or later. |
 | Excel-based tools | Carbon GWP Pull and Concrete Mix Header require Microsoft Excel COM interop. Steel PSF can create its companion workbook only when Excel COM is available. Run the Dev-Sandbox > Prototypes > Excel COM Smoke Test first when validating Revit 25/26 compatibility. |
-| Compiled DevSandbox tools | Startup Importer includes host-specific assemblies for Revit 2024 and Revit 2025/2026. Source/build reconciliation and live acceptance remain tracked in the [compiled-tools acceptance plan](docs/plans/compiled-tools-acceptance.md). |
+| Compiled DevSandbox tools | Family Studio and Startup Importer include host-specific assemblies for Revit 2024 and Revit 2025/2026. Source/build reconciliation and live acceptance remain tracked in the [compiled-tools acceptance plan](docs/plans/compiled-tools-acceptance.md). |
 | Live acceptance | Unit tests and static checks do not prove Revit transactions, native dialogs, Excel automation, or exported deliverables. |
 
 ## Troubleshooting and support
@@ -205,7 +206,7 @@ Before moving a prototype into a primary panel:
 KL&A Tools_dev.tab/  development ribbon tab, panels, command bundles, and command specs
 startup.py           Host-specific dependency setup for compiled DevSandbox commands
 lib/                 Shared Python helpers and reusable WPF/UI components
-src/                 C# source and tests for Startup Importer and shared WPF
+src/                 C# source and tests for Family Studio, Startup Importer, and shared WPF
 checks/              Audit checks
 tests/               Host-independent unit tests
 scripts/             Developer utilities, including build-metadata generation

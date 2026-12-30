@@ -33,7 +33,7 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertIn('kla-main-template', launcher_ids)
         self.assertIn('kla-compiled-alert', launcher_ids)
         self.assertIn('kla-custom-alert', launcher_ids)
-        self.assertNotIn('kla-family-studio', launcher_ids)  # C# version retired
+        self.assertIn('kla-family-studio', launcher_ids)
         self.assertIn('kla-find-replace', launcher_ids)
         self.assertIn('kla-steel-psf', launcher_ids)
         self.assertIn('kla-find-replace-views', launcher_ids)
@@ -81,9 +81,9 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertFalse(by_id['pyrevit-select-views']['can_launch'])
         self.assertEqual('Host/model data required',
                          by_id['pyrevit-select-views']['sample_data_label'])
-        self.assertFalse(by_id['kla-compiled-alert']['can_launch'])
+        self.assertFalse(by_id['kla-family-studio']['can_launch'])
         self.assertEqual('Compiled Revit host required',
-                         by_id['kla-compiled-alert']['sample_data_label'])
+                         by_id['kla-family-studio']['sample_data_label'])
         for launcher_id in ('kla-keynotes-edit-record', 'kla-keynotes-manager',
                             'kla-keynotes-paste-preview'):
             row = by_id[launcher_id]
