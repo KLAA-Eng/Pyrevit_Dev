@@ -2,7 +2,7 @@
 from __future__ import print_function
 
 __title__ = 'Carbon\nGWP Pull'
-__version__ = 'v1.0'
+__version__ = 'v1.1'
 
 # ╦╔╦╗╔═╗╔═╗╦═╗╔╦╗╔═╗
 # ║║║║╠═╝║ ║╠╦╝ ║ ╚═╗
@@ -11,6 +11,7 @@ __version__ = 'v1.0'
 # Imports
 # ------------------------------------------------------------------
 
+from GUI import tool_dialogs
 import os
 import sys
 import time
@@ -35,7 +36,8 @@ MATERIAL_ACCURACY_FIRST_ROW = 41
 MATERIAL_ACCURACY_LAST_ROW = 70
 MATERIAL_ACCURACY_COLUMN = 'F'
 EXPORT_WORKBOOK_PICKER_TITLE = 'Select Export Workbook (DYN Out sheets will be replaced)'
-POST_PROCESSING_WORKBOOK_PICKER_TITLE = 'Select Post-processing'
+POST_PROCESSING_WORKBOOK_PICKER_TITLE = (
+    'Select Post-processing Workbook (will be refreshed and saved)')
 EXCEL_WORKBOOK_FILTER = (
     'Excel Workbook (*.xlsx)|*.xlsx|'
     'Excel Macro-Enabled Workbook (*.xlsm)|*.xlsm')
@@ -209,7 +211,7 @@ def _select_schedules(document):
     """
     options = _schedule_options(document)
     if not options:
-        forms.alert('No schedules were found in the active model.', title=COMMAND_TITLE, warn_icon=True)
+        tool_dialogs.alert('No schedules were found in the active model.', title=COMMAND_TITLE, warn_icon=True)
         return None
     # Select source schedules. Pre-select the standard Carbon schedules when
     # their names exist in the active project.
@@ -231,7 +233,7 @@ def _select_schedules(document):
 
     # INVARIANT: The downstream workbook formulas require three schedule tabs.
     if len(selected) != 3:
-        forms.alert(
+        tool_dialogs.alert(
             'Select exactly three schedules. You selected {}.'.format(len(selected)),
             title=COMMAND_TITLE,
             warn_icon=True)
@@ -727,10 +729,10 @@ def _material_accuracy_check(workbook):
 
 
 def _read_export_rows(workbook_path, include_material_accuracy_check=False):
-    """Refresh links and read rows from the post-processing Export sheet.
+    """Refresh, save, and read rows from the post-processing Export sheet.
 
-    Opens Excel read-only, updates external formula links in memory, and closes
-    without saving after recalculation.
+    Opens the selected workbook for editing, updates its links and queries,
+    and saves the calculated result after reading Export.
 
     Args:
         workbook_path: Path to the post-processing Excel workbook.
@@ -756,12 +758,16 @@ def _read_export_rows(workbook_path, include_material_accuracy_check=False):
         # retain its last saved (often zero) values even though this command has
         # just written fresh schedule data to the selected container workbook.
         workbook = open_workbook(
-            excel, workbook_path, update_links=3, read_only=True)
-        # Open the analyst workbook read-only. This command needs calculated
-        # values but must not overwrite its formulas or source data.
+            excel, workbook_path, update_links=3, read_only=False)
+        if bool(get_property(workbook, 'ReadOnly')):
+            raise ValueError(
+                'Post-processing workbook opened read-only and cannot be saved. '
+                'Close it in Excel or request edit access, then rerun Carbon GWP Pull.')
+        # Keep the refreshed analyst workbook for later review. Save only after
+        # refresh, calculation, and the Export read have succeeded.
         # The new post-processing workbook uses Power Query to read the three
         # DYN Out sheets from the container workbook. RefreshAll normally runs
-        # those queries in the background; make the read-only session
+        # those queries in the background; make this Excel session
         # foreground-only before refreshing so Export cannot be read while its
         # query inputs are temporarily blank.
         _make_query_refresh_foreground(workbook)
@@ -783,15 +789,18 @@ def _read_export_rows(workbook_path, include_material_accuracy_check=False):
         column_count = int(get_property(get_property(used_range, 'Columns'), 'Count'))
         rows = _com_range_values_to_rows(get_property(used_range, 'Value2'), row_count, column_count)
         if include_material_accuracy_check:
-            return rows, _material_accuracy_check(workbook)
+            material_accuracy_check = _material_accuracy_check(workbook)
+        save_workbook(workbook)
+        if include_material_accuracy_check:
+            return rows, material_accuracy_check
         return rows
     except Exception:
         operation_failed = True
         raise
     finally:
-        # INVARIANT: This reader never saves analyst-owned workbook changes.
-        # The shared helper quits Excel even if Close(False) fails, avoiding a
-        # lingering hidden process and a locked analyst workbook.
+        # Save above is the only persistence point. Close(False) avoids writing
+        # partial refresh/calculation state after an earlier failure. The shared
+        # helper still quits Excel if closing the workbook fails.
         close_excel_application(excel, workbook, suppress_errors=operation_failed)
 
 
@@ -808,13 +817,13 @@ def _sync_to_central_sheet(document):
             matches.append(sheet)
     if len(matches) != 1:
         if not matches:
-            forms.alert(
+            tool_dialogs.alert(
                 'Sheet not found: {}. Create it outside this command, then run again.'.format(
                     TARGET_SHEET_NAME),
                 title=COMMAND_TITLE,
                 warn_icon=True)
         else:
-            forms.alert(
+            tool_dialogs.alert(
                 'Multiple sheets are named {}. Rename the duplicates before running again.'.format(
                     TARGET_SHEET_NAME),
                 title=COMMAND_TITLE,
@@ -983,7 +992,7 @@ def _show_material_accuracy_warning(material_accuracy_check,
                                     chart_update_completed=True):
     """Show a non-blocking material-accuracy warning after reporting results."""
     if material_accuracy_check['status'] == 'unavailable':
-        forms.alert(
+        tool_dialogs.alert(
             'The Material Accuracy check was not completed, please review the '
             'Material Breakdown table in Excel',
             title=COMMAND_TITLE,
@@ -997,7 +1006,7 @@ def _show_material_accuracy_warning(material_accuracy_check,
             message = (
                 '{} #N/A result(s) were found in {}!{}. Review the pyRevit '
                 'report for affected cells.')
-        forms.alert(
+        tool_dialogs.alert(
             message.format(
                 len(material_accuracy_check['cells']),
                 material_accuracy_check['sheet'],
@@ -1020,7 +1029,7 @@ def main():
     if target_sheet is None:
         return
     if not _is_active_sheet(document, target_sheet):
-        forms.alert(
+        tool_dialogs.alert(
             'Open the {} sheet, then run {} again.'.format(TARGET_SHEET_NAME, COMMAND_TITLE),
             title=COMMAND_TITLE,
             warn_icon=True)
@@ -1045,14 +1054,14 @@ def main():
     if not post_processing_workbook:
         return
     if _same_workbook_path(export_workbook, post_processing_workbook):
-        forms.alert(
+        tool_dialogs.alert(
             'Select different workbooks for schedule export and post-processing. '
             'The export workbook will have its DYN Out worksheets replaced.',
             title=COMMAND_TITLE,
             warn_icon=True)
         return
     if not os.path.isfile(post_processing_workbook):
-        forms.alert('Post-processing workbook not found:\n{}'.format(post_processing_workbook),
+        tool_dialogs.alert('Post-processing workbook not found:\n{}'.format(post_processing_workbook),
                     title=COMMAND_TITLE, warn_icon=True)
         return
     # Export and refresh external data before a Revit transaction, keeping
@@ -1063,6 +1072,8 @@ def main():
     output.print_md('Refreshing and calculating the post-processing workbook...')
     export_rows, material_accuracy_check = _read_export_rows(
         post_processing_workbook, include_material_accuracy_check=True)
+    output.print_md('Saved refreshed post-processing workbook: {}'.format(
+        post_processing_workbook))
     gwp_slices, gwp_skipped = chart_slices_from_export_rows(export_rows, 1, 'GWP')
     volume_slices, volume_skipped = chart_slices_from_export_rows(
         export_rows, 2, 'material volume')
@@ -1098,7 +1109,7 @@ def main():
             output, metadata, exports, chart_results, material_accuracy_check)
         _show_material_accuracy_warning(
             material_accuracy_check, chart_update_completed=False)
-        forms.alert(
+        tool_dialogs.alert(
             'No positive numeric values were found for {} on the Export worksheet. '
             'Review the pyRevit output for skipped rows.'.format(', '.join(missing_charts)),
             title=COMMAND_TITLE,
@@ -1107,7 +1118,7 @@ def main():
 
     oversized_charts = _chart_slice_limit_exceeded(chart_results)
     if oversized_charts:
-        forms.alert(
+        tool_dialogs.alert(
             '{} has more than {} material rows. Reduce or group the Export '
             'worksheet rows before rendering a readable chart.'.format(
                 ', '.join(oversized_charts), MAX_CHART_SLICE_COUNT),
@@ -1162,7 +1173,7 @@ if __name__ == '__main__':
         output.print_md('```')
         output.print_md(traceback.format_exc())
         output.print_md('```')
-        forms.alert(
+        tool_dialogs.alert(
             'Carbon GWP Pull stopped with an error. Review the pyRevit output window for details.',
             title=COMMAND_TITLE,
             warn_icon=True)

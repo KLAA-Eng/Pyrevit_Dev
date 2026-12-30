@@ -3,10 +3,10 @@
 | Field | Value |
 | --- | --- |
 | Tool ID | `devsandbox.steel-psf` |
-| Tool version | `v0.5` |
+| Tool version | `v0.6` |
 | Status | Released prototype; live acceptance remains pending |
 | Status/origin | Prototype; KL&A custom tool. |
-| Main delivery | 0.0.10 |
+| Main delivery | 0.0.13 |
 | Path aliases | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton`; `KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototypes.pulldown/Steel PSF.pushbutton` |
 | Version inputs | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/bundle.yaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/script.py`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Steel PSF.pushbutton/SteelPsfDialog.xaml`; `lib/steel_weight/`; `lib/excel_com.py` |
 
@@ -20,6 +20,8 @@
 | v0.3 | 0.0.4.beta | 08.17.2026 | Deliver branded export controls and complete raw/summary CSV and Excel history export. | 1f3dd23 |
 | v0.4 | 0.0.6beta | 09.15.2026 | Deliver the updated story-selection window and shared KL&A design resources. | 300f8d4 |
 | v0.5 | 0.0.10 | 10.05.2026 | Delivered companion-workbook creation using the shared Excel COM facade across Revit hosts. | 74eccba; verified v0.0.10-beta snapshot |
+
+| v0.6 | 0.0.13 | 10.22.2026 | Shared Office 16 Excel loading and macro-security compatibility; workflow live acceptance pending. | `2026d02`; delivery ledger records main result. |
 
 Versions reconstruct meaningful main-release deliveries. Intermediate dev work
 is grouped into its delivered snapshot; meaningful changes absent from current
@@ -62,7 +64,7 @@ read-only behavior before quantity results are relied upon.
 
 ## GUI and interaction
 
-Static UI/API references: forms.alert,forms.pick_folder,output.print_md,output.print_table,script.get_output,wpf.LoadComponent,
+Static UI/API references: tool_dialogs.alert,forms.pick_folder,output.print_md,output.print_table,script.get_output,wpf.LoadComponent,
 
 Use the command from its pyRevit button. Select stories in the branded dialog
 with the search box, `Select All`, and `Select None`. Click `Review Selected
@@ -71,6 +73,17 @@ raw CSV set in a selected folder after the report runs, or `Append CSV` to
 append to the Steel PSF raw CSV set in a selected folder after the report runs.
 Folder selection is prompted only after the report has been generated and only
 for initialize/append modes.
+
+The story-selection body uses `klcWindowShell` through
+`GUI.window_chrome.load_window`, passing the command title and `__version__`.
+Shared resources own chrome, search artwork, list/checkbox states, spacing and
+button dimensions. The 432 x 576 window retains the search/list, Select All /
+Select None secondary pair, Initialize CSV / Append CSV supporting pair, and main review
+action in that order. The list takes the remaining body height and long names
+wrap. Supporting actions are 104 x 28 and the main review action is 216 x 32,
+with 8-unit gaps between action rows. The picker centers over its Revit owner.
+Select All and Select None act on visible stories. All three report actions
+include every checked story, including stories hidden by the current filter.
 
 ## Current execution logic
 
@@ -124,3 +137,9 @@ environment before promotion or behavior changes.
 - Revisit a custom KLCode green-themed report window as a future UI item after
   the default pyRevit output workflow is validated and the desired table layout
   is specified.
+
+## Standard-dialog adoption — development (2026-11-08)
+
+OK notices use the shared Message dialog through `GUI.tool_dialogs.alert`. Existing message text, warning selection, acknowledgement, cancellation and early-stop behavior remain. Native file/folder pickers, progress, model operations and transaction boundaries are unchanged.
+
+This presentation change belongs to the next planned tool-version delivery; current released version metadata is retained until delivery. Local adapter tests do not establish live Revit ownership, focus, DPI, or model-effect acceptance.

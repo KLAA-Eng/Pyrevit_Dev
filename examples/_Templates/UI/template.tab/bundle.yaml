@@ -1,0 +1,10 @@
+# title sets the ribbon caption. The folder stem is the default caption.
+# Example title: Project Review
+title: Name
+
+# layout orders immediate .panel children by their exact folder stems.
+# The following example assumes Overview.panel and Reports.panel exist.
+# layout:
+#   - Overview
+#   - Reports
+layout: []

@@ -1,0 +1,27 @@
+# Keep the ribbon or Search title in sync with script.py.
+title: "Find Review Tools"
+
+# Tooltip describes the command and its current tool version.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Find the project summary, model checks, and project reports from pyRevit Search.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open pyRevit Search.
+  2. Run Find Review Tools.
+  3. Read the guide to the example panel in pyRevit output.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a Search-only guide to the model review commands.
+
+# Author appears in the command tooltip.
+author: Example Tools
+
+# The guide can run without a Revit document.
+context: zero-doc

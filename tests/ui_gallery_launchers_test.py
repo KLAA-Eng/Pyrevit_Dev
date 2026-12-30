@@ -12,6 +12,7 @@ if PROJECT_ROOT not in sys.path:
 
 from lib.ui_gallery.launchers import gallery_launchers, launcher_by_id
 from lib.ui_gallery.catalog import catalog_xaml_sources
+from lib.ui_gallery.registry import gallery_entries
 
 
 def canonical_path(path):
@@ -29,17 +30,19 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertEqual(len(launcher_ids), len(set(launcher_ids)))
         self.assertIn('pyrevit-select-list', launcher_ids)
         self.assertIn('pyrevit-command-switch', launcher_ids)
-        self.assertIn('kla-select-from-dict', launcher_ids)
-        self.assertIn('kla-main-template', launcher_ids)
+        self.assertNotIn('kla-select-from-dict', launcher_ids)
+        self.assertNotIn('template-selection', launcher_ids)
+        self.assertNotIn('template-message', launcher_ids)
         self.assertIn('kla-compiled-alert', launcher_ids)
-        self.assertIn('kla-custom-alert', launcher_ids)
+        self.assertNotIn('kla-custom-alert', launcher_ids)
         self.assertIn('kla-family-studio', launcher_ids)
-        self.assertIn('kla-find-replace', launcher_ids)
+        self.assertTrue(all('template-' + name in launcher_ids for name in ('options', 'review')))
+        self.assertNotIn('template-form', launcher_ids)
         self.assertIn('kla-steel-psf', launcher_ids)
         self.assertIn('kla-find-replace-views', launcher_ids)
         self.assertIn('kla-find-replace-sheets', launcher_ids)
-        self.assertIn('kla-legacy-rename-views', launcher_ids)
-        self.assertIn('kla-legacy-rename-sheets', launcher_ids)
+        self.assertNotIn('kla-legacy-rename-views', launcher_ids)
+        self.assertNotIn('kla-legacy-rename-sheets', launcher_ids)
         self.assertNotIn('kla-find-replace-views-proto', launcher_ids)
         self.assertNotIn('kla-find-replace-sheets-proto', launcher_ids)
         self.assertIn('kla-duplicate-sheets', launcher_ids)
@@ -64,10 +67,10 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertTrue(all('sample_data_label' in launcher for launcher in launchers))
         self.assertTrue(all(launcher['called_by'] for launcher in launchers))
         by_id = dict((launcher['id'], launcher) for launcher in launchers)
-        self.assertIn('/03 Core Tools.panel/Rename.pulldown/',
-                      by_id['kla-find-replace-views']['relative_path'])
-        self.assertIn('/03 Core Tools.panel/Rename.pulldown/',
-                      by_id['kla-find-replace-sheets']['relative_path'])
+        self.assertEqual('lib/GUI/dialogs/RenameDialog.xaml',
+                         by_id['kla-find-replace-views']['relative_path'])
+        self.assertEqual('lib/GUI/dialogs/RenameDialog.xaml',
+                         by_id['kla-find-replace-sheets']['relative_path'])
 
     def test_seeded_claim_only_applies_to_seeded_previews(self):
         launchers = gallery_launchers()
@@ -84,9 +87,29 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         self.assertFalse(by_id['kla-family-studio']['can_launch'])
         self.assertEqual('Compiled Revit host required',
                          by_id['kla-family-studio']['sample_data_label'])
+        for launcher_id in ('kla-keynotes-edit-record', 'kla-keynotes-manager',
+                            'kla-keynotes-paste-preview'):
+            row = by_id[launcher_id]
+            self.assertFalse(row['uses_seed_data'])
+            self.assertFalse(row['can_launch'])
+            self.assertEqual('Host/model data required', row['sample_data_label'])
+
+    def test_keynotes_windows_are_cataloged_without_preview_states(self):
+        by_id = dict((row['id'], row) for row in gallery_entries(PROJECT_ROOT, {}))
+        for launcher_id in ('kla-keynotes-edit-record', 'kla-keynotes-manager',
+                            'kla-keynotes-paste-preview'):
+            row = by_id[launcher_id]
+            self.assertTrue(row['source_path'])
+            self.assertFalse(row['can_launch'])
+            self.assertEqual([], row['states'])
+            self.assertEqual('Host/model data required', row['preview_status'])
+            self.assertTrue(row['unavailable_reason'])
+
+    def test_sheet_review_has_no_registered_launcher(self):
+        self.assertIsNone(launcher_by_id('kla-sheet-review-preview'))
 
     def test_all_repository_window_xaml_files_are_accounted_for(self):
-        launchers = gallery_launchers()
+        launchers = gallery_entries(PROJECT_ROOT, {})
         launcher_paths = set(
             canonical_path(launcher['relative_path'])
             for launcher in launchers
@@ -95,9 +118,7 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         window_paths = set(
             canonical_path(entry['relative_path'])
             for entry in catalog_xaml_sources(PROJECT_ROOT)
-            if (entry['root_kind'] == 'Window' and
-                entry['relative_path'].startswith(
-                    ('KL&A Tools_dev.tab/', 'KL&A Tools.tab/', 'lib/', 'src/')))
+            if entry['root_kind'] == 'Window'
         )
 
         self.assertEqual(sorted(window_paths), sorted(launcher_paths))
@@ -111,7 +132,7 @@ class UiGalleryLaunchersTests(unittest.TestCase):
         )
         launcher_paths = set(
             canonical_path(launcher['relative_path'])
-            for launcher in gallery_launchers()
+            for launcher in gallery_entries(PROJECT_ROOT, {})
             if launcher['relative_path']
         )
 

@@ -1,0 +1,235 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:system="clr-namespace:System;assembly=System">
+
+    <!--
+        Every shared design value: palette, typography, shape, rhythm, sizes, insets, columns and the window chrome data.
+        Styles live in KLCodeFoundation.xaml and KLCodeComponents.xaml. Within each group the values run small to large.
+        Use klc for new keys. Existing compiled dependencies retain their names.
+    -->
+
+    <!--  ======================================================================  -->
+    <!--  Palette: Shared colour roles.  -->
+    <!--  ======================================================================  -->
+    <!--  Brand roles: Each value is a KL&A brand colour.  -->
+    <!--  KLCharcoal: window, chrome, fields, lists  -->
+    <SolidColorBrush x:Key="klcBackgroundColor" Color="#1A252B" />
+    <!--  KLWhite: body text, labels, icons  -->
+    <SolidColorBrush x:Key="klcTextColor" Color="#E5E4E2" />
+    <!--  KLGreen: input and dropdown borders, wordmark slash, scrollbar thumb  -->
+    <SolidColorBrush x:Key="klcColorGreen" Color="#33714F" />
+    <!--  KLGreen-dark: sections, lists, grid lines  -->
+    <SolidColorBrush x:Key="KlaBorderStrongBrush" Color="#286048" />
+    <!--  KLGreen-dark: action and checked fills  -->
+    <SolidColorBrush x:Key="KlaAccentBrush" Color="#286048" />
+    <!--  KLGreen-secondary: hover fills  -->
+    <SolidColorBrush x:Key="KlaAccentHoverBrush" Color="#407058" />
+
+    <!--  Text roles  -->
+    <!--  labels on accent fills  -->
+    <SolidColorBrush x:Key="KlaTextOnAccentBrush" Color="White" />
+    <!--  muted text: captions, secondary information, the Details header and readout  -->
+    <SolidColorBrush x:Key="klcTextColorMuted" Color="#B5C2BD" />
+    <!--  placeholder text (the input template's Tag watermark); the same gray as the footer version by owner decision, test-enforced  -->
+    <SolidColorBrush x:Key="klcTextColorWaterMark" Color="#808080" />
+
+    <!--  Control states  -->
+    <SolidColorBrush x:Key="KlaFocusBrush" Color="#E5E4E2" />
+    <SolidColorBrush x:Key="KlaPressedBrush" Color="#204D3A" />
+    <SolidColorBrush x:Key="KlaDisabledFillBrush" Color="#303C40" />
+    <SolidColorBrush x:Key="klcTextColorDisabled" Color="#808080" />
+
+    <!--  Component surfaces: Secondary buttons, headers, hover surfaces and borders  -->
+    <SolidColorBrush x:Key="KlaComponentSurfaceBrush" Color="#22303A" />
+    <SolidColorBrush x:Key="KlaComponentBorderBrush" Color="#52675D" />
+
+    <!--  Severity: Message headings, borders and status chips  -->
+    <SolidColorBrush x:Key="klcInfo" Color="#A3C3E8" />
+    <SolidColorBrush x:Key="klcSuccessColor" Color="#91C8A6" />
+    <SolidColorBrush x:Key="klcWarningColor" Color="#E8C66A" />
+    <SolidColorBrush x:Key="klcErrorColor" Color="#E89E96" />
+
+    <!--  Footer colours  -->
+    <SolidColorBrush x:Key="klcFooterLinkColor" Color="#407058" />
+    <SolidColorBrush x:Key="klcFooterVersionColor" Color="#808080" />
+
+    <!--  ======================================================================  -->
+    <!--  Typography: Shared font family and sizes.  -->
+    <!--  ======================================================================  -->
+    <!--  Font family and sizes.  -->
+    <FontFamily x:Key="klcFont">Segoe UI</FontFamily>
+    <sys:Double x:Key="klcFontSizeBody">12</sys:Double>
+    <sys:Double x:Key="klcFontSizeButton">14</sys:Double>
+    <sys:Double x:Key="klcFontSizeTextBox">14</sys:Double>
+    <sys:Double x:Key="klcFontSizeDetails">14</sys:Double>
+    <sys:Double x:Key="klcFontSizeShellVersion">14</sys:Double>
+    <sys:Double x:Key="klcFontSizeButtonLarge">16</sys:Double>
+    <sys:Double x:Key="klcFontSizeShellTitle">16</sys:Double>
+    <sys:Double x:Key="klcFontSizeHeading">16</sys:Double>
+    <sys:Double x:Key="klcFontSizeMessage">22</sys:Double>
+    <sys:Double x:Key="klcFontSizeTextPrompt">24</sys:Double>
+
+    <!--  ======================================================================  -->
+    <!--  Shape: Border thickness and corner radii.  -->
+    <!--  ======================================================================  -->
+    <!--  Hairline and radii.  -->
+    <Thickness x:Key="klcBorderHairline">1</Thickness>
+    <CornerRadius x:Key="klcSliderTrackRadius">2</CornerRadius>
+    <CornerRadius x:Key="klcProgressBarFillRadius">3</CornerRadius>
+
+    <CornerRadius x:Key="klcRadCheck">4</CornerRadius>
+    <CornerRadius x:Key="klcScrollThumbRadius">4</CornerRadius>
+    <CornerRadius x:Key="klcRadTextBox">8</CornerRadius>
+    <CornerRadius x:Key="klcSwitchTrackRadius">6</CornerRadius>
+    <CornerRadius x:Key="klcRadButton">8</CornerRadius>
+    <CornerRadius x:Key="KlaScrollBarRadius">10</CornerRadius>
+    <CornerRadius x:Key="klcCommandPillRadius">12</CornerRadius>
+    <CornerRadius x:Key="klcRadFloating">16</CornerRadius>
+
+    <!--  ======================================================================  -->
+    <!--  Rhythm: Spacing, rows, margins and gaps.  -->
+    <!--  ======================================================================  -->
+    <!--  Body spacing and row heights. GridLength is required for row and column definitions.  -->
+    <GridLength x:Key="klcBodySpaceSmall">4</GridLength>
+    <GridLength x:Key="klcBodySpaceNormal">8</GridLength>
+    <GridLength x:Key="klcBodySpaceLarge">12</GridLength>
+    <GridLength x:Key="klcChromeHeight">24</GridLength>
+    <GridLength x:Key="klcBodyRowNormal">24</GridLength>
+
+    <!--  Window margins  -->
+    <Thickness x:Key="klcBodyMargin">16,16,16,8</Thickness>
+    <Thickness x:Key="klcHeadFootMargin">4,0,4,0</Thickness>
+    <Thickness x:Key="klcChromeCenterMargin">110,0,110,0</Thickness>
+    <!--  Note to self: Consider merging with klcBodyMargin, would reduce footer to 20, and make the klcBodyMargin 16  -->
+    <Thickness x:Key="klcMarginFloatingWindow">16</Thickness>
+
+    <!--  Keep the slider rail aligned with the center of the thumb at each limit.  -->
+    <Thickness x:Key="klcSliderFocusInset">4,0</Thickness>
+    <Thickness x:Key="klcSliderTrackInset">8,0</Thickness>
+
+    <!--  Gaps between parts: Margins for collapsible or code-stacked parts  -->
+    <Thickness x:Key="klcStackGapVertSmall">0,4,0,0</Thickness>
+    <Thickness x:Key="klcStackGapVert">0,8,0,0</Thickness>
+    <Thickness x:Key="klcIconTextGap">0,0,4,0</Thickness>
+    <Thickness x:Key="klcStackGapHoriz">8,0,0,0</Thickness>
+    <Thickness x:Key="klcActionTopGap">0,8,0,0</Thickness>
+    <Thickness x:Key="klcStackGapBelow">0,0,0,8</Thickness>
+    <Thickness x:Key="klcCommandPillGap">0,0,8,8</Thickness>
+    <!--  Cancel the trailing item gap at the wrapping panel boundary.  -->
+    <Thickness x:Key="klcCommandPillPanelInset">0,0,-8,-8</Thickness>
+    <!--  Deliberate 2-unit optical lift for large single-line text beside an input.  -->
+    <Thickness x:Key="klcOpticalTextInset">0,0,0,2</Thickness>
+    <!--  Optical lift for the caption beside a switch track.  -->
+    <Thickness x:Key="klcSwitchCaptionInset">0,0,0,3</Thickness>
+    <Thickness x:Key="KlaScrollThumbMargin">2</Thickness>
+    <Thickness x:Key="KlaScrollBarMargin">3</Thickness>
+
+    <!--  ======================================================================  -->
+    <!--  Control sizes: Dimensions and geometry.  -->
+    <!--  ======================================================================  -->
+    <!--  Heights, widths and limits.  -->
+    <sys:Double x:Key="klcFieldHeightNormal">24</sys:Double>
+    <sys:Double x:Key="klcButtonHeight">28</sys:Double>
+    <sys:Double x:Key="KlaControlHeight">32</sys:Double>
+    <sys:Double x:Key="klcDoubleButtonHeight">36</sys:Double>
+    <sys:Double x:Key="klcTextBoxPromptHeight">36</sys:Double>
+    <sys:Double x:Key="klcCommandLinkMinHeight">40</sys:Double>
+    <sys:Double x:Key="klcReadoutMinHeight">64</sys:Double>
+    <sys:Double x:Key="klcOptionMaxHeight">80</sys:Double>
+    <sys:Double x:Key="klcDetailsHeight">128</sys:Double>
+    <sys:Double x:Key="KlaDropDownMaxHeight">240</sys:Double>
+    <sys:Double x:Key="klcButtonWidth">104</sys:Double>
+    <sys:Double x:Key="klcDoubleButtonWidth">216</sys:Double>
+
+    <!--  Slider and progress geometry.  -->
+    <sys:Double x:Key="klcSliderThumbStroke">1</sys:Double>
+    <sys:Double x:Key="klcSliderTrackHeight">4</sys:Double>
+    <sys:Double x:Key="klcProgressBarHeight">8</sys:Double>
+    <sys:Double x:Key="klcSliderThumbSize">16</sys:Double>
+    <sys:Double x:Key="klcProgressBarGlowWidth">48</sys:Double>
+
+    <!--  Switch track and thumb  -->
+    <sys:Double x:Key="klcSwitchThumbSize">12</sys:Double>
+    <sys:Double x:Key="klcSwitchTrackHeight">12</sys:Double>
+    <sys:Double x:Key="klcSwitchTrackWidth">24</sys:Double>
+
+    <!--  Icon and check geometry: KlaIconCanvas is the 24-unit artwork grid  -->
+    <sys:Double x:Key="klcIconSize">16</sys:Double>
+    <sys:Double x:Key="KlaIconCanvas">24</sys:Double>
+    <sys:Double x:Key="klcIconStroke">2</sys:Double>
+    <sys:Double x:Key="klcCheckBoxSize">16</sys:Double>
+    <sys:Double x:Key="klcCheckStroke">2</sys:Double>
+
+    <!--  ======================================================================  -->
+    <!--  Insets and padding: Spacing inside controls.  -->
+    <!--  ======================================================================  -->
+    <!--
+        Native TextBoxView adds two units and the border one: five yields
+        the same eight-unit rendered text inset as ComboBox selection text.
+    -->
+    <Thickness x:Key="klcPadTextBoxInput">8,0,0,4</Thickness>
+    <Thickness x:Key="klcNumberBoxPadding">8,0,8,4</Thickness>
+    <!--  The native TextBoxView's two units, so the input watermark starts where typed text does.  -->
+    <Thickness x:Key="klcWatermarkInset">4,0,0,4</Thickness>
+    <Thickness x:Key="KlaListPadding">1</Thickness>
+    <Thickness x:Key="KlaItemPadding">4,1</Thickness>
+    <Thickness x:Key="KlaCompactInset">8,4</Thickness>
+    <Thickness x:Key="klcReadoutPadding">12</Thickness>
+    <!--  Ten plus the TextBoxView's two-unit inset and the hairline aligns readout text with the body at 13.  -->
+    <Thickness x:Key="klcDetailsReadoutPadding">10,8</Thickness>
+    <Thickness x:Key="klcPadFloating">12</Thickness>
+    <Thickness x:Key="klcSectionPadding">12</Thickness>
+    <Thickness x:Key="KlaComboTextInset">8,0,28,0</Thickness>
+    <Thickness x:Key="KlaComboArrowInset">0,0,8,0</Thickness>
+    <Thickness x:Key="klcCommandLinkPadding">8</Thickness>
+    <Thickness x:Key="klcCommandArrowInset">0,4,8,0</Thickness>
+    <Thickness x:Key="klcCommandPillInset">8,0,8,0</Thickness>
+
+    <!--  ======================================================================  -->
+    <!--  Column widths: Shared layout columns.  -->
+    <!--  ======================================================================  -->
+    <GridLength x:Key="klcCommandLinkIconColumn">24</GridLength>
+    <GridLength x:Key="klcSwitchToggleColumn">28</GridLength>
+    <GridLength x:Key="klcRenameLabelColumn">48</GridLength>
+    <GridLength x:Key="klcActionColumn">104</GridLength>
+    <GridLength x:Key="klcRenameInputColumn">200</GridLength>
+
+    <!--  ======================================================================  -->
+    <!--  Window chrome: Header, footer and default label.  -->
+    <!--  ======================================================================  -->
+    <!--
+        Window chrome: logo and close geometry, the two footer destinations and the default (en_us) label. The shell reads
+        the label with DynamicResource, so a dictionary merged after this one (the compiled Strings dictionary or a Python
+        window's locale dictionary) overrides it.
+    -->
+    <sys:Double x:Key="klcLogoWidth">98</sys:Double>
+    <sys:Double x:Key="klcLogoHeight">14</sys:Double>
+    <sys:Double x:Key="klcCloseWidth">48</sys:Double>
+    <sys:Double x:Key="klcCloseHeight">16</sys:Double>
+    <sys:Double x:Key="klcCloseFontSize">12</sys:Double>
+    <sys:String x:Key="CloseLabel">Close</sys:String>
+    <system:Uri x:Key="klcPrototypeUri">https://forms.cloud.microsoft/r/HjuggSZqyU</system:Uri>
+    <system:Uri x:Key="klcOutreachUri">https://forms.microsoft.com/Pages/ResponsePage.aspx?id=Bfmd9K3MFkqVWdMqprbPvvfxx29Ur-NGhLTDKxuFAqVUMU1OMUpRWDRKUDBMNEFEMlQ2SEJJNFdCUi4u</system:Uri>
+
+    <!--  ======================================================================  -->
+    <!--  Tool and template dimensions, including compiled compatibility keys  -->
+    <!--  ======================================================================  -->
+    <!--  Family Studio's preview surface  -->
+    <SolidColorBrush x:Key="xPreviewSurfaceBrush" Color="#10171B" />
+    <CornerRadius x:Key="xRadiusChip">4</CornerRadius>
+    <CornerRadius x:Key="xRadiusRadio">8</CornerRadius>
+    <GridLength x:Key="klcCompactRow">28</GridLength>
+    <!--  Data grid header padding  -->
+    <Thickness x:Key="klcHeaderCellInset">8,6</Thickness>
+    <sys:Double x:Key="klcSplitterSize">4</sys:Double>
+    <sys:Double x:Key="xRadioDotSize">6</sys:Double>
+
+    <!--  ======================================================================  -->
+    <!--  Icon action widths for dormant Clipboard previews  -->
+    <!--  ======================================================================  -->
+    <sys:Double x:Key="klcIconButtonWidth">28</sys:Double>
+    <sys:Double x:Key="klcIconTextButtonWidth">128</sys:Double>
+
+</ResourceDictionary>

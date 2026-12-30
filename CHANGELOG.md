@@ -11,8 +11,63 @@ release boundaries.
 
 ## Unreleased
 
-Development is underway for `0.0.13-dev`. The latest published release is
-`0.0.12-beta`.
+Development is underway for `0.0.15-dev`. The latest published release is
+`0.0.14-beta`.
+
+## 0.0.14 - 2026-12-04
+
+- **Channel:** Beta
+- **Tag:** `v0.0.14-beta`
+- **Tested Revit range:** No new exact-version live Revit claim. The owner
+  reported a passing Manage Keynotes test without recording the host and
+  scenarios. The pyRevit deployment baseline is `6.5.3.26176`.
+- **Production installation:** On December 4, the release owner confirmed that
+  About KL&A Tools showed `0.0.14-beta`, a release date of December 4, 2026,
+  and metadata source commit `bf678dd` from the production extension path.
+
+### Added
+
+- Manage Keynotes v1.0 in Core Tools can browse, search, edit, import, export,
+  and reload project keynotes and place keynote tags. It ships English window
+  resources and fallback styling for the pyRevit deployment baseline.
+
+### Changed
+
+- UI Gallery v0.5 lists the three Manage Keynotes windows as
+  host-dependent entries. Open them through Manage Keynotes in the active project.
+- The README expands contributor and command guidance, and the design-system
+  review records existing dialog and styling findings.
+
+### Known limits
+
+- Representative live tests with local and shared network keynote files,
+  including conversion, backups, tag placement, and two-session locking,
+  remain pending. Autodesk Construction Cloud is outside first-release acceptance.
+- Converting two files with the same basename can replace the earlier
+  conversion backup.
+- The documented prior beta limits remain open.
+
+**Rollback tag:** `v0.0.13-beta`
+
+## 0.0.13 - 2026-10-22
+
+- **Channel:** Beta
+- **Tag:** `v0.0.13-beta`
+- **Tested Revit range:** Existing SPEC evidence records disposable Excel COM smoke passes on affected Revit 2025 and 2026 hosts on October 22. No new live Revit claim from release preparation.
+
+### Changed
+
+- Carbon GWP Pull v1.1 refreshes and saves the post-processing workbook, refuses read-only opens, and stops on refresh/save failures.
+- Shared Excel compatibility reuses loaded interop or validates an Office 16 DLL before legacy fallback and preserves macro-security typing. Also delivered in Concrete Mix Header v0.2 and Steel PSF v0.6.
+- Excel COM Smoke Test v0.2 adds script/helper identity and assembly/startup diagnostics.
+- Documentation separates active plans, durable knowledge, and dated review evidence.
+
+### Known limits
+
+- Carbon workbook refresh, persisted values, chart placement, transactions, undo, and reopening require representative live acceptance. Concrete Mix Header and Steel PSF business workflows remain unaccepted.
+- Existing beta live-validation limits remain open. About/loaded-path verification pending.
+
+**Rollback tag:** `v0.0.12-beta`
 
 ## 0.0.12 - 2026-10-13
 

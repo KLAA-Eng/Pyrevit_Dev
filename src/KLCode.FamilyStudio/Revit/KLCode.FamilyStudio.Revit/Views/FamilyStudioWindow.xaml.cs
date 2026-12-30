@@ -44,18 +44,12 @@ public sealed partial class FamilyStudioWindow : Window
         ThemeBootstrapper.Apply(Resources, CultureInfo.CurrentUICulture.Name);
         FamilyStudioText.ApplyToolStrings(Resources);
         InitializeComponent();
+        WindowChrome.Attach(this, window_shell, Title, FamilyStudioText.Get("ToolVersion"));
         LoadFilterOptions();
         Search();
         UpdateViewMode();
     }
 
-    private void OnHeaderMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-    {
-        if (e.LeftButton == MouseButtonState.Pressed)
-        {
-            DragMove();
-        }
-    }
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();
     private void OnSearchClick(object sender, RoutedEventArgs e) => Search();
@@ -304,12 +298,13 @@ public sealed partial class FamilyStudioWindow : Window
         }
 
         _selectedDetail = detail;
+        DetailChips.Visibility = Visibility.Visible;
         FamilyNameText.Text = detail.Summary.FamilyName;
         string unavailable = FamilyStudioText.Get("UnavailableValue");
         StatusText.Text = detail.Summary.Status ?? unavailable;
         bool approved = string.Equals(detail.Summary.Status, "Approved", StringComparison.OrdinalIgnoreCase);
         StatusChip.Style = (Style)FindResource(approved ? "KlaInfoChipStyle" : "KlaWarningChipStyle");
-        StatusText.Foreground = (Brush)FindResource(approved ? "KlaInfoBrush" : "KlaWarningBrush");
+        StatusText.Foreground = (Brush)FindResource(approved ? "klcInfo" : "klcWarningColor");
         CategoryText.Text = detail.Summary.Category ?? unavailable;
         DisciplineText.Text = detail.Summary.Discipline ?? unavailable;
         Types.ItemsSource = detail.Types;
@@ -331,6 +326,7 @@ public sealed partial class FamilyStudioWindow : Window
     private void ClearDetail(string message)
     {
         _selectedDetail = null;
+        DetailChips.Visibility = Visibility.Collapsed;
         FamilyNameText.Text = message;
         StatusText.Text = string.Empty;
         CategoryText.Text = string.Empty;

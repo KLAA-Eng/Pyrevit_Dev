@@ -1,0 +1,61 @@
+Technical Handoff: Integrating OCCT3D / Cascade Family into a .NET Avalonia Application
+
+
+1. Context & Goal
+
+We are evaluating the OCCT3D Cascade Family and the underlying Open CASCADE Technology (OCCT) geometry engine for integration into a cross-platform .NET Avalonia desktop application. This document summarizes the product landscape, licensing constraints, and recommended technical architecture for implementation.
+
+2. OCCT3D Product & Licensing Findings
+
+
+The Cascade Family (Commercial / Proprietary)
+
+OCCT3D offers four commercial products built on a shared geometry core. None of these four products are open-source; they require commercial licensing from OCCT3D:
+1. CascadeGeometry (Core Kernel — Release Pending): Low-level modeling kernel featuring persistent topological naming (keeps face/edge IDs stable across edits). Closed-source.
+2. CascadeGeometryLight (Developer Interface — Interface Preview): Multi-language SDK wrapper (supports 10 languages, including C#) for importing STEP files, scripting parametric geometry, and embedding lightweight viewers. Public API headers exist on GitHub, but the core binaries are proprietary.
+3. CascadeScope (Application — Available Now): Browser-based CAD viewer/inspector. Closed-source (only a compiled WebAssembly demo is public).
+4. CascadeWorkspace (Application — Release Pending): Self-hosted collaborative CAD workspace with AI agents. Closed-source.
+
+The Open-Source Foundation
+
+• Open CASCADE Technology (OCCT): The underlying C++ 3D CAD kernel is open-source under the LGPL 2.1 license (with an exception). Full source code is available at github.com/Open-Cascade-SAS/OCCT.
+
+3. Recommended .NET Avalonia Architecture
+
+Because Avalonia uses Skia for 2D UI rendering and OCCT is a native C++ 3D CAD engine, integration requires a three-layer architecture:
+Show Code
+Download diagram SVG
+
+Critical Interop Rule
+
+• Use P/Invoke (C-API), NOT C++/CLI: C++/CLI only runs on Windows. To preserve Avalonia's cross-platform support (Windows, macOS, Linux), native C++ functions must be exposed via a flat C-API (extern "C") and consumed in C# using [DllImport] or [LibraryImport].
+
+4. Viewport Rendering Strategies in Avalonia
+
+Choose one of the following two patterns for rendering the 3D CAD scene inside Avalonia:
+
+Option A: Native OCCT OpenGL Viewport (Recommended for Full CAD Interaction)
+
+• Mechanism: Subclass NativeControlHost (or OpenGlControlBase) in Avalonia to obtain a native OS window handle (HWND on Windows, NSView on macOS, X11/Wayland handle on Linux). Pass this handle to OCCT's V3d_View and AIS_InteractiveContext.
+• Pros: Out-of-the-box CAD rendering features (B-Rep edge highlighting, face/edge/vertex selection modes, hidden-line removal, view cubes, and manipulators).
+• Cons: "Airspace" issue—Avalonia XAML overlays (dropdowns, floating panels) cannot easily render on top of the native OS child window.
+
+Option B: Headless Geometry + Pure .NET or Web Renderer (Recommended for Modern UI Overlays)
+
+• Mechanism: Use C# bindings (CascadeGeometryLight or OCCT) purely as a headless backend to parse CAD files and tessellate shapes into triangle meshes (vertices, normals, indices). Render those meshes using either:
+	1. An embedded WebView hosting CascadeGeometryLight's lightweight web viewer.
+	2. A pure .NET 3D engine (e.g., HelixToolkit.Avalonia.SharpDX or a custom Silk.NET OpenGL control).
+• Pros: Eliminates airspace issues; allows transparent Avalonia XAML controls to float cleanly over the 3D viewport.
+• Cons: Requires implementing custom raycasting and face/edge selection logic if using a custom .NET renderer.
+
+5. Actionable Next Steps for Implementation
+
+1. Prototype with Open-Source OCCT First: Because CascadeGeometryLight is still in interface preview and requires commercial licensing, validate the Avalonia viewport pipeline using standard open-source OCCT first.
+2. Reference Implementation: Inspect github.com/BIMCoderLiang/OCCT-Avalonia for a working reference architecture demonstrating:
+	• OCCT_CAPI (C++ flat C wrapper)
+	• OCCT_NETWrapper (C# P/Invoke bindings)
+	• OcctViewer (Avalonia UserControl hosting the viewport)
+3. Evaluate Commercial Upgrade Path: Once the Avalonia UI and viewport pipeline are proven, contact OCCT3D if the project requires:
+	• Pre-maintained multi-language C# bindings (CascadeGeometryLight)
+	• Persistent topological naming across parametric edits (CascadeGeometry)
+	• Built-in browser/web viewer components

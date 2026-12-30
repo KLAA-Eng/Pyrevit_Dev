@@ -1,0 +1,24 @@
+# title is the command label. Keep it in sync with script.py.
+title: "Name"
+
+# tooltip describes the command and its current tool version.
+tooltip: |
+  Version: v0.0
+  Date: 12.21.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Opens a dialog that saves the sample preference after Yes or No.
+  _____________________________________________________________________
+  How-to:
+
+  1. Click the small configuration arrow on the panel.
+  2. Choose Yes or No to update the sample preference.
+  3. Choose Cancel to preserve the existing value.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.21.2026] v0.0 - Added the training bundle.
+
+# author credits the command maintainer.
+author: KL&A

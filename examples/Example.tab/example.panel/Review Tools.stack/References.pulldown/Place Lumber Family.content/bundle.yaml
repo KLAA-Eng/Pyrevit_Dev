@@ -1,0 +1,27 @@
+# Title shown on the Revit ribbon.
+title: "Place Lumber Family"
+
+# Author attribution for the ribbon tooltip.
+author: Example Tools
+
+# Tooltip version and date match the current SPEC history entry.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Start placement of the bundled lumber framing family.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open a compatible Revit project in a view suitable for structural framing.
+  2. Open References and choose Place Lumber Family.
+  3. Place the family and press Esc to end placement.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added placement for the bundled lumber framing family.
+
+# Primary family path relative to this bundle.
+content: "Dimension_Lumber_Framing.rfa"

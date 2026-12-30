@@ -2,9 +2,10 @@
 from __future__ import print_function
 
 __title__ = "Steel PSF"
-__version__ = "v0.5"
+__version__ = "v0.6"
 
 import datetime
+from GUI import tool_dialogs
 import os
 import sys
 import traceback
@@ -12,24 +13,10 @@ import traceback
 from Autodesk.Revit import Exceptions as RevitExceptions
 from pyrevit import DB, forms, revit, script
 from System.Collections.Generic import List
-from System import Uri, UriKind
-from System.Windows.Media.Imaging import BitmapImage, BitmapCacheOption, BitmapCreateOptions
-import wpf
+from System.Windows.Interop import WindowInteropHelper
 
 
 COMMAND_TITLE = 'Steel PSF'
-
-
-def _load_search_icon(image_path):
-    """Load the shared 16 px search icon from its absolute extension path."""
-    bitmap = BitmapImage()
-    bitmap.BeginInit()
-    bitmap.CacheOption = BitmapCacheOption.OnLoad
-    bitmap.CreateOptions = BitmapCreateOptions.IgnoreImageCache
-    bitmap.UriSource = Uri(image_path, UriKind.Absolute)
-    bitmap.EndInit()
-    bitmap.Freeze()
-    return bitmap
 
 
 def _element_name(element, default='Unspecified'):
@@ -129,6 +116,7 @@ if LIB_DIR not in sys.path:
     sys.path.insert(0, LIB_DIR)
 
 from GUI.forms import my_WPF
+from GUI.window_chrome import load_window, revit_window_handle
 from excel_com import (
     add_chart_object, add_workbook, add_worksheet, call_method,
     close_excel_application, create_excel_application, create_pivot_cache,
@@ -170,11 +158,11 @@ class SteelPsfDialog(my_WPF):
         self.items = self._generate_list_items()
         self.selected_items = []
         self.export_mode = RUN_ONLY
-        self.add_wpf_resource()
-        wpf.LoadComponent(self, os.path.join(os.path.dirname(__file__), 'SteelPsfDialog.xaml'))
-        search_icon_path = os.path.join(EXTENSION_ROOT, 'lib', '_icons', 'search_16px_light.png')
-        self.filter_icon.Source = _load_search_icon(search_icon_path)
-        self.main_title.Text = title
+        load_window(self, os.path.join(os.path.dirname(__file__), 'SteelPsfDialog.xaml'),
+                    title, __version__)
+        owner = revit_window_handle()
+        if owner is not None:
+            WindowInteropHelper(self).Owner = owner
         self.main_ListBox.ItemsSource = self.items
         self.ShowDialog()
 
@@ -222,11 +210,7 @@ class SteelPsfDialog(my_WPF):
         self._finish_selection(RUN_APPEND)
 
     def _finish_selection(self, export_mode):
-        selected_items = []
-        for item in self.main_ListBox.ItemsSource:
-            if item.IsChecked:
-                selected_items.append(item.element)
-        self.selected_items = selected_items
+        self.selected_items = [item.element for item in self.items if item.IsChecked]
         self.export_mode = export_mode
         self.textbox_filter.Text = ''
         self.Close()
@@ -308,7 +292,7 @@ def _level_label(level):
 def _select_stories(doc):
     levels = list(DB.FilteredElementCollector(doc).OfClass(DB.Level).WhereElementIsNotElementType())
     if not levels:
-        forms.alert('No project levels were found in the active model.', title=COMMAND_TITLE,
+        tool_dialogs.alert('No project levels were found in the active model.', title=COMMAND_TITLE,
                     warn_icon=True)
         script.exit()
 
@@ -316,7 +300,7 @@ def _select_stories(doc):
     story_dialog = SteelPsfDialog(level_options)
     selected_levels = story_dialog.selected_items
     if not selected_levels:
-        forms.alert('Select at least one story.', title=COMMAND_TITLE, warn_icon=True)
+        tool_dialogs.alert('Select at least one story.', title=COMMAND_TITLE, warn_icon=True)
         script.exit()
     return selected_levels, story_dialog.export_mode
 
@@ -407,12 +391,12 @@ def _export_history_csv_and_workbook(output, result, steel_records, floor_record
     try:
         row_counts = write_history_export_set(folder, rows_by_key, export_mode)
     except HistoryCsvError as error:
-        forms.alert(str(error), title=COMMAND_TITLE, warn_icon=True)
+        tool_dialogs.alert(str(error), title=COMMAND_TITLE, warn_icon=True)
         output.print_md('## CSV export stopped')
         output.print_md(str(error))
         return None
     except (IOError, OSError) as error:
-        forms.alert('Could not write CSV: {}'.format(error), title=COMMAND_TITLE, warn_icon=True)
+        tool_dialogs.alert('Could not write CSV: {}'.format(error), title=COMMAND_TITLE, warn_icon=True)
         output.print_md('## CSV export stopped')
         output.print_md('Could not write CSV: {}'.format(error))
         return None
@@ -661,7 +645,7 @@ def main():
         _export_history_csv_and_workbook(
             output, result, steel_records, area_records, steel_skips + floor_skips, metadata, export_mode)
     if not result['rows']:
-        forms.alert('No eligible steel or floor data was found for the selected stories.',
+        tool_dialogs.alert('No eligible steel or floor data was found for the selected stories.',
                     title=COMMAND_TITLE)
 
 

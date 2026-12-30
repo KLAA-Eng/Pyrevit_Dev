@@ -3,10 +3,10 @@
 | Field | Value |
 | --- | --- |
 | Tool ID | `devsandbox.concrete-mix-header` |
-| Tool version | `v0.1` |
+| Tool version | `v0.2` |
 | Status | Released prototype; live acceptance remains pending |
 | Status/origin | Prototype; KL&A custom tool. |
-| Main delivery | 0.0.10 |
+| Main delivery | 0.0.13 |
 | Path aliases | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Concrete Mix Header.pushbutton`; `KL&A Tools.tab/05 DevSandbox.panel/Prototype.pulldown/Concrete Mix Header.pushbutton` |
 | Version inputs | `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Concrete Mix Header.pushbutton/bundle.yaml`; `KL&A Tools_dev.tab/05 DevSandbox.panel/Prototype.pulldown/Concrete Mix Header.pushbutton/script.py`; `lib/concrete_mix_schedule_header.py`; `lib/excel_com.py` |
 
@@ -16,6 +16,8 @@
 | --- | --- | --- | --- | --- |
 | v0.0 | 0.0.6beta | 09.15.2026 | First main delivery of paired-row Excel import, template reconciliation, and schedule header workflow. | 300f8d4 |
 | v0.1 | 0.0.10 | 10.05.2026 | Delivered the shared Excel COM facade for read-only workbook access across Revit hosts. | 74eccba; verified v0.0.10-beta snapshot |
+
+| v0.2 | 0.0.13 | 10.22.2026 | Shared Office 16 Excel loading and macro-security compatibility; workflow live acceptance pending. | `2026d02`; delivery ledger records main result. |
 
 Versions reconstruct meaningful main-release deliveries. Intermediate dev work
 is grouped into its delivered snapshot; meaningful changes absent from current
@@ -171,3 +173,9 @@ Live validation should verify that removing an element from Excel can delete the
 paired Revit header rows, and that adding the element back to Excel reinserts the
 paired rows in the correct template order. Merge behavior and exact formatting
 after Revit row insertion still need live Revit review.
+
+## Standard-dialog adoption — development (2026-11-08)
+
+OK notices use the shared Message dialog through `GUI.tool_dialogs.alert`. Existing message text, warning selection, acknowledgement, cancellation and early-stop behavior remain. Native file/folder pickers, progress, model operations and transaction boundaries are unchanged. The two confirmations use Action Choice Yes/No buttons: No on missing rows retains those rows and continues; No on the final write confirmation aborts before modifying the schedule.
+
+This presentation change belongs to the next planned tool-version delivery; current released version metadata is retained until delivery. Local adapter tests do not establish live Revit ownership, focus, DPI, or model-effect acceptance.

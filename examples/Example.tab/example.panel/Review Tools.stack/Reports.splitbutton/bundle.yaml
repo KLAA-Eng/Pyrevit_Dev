@@ -1,0 +1,9 @@
+# title sets the group label. The folder stem is the default label.
+title: Reports
+
+# layout orders child commands by their exact stems, without bundle suffixes.
+# The first available child starts as the primary action.
+# The last command chosen from the menu becomes primary.
+layout:
+  - Wall Report
+  - Sheet Report

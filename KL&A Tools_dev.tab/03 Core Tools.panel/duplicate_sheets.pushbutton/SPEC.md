@@ -21,10 +21,25 @@ Validate this command against a representative Revit fixture, its empty or cance
 
 ## GUI and interaction
 
-Static UI/API references: WPFWindow,forms.WPFWindow,forms.alert,
+Static UI/API references: WPFWindow,forms.WPFWindow,tool_dialogs.alert,
 
 Use the command from its pyRevit button. Where it exposes a dialog or selection
 workflow, make the required selection and review the result before confirming.
+
+The shared `lib/GUI/DuplicateSheets.xaml` body loads through
+`GUI.window_chrome.load_window`, using the common header/footer and the caller's
+title and `__version__`. The three naming groups use Rename's 48-unit label
+and 200-unit input columns, with the same borders and 8-unit gaps between groups.
+The window opens 870 units wide and fits its height to the content. Its minimum
+height is 480 units. The body scrolls while the centered Duplicate Selected
+Sheets button remains visible. Enter inside a naming field leaves the form open.
+Click the button or focus it and press Enter or Space to duplicate the sheets.
+Include-element choices use four columns. The checkbox grid, reuse checkboxes,
+and view duplication choices use the shared 8-unit gaps. The scroll viewport
+clips its content above the fixed action row.
+The adapter closes before invoking the existing duplicate callback; the caller
+still owns modal display and all Revit operations. Isolated rendering does not
+replace the live Revit validation described above.
 
 ## Current execution logic
 
@@ -48,7 +63,7 @@ environment before promotion or behavior changes.
 | --- | --- |
 | Tool ID | `core.duplicate-sheets` |
 | Path aliases | `KL&A Tools.tab/03 Core Tools.panel/duplicate_sheets.pushbutton` (0.0.0.beta–0.0.9); current `KL&A Tools_dev.tab/03 Core Tools.panel/duplicate_sheets.pushbutton` |
-| Version inputs | `bundle.yaml`; `script.py`; `lib/GUI/DuplicateSheets.py`; `lib/Snippets/_selection.py` |
+| Version inputs | `bundle.yaml`; `script.py`; `lib/GUI/DuplicateSheets.py`; `lib/GUI/DuplicateSheets.xaml`; `lib/GUI/window_chrome.py`; `lib/GUI/window_metadata.py`; shared `lib/GUI/Resources/KLCodeComponents.xaml`, `KLCodeFoundation.xaml`, `KLCodeTokens.xaml`; `lib/Snippets/_selection.py` |
 | Tool version | `v1.0` |
 | Status/origin | Maintained — KL&A adaptation of EF Tools. |
 
@@ -57,3 +72,9 @@ environment before promotion or behavior changes.
 | Version | Main delivery | Date | Meaningful change | Git evidence |
 | --- | --- | --- | --- | --- |
 | `v1.0` | `0.0.6beta` | 09.15.2026 | KL&A adapted the duplicate-sheets UI base. | `300f8d4` |
+
+## Standard-dialog adoption — development (2026-11-08)
+
+OK notices use the shared Message dialog through `GUI.tool_dialogs.alert`. Existing message text, warning selection, acknowledgement, cancellation and early-stop behavior remain. Native file/folder pickers, progress, model operations and transaction boundaries are unchanged.
+
+This presentation change belongs to the next planned tool-version delivery; current released version metadata is retained until delivery. Local adapter tests do not establish live Revit ownership, focus, DPI, or model-effect acceptance.

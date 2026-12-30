@@ -1,149 +1,81 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="DevSandbox UI Gallery" Height="520" Width="900"
-        MinWidth="900" MinHeight="520"
-        WindowStartupLocation="CenterScreen"
-        WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize"
-        Background="#1A252B">
-    <Window.Resources>
-        <SolidColorBrush x:Key="header_background" Color="#1A252B"/>
-        <SolidColorBrush x:Key="text_white" Color="#E5E4E2"/>
-        <SolidColorBrush x:Key="text_gray" Color="Gray"/>
-        <SolidColorBrush x:Key="button_fg_normal" Color="White"/>
-        <SolidColorBrush x:Key="button_bg_normal" Color="#286048"/>
-        <SolidColorBrush x:Key="button_bg_hover" Color="#407058"/>
-        <SolidColorBrush x:Key="border_green_dark" Color="#286048"/>
-        <SolidColorBrush x:Key="border_green" Color="#33714F"/>
+        Title="DevSandbox UI Gallery" Width="1060" Height="760" MinWidth="900" MinHeight="640"
+        Background="{StaticResource klcBackgroundColor}" Foreground="{StaticResource klcTextColor}"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip" Style="{StaticResource klcWindow}">
+    <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
+        <Grid x:Name="window_body">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="40"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="200"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Text="Review actual window layouts with fictional data; text starting with ** is supplied by the Gallery, everything else comes from the window. Production tool commands are never run. Five compiled previews are deferred; docked panels and overlays are outside this Gallery."
+                       TextWrapping="Wrap" Margin="{StaticResource klcStackGapBelow}" Foreground="{StaticResource klcTextColorMuted}"/>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="{StaticResource klcBodySpaceLarge}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="{StaticResource klcBodySpaceLarge}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+                <Label Content="_Search" Target="{Binding ElementName=FilterBox}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
+                <TextBox x:Name="FilterBox" Grid.Column="1" Style="{StaticResource klcTextBoxFilter}" TextChanged="filter_changed" AutomationProperties.Name="Search windows and calling tools"/>
+                <Label Grid.Column="3" Content="_Origin" Target="{Binding ElementName=OriginFilter}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
+                <ComboBox x:Name="OriginFilter" Grid.Column="4" Style="{StaticResource klcComboBoxFilter}" SelectionChanged="origin_changed" AutomationProperties.Name="Window origin"/>
+                <Label Grid.Column="6" Content="_Preview" Target="{Binding ElementName=PreviewFilter}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
+                <ComboBox x:Name="PreviewFilter" Grid.Column="7" Style="{StaticResource klcComboBoxFilter}" SelectionChanged="preview_changed" AutomationProperties.Name="Preview availability"/>
+            </Grid>
+            <DataGrid x:Name="EntriesGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="selection_changed"
+                      Style="{StaticResource klcDataGrid}" ScrollViewer.HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Standalone window catalog">
 
-        <Style TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource button_bg_normal}"/>
-            <Setter Property="Foreground" Value="{StaticResource button_fg_normal}"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border CornerRadius="8" Background="{TemplateBinding Background}">
-                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="{StaticResource button_bg_hover}"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-        </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="Background" Value="{StaticResource header_background}"/>
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource border_green}"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-        </Style>
-    </Window.Resources>
-    <Grid Background="#1A252B">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="25"/>
-            <RowDefinition/>
-            <RowDefinition Height="25"/>
-        </Grid.RowDefinitions>
-
-        <Grid MouseDown="header_drag"
-              Background="{StaticResource header_background}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="85"/>
-                <ColumnDefinition/>
-                <ColumnDefinition Width="60"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0"
-                       Text="KLCode"
-                       Margin="5,0,0,0"
-                       FontSize="14px"
-                       FontWeight="Heavy"
-                       VerticalAlignment="Center"
-                       Foreground="{StaticResource text_white}"/>
-            <TextBlock x:Name="main_title"
-                       Grid.Column="1"
-                       Text="DevSandbox UI Gallery"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Center"
-                       Foreground="{StaticResource text_white}"/>
-            <Button Grid.Column="2"
-                    Content="Close"
-                    Width="60" Height="20"
-                    FontSize="10"
-                    Click="button_close"
-                    VerticalAlignment="Center"
-                    HorizontalAlignment="Right"/>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Origin" Binding="{Binding Origin}" Width="150"/>
+                    <DataGridTemplateColumn Header="Window" SortMemberPath="Title" Width="2*" MinWidth="200">
+                        <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                            <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" TextWrapping="Wrap"/>
+                        </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="View Category" Binding="{Binding ViewCategory}" Width="135"/>
+                    <DataGridTemplateColumn Header="Variant" SortMemberPath="VariantLabels" Width="*" MinWidth="160">
+                        <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                            <TextBlock Text="{Binding VariantLabels}" ToolTip="{Binding VariantLabels}" TextWrapping="Wrap"/>
+                        </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Preview" SortMemberPath="PreviewStatus" Width="140">
+                        <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                            <TextBlock Text="{Binding PreviewStatus}" TextWrapping="Wrap"/>
+                        </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Callers" Binding="{Binding CallerCount}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="CountText" Grid.Row="3" Foreground="{StaticResource klcTextColorMuted}" Margin="0,8"/>
+            <Border Grid.Row="4" Style="{StaticResource klcBorder}">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock x:Name="DetailTitle" FontSize="{StaticResource klcFontSizeDetails}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="DetailDescription" TextWrapping="Wrap" Margin="0,8"/>
+                            <TextBlock x:Name="SourceText" TextWrapping="Wrap" Foreground="{StaticResource klcTextColorMuted}"/>
+                            <TextBlock x:Name="AvailabilityText" TextWrapping="Wrap" Margin="{StaticResource klcStackGapVert}" Foreground="{StaticResource klcWarningColor}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <TextBlock x:Name="CallerSummary" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <ListBox x:Name="CallersList" Grid.Row="1" Style="{StaticResource klcList}" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Tools that call this window">
+                            <ListBox.ItemTemplate><DataTemplate>
+                                <StackPanel Margin="0,4" ToolTip="{Binding Evidence}">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Path}" Foreground="{StaticResource klcTextColorMuted}" FontSize="11" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate></ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="5" Margin="{StaticResource klcActionTopGap}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="180"/><ColumnDefinition Width="{StaticResource klcBodySpaceNormal}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="140"/><ColumnDefinition Width="{StaticResource klcBodySpaceLarge}"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Label Content="_Variant" Target="{Binding ElementName=VariantSelector}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
+                <ComboBox x:Name="VariantSelector" Grid.Column="1" Style="{StaticResource klcComboBoxFilter}" DisplayMemberPath="Label" SelectionChanged="preview_choice_changed" AutomationProperties.Name="Preview variant"/>
+                <Label Grid.Column="3" Content="Preview _state" Target="{Binding ElementName=StateSelector}" Foreground="{StaticResource klcTextColor}" VerticalAlignment="Center"/>
+                <ComboBox x:Name="StateSelector" Grid.Column="4" Style="{StaticResource klcComboBoxFilter}" SelectionChanged="preview_choice_changed" AutomationProperties.Name="Preview state"/>
+                <Button x:Name="LaunchButton" Grid.Column="6" Content="_Open preview" Click="launch_selected" Style="{StaticResource klcButton}"/>
+                <TextBlock x:Name="LastResult" Grid.Column="7" Margin="12,0,0,0" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{StaticResource klcTextColorMuted}"/>
+            </Grid>
         </Grid>
-
-    <DockPanel Grid.Row="1" Margin="12">
-        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-            <TextBlock Text="Open KL&amp;A dialogs and repo-used pyRevit form patterns. Compiled add-in and host/model-dependent forms are cataloged but disabled. Seeded previews use fictional data; gallery previews never modify the Revit document."
-                       TextWrapping="Wrap" Margin="0,0,0,6" />
-            <TextBox x:Name="FilterBox" Height="25" TextChanged="filter_changed"
-                     ToolTip="Filter by dialog family, title, or description" />
-        </StackPanel>
-        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-            <Button x:Name="LaunchButton" Content="Open Selected Window" Width="155" Margin="0,0,8,0" Click="launch_selected" />
-            <Button Content="Close" Width="80" Click="close_window" />
-        </StackPanel>
-        <DataGrid x:Name="EntriesGrid" AutoGenerateColumns="False" IsReadOnly="True"
-                  SelectionChanged="selection_changed" CanUserAddRows="False"
-                  Background="{StaticResource header_background}"
-                  Foreground="{StaticResource text_white}"
-                  BorderBrush="{StaticResource border_green_dark}"
-                  GridLinesVisibility="Horizontal"
-                  HorizontalGridLinesBrush="{StaticResource border_green_dark}"
-                  RowBackground="{StaticResource header_background}"
-                  AlternatingRowBackground="#FF131313"
-                  HeadersVisibility="Column"
-                  SelectionMode="Single"
-                  CanUserResizeRows="False">
-            <DataGrid.Resources>
-                <Style TargetType="DataGridColumnHeader">
-                    <Setter Property="Background" Value="{StaticResource border_green_dark}"/>
-                    <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-                    <Setter Property="FontWeight" Value="Bold"/>
-                    <Setter Property="Padding" Value="6,4"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource header_background}"/>
-                </Style>
-                <Style TargetType="DataGridRow">
-                    <Setter Property="Background" Value="{StaticResource header_background}"/>
-                    <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-                </Style>
-                <Style TargetType="DataGridCell">
-                    <Setter Property="Background" Value="Transparent"/>
-                    <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource border_green_dark}"/>
-                    <Setter Property="Padding" Value="6,3"/>
-                    <Style.Triggers>
-                        <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{StaticResource button_bg_hover}"/>
-                            <Setter Property="Foreground" Value="{StaticResource button_fg_normal}"/>
-                        </Trigger>
-                    </Style.Triggers>
-                </Style>
-            </DataGrid.Resources>
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Family" Binding="{Binding Category}" Width="120" />
-                <DataGridTextColumn Header="Window" Binding="{Binding Title}" Width="170" />
-                <DataGridTextColumn Header="Relative Path" Binding="{Binding RelativePath}" Width="260" />
-                <DataGridTextColumn Header="Called By" Binding="{Binding CalledBy}" Width="260" />
-                <DataGridTextColumn Header="Data" Binding="{Binding SampleData}" Width="160" />
-                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="240" />
-            </DataGrid.Columns>
-        </DataGrid>
-    </DockPanel>
-
-        <Grid Grid.Row="2" Background="{StaticResource header_background}">
-            <TextBlock Text="UI Gallery"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Center"
-                       Foreground="{StaticResource text_gray}"/>
-        </Grid>
-    </Grid>
+    </ContentControl>
 </Window>

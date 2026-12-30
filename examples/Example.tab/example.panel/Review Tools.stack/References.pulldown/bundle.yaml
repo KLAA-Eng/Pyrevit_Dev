@@ -1,0 +1,7 @@
+# title sets the ribbon label. The folder stem is the default label.
+title: References
+
+# layout orders child commands by their exact stems, without bundle suffixes.
+layout:
+  - Open pyRevit Guide
+  - Place Lumber Family
