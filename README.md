@@ -6,10 +6,8 @@ documentation. Development uses `master-dev` and the **KL&A Tools_dev** ribbon
 tab (`KL&A Tools_dev.tab/`). Releases use `main` and **KL&A Tools**
 (`KL&A Tools.tab/`).
 
-> **Development checkout.** This checkout identifies itself as `v0.0.15-dev`.
-> The latest published release is
-> [`0.0.14-beta`](https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.14-beta),
-> dated December 4, 2026.
+See [release status](#release-status) for the checkout version, current
+development version, and published releases.
 
 ## Ribbon tour
 
@@ -63,9 +61,8 @@ appropriate model before project use.
 | URL Button | Dev-Sandbox > Prototypes | Open the configured Microsoft Forms trial link. | Prototype | No |
 | UI Gallery | Dev-Sandbox > Prototypes | Open safe, seeded previews of supported dialog families. | Prototype | No |
 
-Hidden templates under `KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/`
-are development assets. Start new commands from the
-[command template](<KL&A Tools_dev.tab/05 DevSandbox.panel/_Templates/_Template.pushbutton/SPEC.md>).
+Start new commands from the [pushbutton template](examples/_Templates/Commands/template.pushbutton/README.md).
+The [bundle catalog](examples/_Templates/README.md) lists the UI and command starters.
 
 Each user-facing command has a neighboring `SPEC.md` that documents its
 inputs, outputs, exclusions, and validation boundary. For example:
@@ -174,31 +171,20 @@ for a useful report.
 
 ## Release status
 
-| Version | Channel | Release date | Notes |
-| --- | --- | --- | --- |
-| `0.0.14-beta` | Beta | 2026-12-04 | Adds Manage Keynotes to Core Tools. See the changelog for live acceptance limits. |
-| `0.0.15-dev` | Dev | Unpublished | Current development identity on `master-dev`. |
+- [Version of this checkout](version.json)
+- [Current development version on `master-dev`](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/master-dev/version.json)
+- [Published release history](https://github.com/KLAA-Eng/Pyrevit_Dev/releases)
 
-`version.json` is the single human-edited extension version source. After
-changing it, regenerate `lib/build_info.py` with the provided script; do not
-edit the generated file directly. Release versions, beta-to-stable promotion,
-tags, validation evidence, and in-Revit verification are defined in
-[Release workflow](docs.ai/RELEASING.md). Published release notes live in
-[CHANGELOG.md](CHANGELOG.md).
+See the [release workflow](docs.ai/RELEASING.md) for version changes, build
+metadata, publication, and verification. The [changelog](CHANGELOG.md)
+records release notes and known limits.
 
-## Prototype promotion roadmap
+## DevSandbox prototypes
 
-Dev-Sandbox prototypes are candidates for promotion only when their operational
-contract is stable and they have been validated in the intended Revit context.
-Before moving a prototype into a primary panel:
-
-1. Confirm its `SPEC.md` describes inputs, exclusions, outputs, and model/file
-   effects accurately.
-2. Test a representative Revit fixture, including empty or cancelled input.
-3. Verify transactions, native dialogs, Excel COM behavior, and external file
-   outputs when the command uses them.
-4. Resolve or document compatibility limits and failure reporting.
-5. Keep host-independent logic covered by focused tests where practical.
+Use the [prototype creation runbook](docs.ai/PROTOTYPE_CREATION.md)
+to start a tool in DevSandbox and the
+[prototype promotion runbook](docs.ai/PROTOTYPE_PROMOTION.md) to
+move an evaluated prototype into a regular ribbon panel.
 
 ## Repository layout
 
@@ -210,13 +196,11 @@ src/                 C# source and tests for Family Studio, Startup Importer, an
 checks/              Audit checks
 tests/               Host-independent unit tests
 scripts/             Developer utilities, including build-metadata generation
-commands/            Supporting command code outside the visible ribbon bundles
-setup files/         Existing Windows installation and extension-registration helpers
 docs/                Contributor/design guides, active plans, and durable knowledge
 docs/plans/          Active plans and task ledgers
 docs/knowledge/      Reusable knowledge, decisions, and new handoff snapshots
 version.json         Human-edited version source
-docs.ai/             Agent documentation routing and authoritative release governance
+docs.ai/             Agent routing and runbooks for development and releases
 ```
 
 Command entry points should stay thin: they adapt pyRevit/Revit, WPF, Excel,
@@ -225,27 +209,13 @@ it can be tested without Revit.
 
 ## Contributing
 
-Before changing a command:
-
-1. For ordinary contributions, create a short-lived topic branch from `master-dev`.
-   The release owner may prepare releases and the next development cycle directly
-   on `master-dev`; releases reach `main` only through the owner-merged release PR.
-2. Read its adjacent `SPEC.md` and `bundle.yaml`. For a new command, start with
-   the hidden DevSandbox template and give the command a stable Tool ID.
-3. Preserve the established pyRevit bundle hierarchy and command metadata.
-4. Keep command-path Python compatible with the pyRevit engine unless the
-   command explicitly opts into CPython.
-5. Put reusable, host-independent behavior in `lib/` and cover it with a
-   focused test when practical.
-6. Keep script titles/versions, bundle metadata, and the SPEC synchronized;
-   follow [tool version rules](docs.ai/TOOL_VERSIONING.md).
-7. Check the final diff, record the applicable automated and live-Revit
-   validation, and open a pull request into `master-dev`. The technical owner
-   or backup reviewer reviews and merges it.
-
-For the complete team workflow, see
-[Contributing](docs/CONTRIBUTING.md), [Release workflow](docs.ai/RELEASING.md),
-[team documentation](docs/README.md), and [agent documentation](docs.ai/README.md).
+Read the [contributor guide](docs/CONTRIBUTING.md) and the affected command's
+adjacent `SPEC.md` and `bundle.yaml`. For topic PRs into `master-dev`, use the
+[author runbook](docs.ai/DEV_PR_AUTHOR.md) to submit changes and the
+[approver runbook](docs.ai/DEV_PR_APPROVER.md) to review, merge, and verify them.
+The [release workflow](docs.ai/RELEASING.md) covers delivery to `main` and
+publication. Find code and design references in the
+[team documentation](docs/README.md).
 
 ## Test locally
 

@@ -1,0 +1,41 @@
+# title sets the ribbon label. Keep it in sync with script.py.
+title: "Review Mode"
+
+# tooltip describes the dropdown action and its ordinary use.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Choose Quick Review or Detailed Review in the ribbon. This example
+  keeps the selected mode in memory for this control.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open the Review Mode dropdown.
+  2. Choose Quick Review or Detailed Review.
+  3. Read the selected mode in the ribbon.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added the Review Mode dropdown example.
+
+# author appears in the bundle metadata.
+author: Example Tools
+
+# members lists the available options. The first valid member initializes
+# a new control. Keep IDs unique and stable.
+#
+# The 7.0 C# parser also accepts plain strings and [id, text] pairs.
+# An ID-to-text mapping is another supported form.
+#
+# A rich member uses id and text plus optional group, icon and tooltip.
+# group supplies a heading. icon is a relative path to a member PNG.
+members:
+  - id: quick
+    text: Quick Review
+    tooltip: Choose this mode for a summary-level review.
+  - id: detailed
+    text: Detailed Review
+    tooltip: Choose this mode for an item-by-item review.

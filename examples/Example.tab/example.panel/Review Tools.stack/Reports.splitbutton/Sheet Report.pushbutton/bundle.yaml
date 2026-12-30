@@ -1,0 +1,29 @@
+# Keep the ribbon or Search title in sync with script.py.
+title: "Sheet Report"
+
+# Tooltip describes the command and its current tool version.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  List the non-placeholder sheets in the active project by sheet number.
+  _____________________________________________________________________
+  How-to:
+
+  1. Open a Revit project.
+  2. Open the Reports menu and choose Sheet Report.
+  3. Review the sheet numbers and names in pyRevit output.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Added a sheet number and name report.
+
+# Author appears in the command tooltip.
+author: Example Tools
+
+# F1 uses the bundled help.html.
+
+# doc-project requires an open Revit project.
+context: doc-project

@@ -1,444 +1,314 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="View Range Editor" Width="760"
-        MinWidth="760" MinHeight="340" MaxHeight="600" SizeToContent="Height"
-        WindowStartupLocation="CenterScreen"
-        WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize"
-        Background="#1A252B">
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="View Range Editor"
+    Width="600"
+    MinWidth="600"
+    MinHeight="328"
+    MaxHeight="600"
+    Background="{StaticResource klcBackgroundColor}"
+    Foreground="{StaticResource klcTextColor}"
+    ResizeMode="CanResizeWithGrip"
+    SizeToContent="Height"
+    Style="{StaticResource klcWindow}"
+    WindowStartupLocation="CenterScreen">
     <Window.Resources>
-        <ResourceDictionary>
-        <SolidColorBrush x:Key="header_background" Color="#1A252B"/>
-        <SolidColorBrush x:Key="text_white" Color="#E5E4E2"/>
-        <SolidColorBrush x:Key="text_gray" Color="Gray"/>
-        <SolidColorBrush x:Key="text_green" Color="#33714F"/>
-        <SolidColorBrush x:Key="button_fg_normal" Color="White"/>
-        <SolidColorBrush x:Key="button_bg_normal" Color="#286048"/>
-        <SolidColorBrush x:Key="button_bg_hover" Color="#407058"/>
-        <SolidColorBrush x:Key="border_green_dark" Color="#286048"/>
-        <SolidColorBrush x:Key="border_green" Color="#33714F"/>
-
-        <Style TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource button_bg_normal}"/>
-            <Setter Property="Foreground" Value="{StaticResource button_fg_normal}"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border CornerRadius="8" Background="{TemplateBinding Background}">
-                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="{StaticResource button_bg_hover}"/>
-                </Trigger>
-            </Style.Triggers>
+        <Style
+            x:Key="ViewRangeTableHeader"
+            BasedOn="{StaticResource klcTextBlockHeading}"
+            TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
         </Style>
-        <Style TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
+        <Style
+            x:Key="ViewRangeTableCell"
+            BasedOn="{StaticResource klcTextBlock}"
+            TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
         </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="Background" Value="{StaticResource header_background}"/>
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource border_green}"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style x:Key="ViewRangePlaneMarker" TargetType="Rectangle">
+            <Setter Property="Width" Value="5" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="RadiusX" Value="3" />
+            <Setter Property="RadiusY" Value="3" />
         </Style>
-        <Style x:Key="ViewRangeTableHeader" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="TextAlignment" Value="Center"/>
-        </Style>
-        <Style x:Key="ViewRangeTableCell" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="TextAlignment" Value="Center"/>
-        </Style>
-        <ControlTemplate x:Key="ComboBoxToggleButton" TargetType="ToggleButton">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition Width="20"/>
-                </Grid.ColumnDefinitions>
-                <Border x:Name="Border"
-                        Grid.ColumnSpan="2"
-                        CornerRadius="2"
-                        Background="{StaticResource header_background}"
-                        BorderBrush="{StaticResource border_green}"
-                        BorderThickness="1"/>
-                <Border Grid.Column="0"
-                        Margin="1"
-                        Background="{StaticResource header_background}"
-                        BorderBrush="{StaticResource border_green}"
-                        BorderThickness="0,0,1,0"/>
-                <Path x:Name="Arrow"
-                      Grid.Column="1"
-                      Fill="{StaticResource text_white}"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      Data="M0,0 L0,2 L4,6 L8,2 L8,0 L4,4 z"/>
-            </Grid>
-            <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Border" Property="Background" Value="{StaticResource button_bg_hover}"/>
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter TargetName="Border" Property="Background" Value="#FF131313"/>
-                    <Setter TargetName="Arrow" Property="Fill" Value="{StaticResource text_gray}"/>
-                </Trigger>
-            </ControlTemplate.Triggers>
-        </ControlTemplate>
-
-        <ControlTemplate x:Key="ComboBoxTextBox" TargetType="TextBox">
-            <Border x:Name="PART_ContentHost" Focusable="False" Background="{TemplateBinding Background}"/>
-        </ControlTemplate>
-
-        <Style x:Key="ViewRangeComboBox" TargetType="ComboBox">
-            <Setter Property="SnapsToDevicePixels" Value="true"/>
-            <Setter Property="OverridesDefaultStyle" Value="true"/>
-            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
-            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
-            <Setter Property="ScrollViewer.CanContentScroll" Value="true"/>
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ComboBox">
-                        <Grid>
-                            <ToggleButton Name="ToggleButton"
-                                          Template="{StaticResource ComboBoxToggleButton}"
-                                          Focusable="false"
-                                          IsChecked="{Binding Path=IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}"
-                                          ClickMode="Press"/>
-                            <ContentPresenter Name="ContentSite"
-                                              IsHitTestVisible="False"
-                                              Content="{TemplateBinding SelectionBoxItem}"
-                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
-                                              Margin="6,3,23,3"
-                                              VerticalAlignment="Center"
-                                              HorizontalAlignment="Center"/>
-                            <TextBox x:Name="PART_EditableTextBox"
-                                     Style="{x:Null}"
-                                     Template="{StaticResource ComboBoxTextBox}"
-                                     HorizontalAlignment="Center"
-                                     VerticalAlignment="Center"
-                                     Margin="6,3,23,3"
-                                     Focusable="True"
-                                     Background="{StaticResource header_background}"
-                                     Foreground="{StaticResource text_white}"
-                                     Visibility="Hidden"
-                                     IsReadOnly="{TemplateBinding IsReadOnly}"/>
-                            <Popup Name="Popup"
-                                   Placement="Bottom"
-                                   IsOpen="{TemplateBinding IsDropDownOpen}"
-                                   AllowsTransparency="True"
-                                   Focusable="False"
-                                   PopupAnimation="Slide">
-                                <Grid Name="DropDown"
-                                      SnapsToDevicePixels="True"
-                                      MinWidth="{TemplateBinding ActualWidth}"
-                                      MaxHeight="{TemplateBinding MaxDropDownHeight}">
-                                    <Border x:Name="DropDownBorder"
-                                            Background="{StaticResource header_background}"
-                                            BorderThickness="1"
-                                            BorderBrush="{StaticResource border_green}"/>
-                                    <ScrollViewer Margin="4,6,4,6" SnapsToDevicePixels="True">
-                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
-                                    </ScrollViewer>
-                                </Grid>
-                            </Popup>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="HasItems" Value="false">
-                                <Setter TargetName="DropDownBorder" Property="MinHeight" Value="95"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Foreground" Value="{StaticResource text_gray}"/>
-                            </Trigger>
-                            <Trigger Property="IsGrouping" Value="true">
-                                <Setter Property="ScrollViewer.CanContentScroll" Value="false"/>
-                            </Trigger>
-                            <Trigger Property="IsEditable" Value="true">
-                                <Setter Property="IsTabStop" Value="false"/>
-                                <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="ContentSite" Property="Visibility" Value="Hidden"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="ViewRangeComboBoxItem" TargetType="ComboBoxItem">
-            <Setter Property="SnapsToDevicePixels" Value="true"/>
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="OverridesDefaultStyle" Value="true"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ComboBoxItem">
-                        <Border Name="Border" Padding="4,3" SnapsToDevicePixels="true">
-                            <ContentPresenter/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsHighlighted" Value="true">
-                                <Setter TargetName="Border" Property="Background" Value="{StaticResource button_bg_hover}"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Foreground" Value="{StaticResource text_gray}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="KLCodeActionButton" TargetType="Button">
-            <Setter Property="TextElement.FontFamily" Value="Arial"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="{StaticResource button_bg_normal}"/>
-            <Setter Property="Foreground" Value="{StaticResource button_fg_normal}"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="12,0"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border CornerRadius="8" Background="{TemplateBinding Background}">
-                            <ContentPresenter Margin="{TemplateBinding Padding}"
-                                              VerticalAlignment="Center"
-                                              HorizontalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="{StaticResource button_bg_hover}"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="KLCodeFooterGrid" TargetType="Grid">
-            <Setter Property="Background" Value="{StaticResource header_background}"/>
-        </Style>
-        <Style x:Key="KLCodeFooterVersion" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource text_gray}"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="TextAlignment" Value="Center"/>
-            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-        </Style>
-        <Style x:Key="KLCodeFooterLink" TargetType="Hyperlink">
-            <Setter Property="FontWeight" Value="Medium"/>
-            <Setter Property="Foreground" Value="{StaticResource button_bg_hover}"/>
-        </Style>
-        <Style x:Key="KLCodeHeaderTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-        </Style>
-        <Style x:Key="KLCodeCloseButton" TargetType="Button">
-            <Setter Property="Width" Value="60"/>
-            <Setter Property="Height" Value="18"/>
-            <Setter Property="FontSize" Value="10"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Background" Value="{StaticResource button_bg_normal}"/>
-            <Setter Property="Foreground" Value="{StaticResource text_white}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border CornerRadius="6" Background="{TemplateBinding Background}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        </ResourceDictionary>
     </Window.Resources>
-    <Grid Background="#1A252B">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="24"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="24"/>
-        </Grid.RowDefinitions>
-
-        <Grid MouseDown="header_drag"
-              Background="{StaticResource header_background}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="86"/>
-                <ColumnDefinition/>
-                <ColumnDefinition Width="86"/>
-            </Grid.ColumnDefinitions>
-            <ContentControl x:Name="wordmark_host" Grid.Column="0" Width="70" Height="12" Margin="8,0,0,0"
-                            VerticalAlignment="Center" HorizontalAlignment="Left" IsHitTestVisible="False"
-                            />
-            <TextBlock x:Name="main_title"
-                       Grid.Column="0"
-                       Grid.ColumnSpan="3"
-                       Text="View Range Editor"
-                       Style="{StaticResource KLCodeHeaderTitle}"
-                       MaxWidth="180"
-                       TextTrimming="CharacterEllipsis"/>
-            <Button Grid.Column="2"
-                    Content="Close"
-                    Click="button_close"
-                    Style="{StaticResource KLCodeCloseButton}"/>
-        </Grid>
-
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Margin="12,8,12,16">
-        <TextBlock Text="{Binding message}" Margin="0,0,0,8" FontSize="14" Height="40" TextWrapping="Wrap"/>
-        <Separator Background="{StaticResource border_green_dark}"/>
-        
-        <Grid x:Name="grid_main" HorizontalAlignment="Center" Margin="0,8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="20"/>
-                <ColumnDefinition Width="110"/>
-                <ColumnDefinition Width="250"/>
-                <ColumnDefinition Width="130"/>
-                <ColumnDefinition Width="180"/>
-            </Grid.ColumnDefinitions>
+    <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
+        <Grid x:Name="window_body">
             <Grid.RowDefinitions>
-                <RowDefinition Height="32" />
-                <RowDefinition Height="33" />
-                <RowDefinition Height="33" />
-                <RowDefinition Height="33" />
-                <RowDefinition Height="33" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            
-            <!-- Header Row -->
-            <Rectangle Grid.Row="0" Grid.ColumnSpan="5" Fill="{StaticResource border_green_dark}" RadiusX="5" RadiusY="5" />
-            <TextBlock Grid.Row="0" Grid.Column="1" Text="Plane" Style="{StaticResource ViewRangeTableHeader}"/>
-            <TextBlock Grid.Row="0" Grid.Column="2" Text="Elevation - ft" Style="{StaticResource ViewRangeTableHeader}"/>
-            <TextBlock Grid.Row="0" Grid.Column="3" Text="Level Offset" Style="{StaticResource ViewRangeTableHeader}"/>
-            <TextBlock Grid.Row="0" Grid.Column="4" Text="Level" Style="{StaticResource ViewRangeTableHeader}"/>
-            
-            <!-- Top Plane Row -->
-            <Rectangle Grid.Row="1" Grid.Column="0" Width="5" Height="20" VerticalAlignment="Center" Fill="{Binding topplane_brush}" RadiusX="3" RadiusY="3"/>
-            <TextBlock Grid.Row="1" Grid.Column="1" Text="Top Plane" Style="{StaticResource ViewRangeTableCell}"
-                       HorizontalAlignment="Left" TextAlignment="Left" Margin="5,0"/>
-            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding topplane_elevation}" Style="{StaticResource ViewRangeTableCell}"/>
-            <TextBox Grid.Row="1" Grid.Column="3" x:Name="topplane_input" 
-                     Text="{Binding topplane_new_value, UpdateSourceTrigger=PropertyChanged}" 
-                     Width="100" Height="25" Margin="5,0" FontSize="14"
-                     HorizontalAlignment="Center"
-                     HorizontalContentAlignment="Right" VerticalContentAlignment="Center"
-                     IsEnabled="{Binding can_modify_view}"/>
-            <ComboBox Grid.Row="1" Grid.Column="4" x:Name="topplane_level_combo" 
-                      ItemsSource="{Binding available_levels}" 
-                      SelectedValue="{Binding topplane_level_id, Mode=TwoWay}"
-                      DisplayMemberPath="Name" 
-                      SelectedValuePath="IdValue"
-                      Width="170" Height="25" Margin="5,0" HorizontalAlignment="Center"
-                      VerticalContentAlignment="Center"
-                      Style="{StaticResource ViewRangeComboBox}"
-                      ItemContainerStyle="{StaticResource ViewRangeComboBoxItem}"
-                      IsEnabled="{Binding can_modify_view}"/>
-            
-            <!-- Cut Plane Row -->
-            <Rectangle Grid.Row="2" Grid.Column="0" Width="5" Height="20" VerticalAlignment="Center" Fill="{Binding cutplane_brush}" RadiusX="3" RadiusY="3"/>
-            <TextBlock Grid.Row="2" Grid.Column="1" Text="Cut Plane" Style="{StaticResource ViewRangeTableCell}"
-                       HorizontalAlignment="Left" TextAlignment="Left" Margin="5,0"/>
-            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding cutplane_elevation}" Style="{StaticResource ViewRangeTableCell}"/>
-            <TextBox Grid.Row="2" Grid.Column="3" x:Name="cutplane_input" 
-                     Text="{Binding cutplane_new_value, UpdateSourceTrigger=PropertyChanged}" 
-                     Width="100" Height="25" Margin="5,0" FontSize="14"
-                     HorizontalAlignment="Center"
-                     HorizontalContentAlignment="Right" VerticalContentAlignment="Center"
-                     IsEnabled="{Binding can_modify_view}"/>
-            <TextBlock Grid.Row="2" Grid.Column="4" Text="{Binding cutplane_level_name}" 
-                       Style="{StaticResource ViewRangeTableCell}" Margin="5,0"
-                       Background="{StaticResource header_background}"
-                       Foreground="{StaticResource text_white}"
-                       Padding="8,5" FontStyle="Italic"/>
-            
-            <!-- Bottom Plane Row -->
-            <Rectangle Grid.Row="3" Grid.Column="0" Width="5" Height="20" VerticalAlignment="Center" Fill="{Binding bottomplane_brush}" RadiusX="3" RadiusY="3"/>
-            <TextBlock Grid.Row="3" Grid.Column="1" Text="Bottom Plane" Style="{StaticResource ViewRangeTableCell}"
-                       HorizontalAlignment="Left" TextAlignment="Left" Margin="5,0"/>
-            <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding bottomplane_elevation}" Style="{StaticResource ViewRangeTableCell}"/>
-            <TextBox Grid.Row="3" Grid.Column="3" x:Name="bottomplane_input" 
-                     Text="{Binding bottomplane_new_value, UpdateSourceTrigger=PropertyChanged}" 
-                     Width="100" Height="25" Margin="5,0" FontSize="14"
-                     HorizontalAlignment="Center"
-                     HorizontalContentAlignment="Right" VerticalContentAlignment="Center"
-                     IsEnabled="{Binding can_modify_view}"/>
-            <ComboBox Grid.Row="3" Grid.Column="4" x:Name="bottomplane_level_combo" 
-                      ItemsSource="{Binding available_levels}" 
-                      SelectedValue="{Binding bottomplane_level_id, Mode=TwoWay}"
-                      DisplayMemberPath="Name" 
-                      SelectedValuePath="IdValue"
-                      Width="170" Height="25" Margin="5,0" HorizontalAlignment="Center"
-                      VerticalContentAlignment="Center"
-                      Style="{StaticResource ViewRangeComboBox}"
-                      ItemContainerStyle="{StaticResource ViewRangeComboBoxItem}"
-                      IsEnabled="{Binding can_modify_view}"/>
-            
-            <!-- View Depth Row -->
-            <Rectangle Grid.Row="4" Grid.Column="0" Width="5" Height="20" VerticalAlignment="Center" Fill="{Binding viewdepth_brush}" RadiusX="3" RadiusY="3"/>
-            <TextBlock Grid.Row="4" Grid.Column="1" Text="View Depth" Style="{StaticResource ViewRangeTableCell}"
-                       HorizontalAlignment="Left" TextAlignment="Left" Margin="5,0"/>
-            <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding viewdepth_elevation}" Style="{StaticResource ViewRangeTableCell}"/>
-            <TextBox Grid.Row="4" Grid.Column="3" x:Name="viewdepth_input" 
-                     Text="{Binding viewdepth_new_value, UpdateSourceTrigger=PropertyChanged}" 
-                     Width="100" Height="25" Margin="5,0" FontSize="14"
-                     HorizontalAlignment="Center"
-                     HorizontalContentAlignment="Right" VerticalContentAlignment="Center"
-                     IsEnabled="{Binding can_modify_view}"/>
-            <ComboBox Grid.Row="4" Grid.Column="4" x:Name="viewdepth_level_combo" 
-                      ItemsSource="{Binding available_levels}" 
-                      SelectedValue="{Binding viewdepth_level_id, Mode=TwoWay}"
-                      DisplayMemberPath="Name" 
-                      SelectedValuePath="IdValue"
-                      Width="170" Height="25" Margin="5,0" HorizontalAlignment="Center"
-                      VerticalContentAlignment="Center"
-                      Style="{StaticResource ViewRangeComboBox}"
-                      ItemContainerStyle="{StaticResource ViewRangeComboBoxItem}"
-                      IsEnabled="{Binding can_modify_view}"/>
-        </Grid>
-        
-        <TextBlock x:Name="warning" Text="{Binding warning_message}" Foreground="{StaticResource text_white}"
-                   TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,8,0,0" FontSize="12">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding warning_message}" Value="">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+            <ScrollViewer
+                x:Name="view_message_scroll"
+                MinHeight="16"
+                MaxHeight="96"
+                AutomationProperties.Name="View range instructions"
+                Focusable="True"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
+                <TextBlock
+                    Style="{StaticResource klcTextBlockMuted}"
+                    Text="{Binding message}"
+                    TextWrapping="Wrap" />
+            </ScrollViewer>
+            <ScrollViewer
+                Grid.Row="2"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Grid x:Name="grid_main" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="20" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                            <ColumnDefinition Width="104" />
+                            <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                            <ColumnDefinition Width="180" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="{StaticResource klcBodyRowNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodyRowNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodyRowNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodyRowNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                            <RowDefinition Height="{StaticResource klcBodyRowNormal}" />
+                        </Grid.RowDefinitions>
+                        <Border
+                            Grid.Row="0"
+                            Grid.ColumnSpan="8"
+                            Background="{StaticResource KlaBorderStrongBrush}"
+                            CornerRadius="{StaticResource klcRadButton}" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Style="{StaticResource ViewRangeTableHeader}"
+                            Text="Plane" />
+                        <TextBlock
+                            Grid.Column="3"
+                            Style="{StaticResource ViewRangeTableHeader}"
+                            Text="Elevation - ft" />
+                        <Viewbox
+                            Grid.Column="5"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            StretchDirection="DownOnly">
+                            <TextBlock Style="{StaticResource ViewRangeTableHeader}" Text="Level Offset - ft" />
+                        </Viewbox>
+                        <TextBlock
+                            Grid.Column="7"
+                            Style="{StaticResource ViewRangeTableHeader}"
+                            Text="Level" />
 
-        <Separator Margin="0,8,0,16" Background="{StaticResource border_green_dark}"/>
-        
-        <!-- Buttons -->
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0">
-            <Button Content="Apply Changes" Width="120" Height="32" Margin="0,0,8,0" Click="apply_changes_click"
-                    Style="{StaticResource KLCodeActionButton}"
-                    IsEnabled="{Binding can_modify_view}"/>
-            <Button Content="Reset to Original" Width="130" Height="32" Margin="0" Click="reset_values_click"
-                    Style="{StaticResource KLCodeActionButton}"/>
-        </StackPanel>
-        
-    </StackPanel>
-    </ScrollViewer>
+                        <Rectangle
+                            Grid.Row="2"
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding topplane_brush}" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Margin="4,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="Top Plane" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="3"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="{Binding topplane_elevation}" />
+                        <TextBox
+                            x:Name="topplane_input"
+                            Grid.Row="2"
+                            Grid.Column="5"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Top plane level offset"
+                            IsEnabled="{Binding can_modify_view}"
+                            Style="{StaticResource klcTextBox}"
+                            Text="{Binding topplane_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
+                        <ComboBox
+                            x:Name="topplane_level_combo"
+                            Grid.Row="2"
+                            Grid.Column="7"
+                            MinWidth="170"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Top plane level"
+                            DisplayMemberPath="Name"
+                            IsEnabled="{Binding can_modify_view}"
+                            ItemsSource="{Binding available_levels}"
+                            SelectedValue="{Binding topplane_level_id, Mode=TwoWay}"
+                            SelectedValuePath="IdValue"
+                            Style="{StaticResource klcComboBoxFilter}" />
 
-        <Grid Grid.Row="2" Style="{StaticResource KLCodeFooterGrid}">
-            <Grid.ColumnDefinitions><ColumnDefinition Width="100"/><ColumnDefinition/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions>
-            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"><Hyperlink NavigateUri="https://forms.cloud.microsoft/r/HjuggSZqyU" RequestNavigate="Hyperlink_RequestNavigate" Style="{StaticResource KLCodeFooterLink}">Prototype</Hyperlink></TextBlock>
-            <TextBlock Grid.Column="1" Text="View Range" Style="{StaticResource KLCodeFooterVersion}"/>
-            <TextBlock Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0"><Hyperlink NavigateUri="https://forms.microsoft.com/Pages/ResponsePage.aspx?id=Bfmd9K3MFkqVWdMqprbPvvfxx29Ur-NGhLTDKxuFAqVUMU1OMUpRWDRKUDBMNEFEMlQ2SEJJNFdCUi4u" RequestNavigate="Hyperlink_RequestNavigate" Style="{StaticResource KLCodeFooterLink}">Outreach</Hyperlink></TextBlock>
+                        <Rectangle
+                            Grid.Row="4"
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding cutplane_brush}" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Margin="4,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="Cut Plane" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="3"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="{Binding cutplane_elevation}" />
+                        <TextBox
+                            x:Name="cutplane_input"
+                            Grid.Row="4"
+                            Grid.Column="5"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Cut plane level offset"
+                            IsEnabled="{Binding can_modify_view}"
+                            Style="{StaticResource klcTextBox}"
+                            Text="{Binding cutplane_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="7"
+                            FontStyle="Italic"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="{Binding cutplane_level_name}" />
+
+                        <Rectangle
+                            Grid.Row="6"
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding bottomplane_brush}" />
+                        <TextBlock
+                            Grid.Row="6"
+                            Grid.Column="1"
+                            Margin="4,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="Bottom Plane" />
+                        <TextBlock
+                            Grid.Row="6"
+                            Grid.Column="3"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="{Binding bottomplane_elevation}" />
+                        <TextBox
+                            x:Name="bottomplane_input"
+                            Grid.Row="6"
+                            Grid.Column="5"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Bottom plane level offset"
+                            IsEnabled="{Binding can_modify_view}"
+                            Style="{StaticResource klcTextBox}"
+                            Text="{Binding bottomplane_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
+                        <ComboBox
+                            x:Name="bottomplane_level_combo"
+                            Grid.Row="6"
+                            Grid.Column="7"
+                            MinWidth="170"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Bottom plane level"
+                            DisplayMemberPath="Name"
+                            IsEnabled="{Binding can_modify_view}"
+                            ItemsSource="{Binding available_levels}"
+                            SelectedValue="{Binding bottomplane_level_id, Mode=TwoWay}"
+                            SelectedValuePath="IdValue"
+                            Style="{StaticResource klcComboBoxFilter}" />
+
+                        <Rectangle
+                            Grid.Row="8"
+                            Style="{StaticResource ViewRangePlaneMarker}"
+                            Fill="{Binding viewdepth_brush}" />
+                        <TextBlock
+                            Grid.Row="8"
+                            Grid.Column="1"
+                            Margin="4,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="View Depth" />
+                        <TextBlock
+                            Grid.Row="8"
+                            Grid.Column="3"
+                            Style="{StaticResource ViewRangeTableCell}"
+                            Text="{Binding viewdepth_elevation}" />
+                        <TextBox
+                            x:Name="viewdepth_input"
+                            Grid.Row="8"
+                            Grid.Column="5"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="View depth level offset"
+                            IsEnabled="{Binding can_modify_view}"
+                            Style="{StaticResource klcTextBox}"
+                            Text="{Binding viewdepth_new_value, UpdateSourceTrigger=PropertyChanged}"
+                            TextAlignment="Center" />
+                        <ComboBox
+                            x:Name="viewdepth_level_combo"
+                            Grid.Row="8"
+                            Grid.Column="7"
+                            MinWidth="170"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="View depth level"
+                            DisplayMemberPath="Name"
+                            IsEnabled="{Binding can_modify_view}"
+                            ItemsSource="{Binding available_levels}"
+                            SelectedValue="{Binding viewdepth_level_id, Mode=TwoWay}"
+                            SelectedValuePath="IdValue"
+                            Style="{StaticResource klcComboBoxFilter}" />
+                    </Grid>
+                    <!--  The status line follows the view model's status_kind: success, warning (default) or error.  -->
+                    <TextBlock
+                        x:Name="warning"
+                        Margin="{StaticResource klcStackGapVert}"
+                        AutomationProperties.LiveSetting="Polite"
+                        Text="{Binding warning_message}"
+                        TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style BasedOn="{StaticResource klcTextBlockFeedback}" TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource klcWarningColor}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding status_kind}" Value="success">
+                                        <Setter Property="Foreground" Value="{StaticResource klcSuccessColor}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding status_kind}" Value="error">
+                                        <Setter Property="Foreground" Value="{StaticResource klcErrorColor}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding warning_message}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </ScrollViewer>
+            <Grid Grid.Row="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Button
+                    Click="reset_values_click"
+                    Content="Reset"
+                    Style="{StaticResource klcButtonSec}"
+                    ToolTip="Reset to original values" />
+                <Button
+                    Grid.Row="2"
+                    Click="apply_changes_click"
+                    Content="Apply Changes"
+                    IsEnabled="{Binding can_modify_view}"
+                    Style="{StaticResource klcButtonDouble}" />
+            </Grid>
         </Grid>
-    </Grid>
+    </ContentControl>
 </Window>

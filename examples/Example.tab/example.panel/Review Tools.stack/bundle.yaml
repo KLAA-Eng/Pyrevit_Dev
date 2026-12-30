@@ -1,0 +1,8 @@
+# The stack itself has no visible caption.
+title: Review Tools
+
+# layout orders the exact stems of two or three visible controls.
+layout:
+  - Review Toggle
+  - References
+  - Reports

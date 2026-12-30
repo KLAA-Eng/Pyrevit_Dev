@@ -1,0 +1,144 @@
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="KLCode Review Template"
+    Width="960"
+    Height="660"
+    MinWidth="760"
+    MinHeight="500"
+    ResizeMode="CanResizeWithGrip"
+    Style="{StaticResource klcWindow}"
+    WindowStartupLocation="CenterScreen">
+    <ContentControl x:Name="window_shell" Style="{StaticResource klcWindowShell}">
+        <Grid x:Name="window_body">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="{StaticResource klcBodyRowNormal}" />
+                <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Search"
+                    Content="{StaticResource kliconSearch}"
+                    Style="{StaticResource klcIcon16}" />
+                <TextBox
+                    x:Name="review_search"
+                    Grid.Column="2"
+                    AutomationProperties.Name="Search sample review items"
+                    Style="{StaticResource klcTextBoxFilter}"
+                    TextChanged="review_filter_changed" />
+            </Grid>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="320" />
+                    <ColumnDefinition Width="{StaticResource klcBodySpaceNormal}" />
+                    <ColumnDefinition Width="272" MinWidth="200" />
+                </Grid.ColumnDefinitions>
+                <DataGrid
+                    x:Name="review_grid"
+                    AutomationProperties.Name="Sample review items"
+                    SelectionChanged="review_selection_changed"
+                    Style="{StaticResource klcDataGrid}">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="40" Header="Use">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox
+                                        AutomationProperties.Name="Include review item"
+                                        Checked="review_checked_changed"
+                                        IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        IsEnabled="{Binding CanUse}"
+                                        Style="{StaticResource klcCheckBox}"
+                                        Unchecked="review_checked_changed" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn
+                            Width="2*"
+                            MinWidth="140"
+                            Binding="{Binding Name}"
+                            ElementStyle="{StaticResource klcDataGridText}"
+                            Header="Name"
+                            IsReadOnly="True" />
+                        <DataGridTemplateColumn
+                            Width="100"
+                            CellStyle="{StaticResource klcDataGridStatusCell}"
+                            Header="Status">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource klcStatusTagChip}" Tag="{Binding Status}">
+                                        <TextBlock Style="{StaticResource klcStatusText}" Text="{Binding Status}" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn
+                            Width="3*"
+                            MinWidth="180"
+                            Binding="{Binding Detail}"
+                            ElementStyle="{StaticResource klcDataGridText}"
+                            Header="Detail"
+                            IsReadOnly="True" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <GridSplitter
+                    Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    ResizeDirection="Columns"
+                    Style="{StaticResource klcSplitter}" />
+                <Border Grid.Column="2" Style="{StaticResource klcBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Label
+                            Content="Selected Item"
+                            Style="{StaticResource klcLabelHeading}"
+                            Target="{Binding ElementName=review_detail}" />
+                        <TextBox
+                            x:Name="review_detail"
+                            Grid.Row="2"
+                            Style="{StaticResource klcTextBoxReadoutSmall}" />
+                    </Grid>
+                </Border>
+            </Grid>
+            <Border Grid.Row="4" Style="{StaticResource klcBorderMessage}">
+                <TextBlock
+                    x:Name="review_summary"
+                    AutomationProperties.LiveSetting="Polite"
+                    Style="{StaticResource klcTextBlockMuted}" />
+            </Border>
+            <!--  Actions as in the Selection dialog: the secondary action centred above the main one.  -->
+            <Grid Grid.Row="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="{StaticResource klcBodySpaceNormal}" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Button
+                    Click="review_check_all"
+                    Content="Check All"
+                    Style="{StaticResource klcButtonSec}" />
+                <Button
+                    x:Name="primary_action"
+                    Grid.Row="2"
+                    Click="apply_review"
+                    Content="Apply Checked"
+                    IsDefault="True"
+                    Style="{StaticResource klcButtonDouble}" />
+            </Grid>
+        </Grid>
+    </ContentControl>
+</Window>

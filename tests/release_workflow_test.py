@@ -21,7 +21,11 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.payload = {'version': '0.0.11', 'channel': 'dev', 'release_date': '2026-10-05'}
         self.build = checker.build_values(generator.render_build_info(self.payload, 'a' * 40, '2026-10-05'))
         self.changelog = '## Unreleased\nDevelopment 0.0.11\n## 0.0.10 - 2026-10-05\n**Channel:** Beta\n**Tag:** `v0.0.10-beta`\n'
-        self.readme = 'v0.0.11-dev; latest published v0.0.10-beta'
+        self.readme = (
+            '- [Version of this checkout](version.json)\n'
+            '- [Development version](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/master-dev/version.json)\n'
+            '- [Published releases](https://github.com/KLAA-Eng/Pyrevit_Dev/releases)\n'
+        )
         self.row = ['0.0.10', '74eccba', '10.05.2026', '0.0.10',
                     'annotated v0.0.10-beta; https://github.com/KLAA-Eng/Pyrevit_Dev/releases/tag/v0.0.10-beta',
                     'Squash-style release']
@@ -50,6 +54,14 @@ class ReleaseWorkflowTests(unittest.TestCase):
         payload = dict(self.payload, version='0.0.10', channel='beta')
         build = checker.build_values(generator.render_build_info(payload, 'a' * 40, '2026-10-05'))
         self.assertEqual([], self.errors(payload=payload, build=build, tabs=['KL&A Tools.tab']))
+
+    def test_readme_requires_release_status_links(self):
+        lines = self.readme.splitlines()
+        for index, target in enumerate(checker.RELEASE_STATUS_LINKS):
+            with self.subTest(target=target):
+                readme = '\n'.join(lines[:index] + lines[index + 1:])
+                self.assertEqual(['README release status must link to ' + target],
+                                 self.errors(readme=readme))
 
     def test_stale_metadata_and_wrong_layout_are_rejected(self):
         errors = self.errors(build=dict(self.build, VERSION='0.0.10', GIT_TAG='v0.0.11-dev'),
@@ -152,7 +164,8 @@ class ReleaseWorkflowTests(unittest.TestCase):
         main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'main')
         alert = mock.Mock()
         namespace = {'__revit__': types.SimpleNamespace(Application=types.SimpleNamespace(VersionName='fixture')),
-                     'forms': types.SimpleNamespace(alert=alert), 'build_info': types.SimpleNamespace(**self.build),
+                     'tool_dialogs': types.SimpleNamespace(alert=alert),
+                     'build_info': types.SimpleNamespace(**self.build),
                      'EXTENSION_ROOT': 'fixture.extension', 'get_pyrevit_version': lambda: 'fixture',
                      'get_revit_build': lambda: 'fixture'}
         exec(compile(ast.Module(body=[main], type_ignores=[]), path, 'exec'), namespace)

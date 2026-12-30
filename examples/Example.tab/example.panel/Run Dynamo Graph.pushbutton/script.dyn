@@ -1,0 +1,109 @@
+{
+  "Uuid": "4cf62f17bded4ac6b8d79eae91bc3451",
+  "IsCustomNode": false,
+  "Description": "Demonstrates launching a simple calculation from a pyRevit ribbon command.",
+  "Name": "Run Dynamo Graph",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "NodeType": "CodeBlockNode",
+      "Code": "20 + 22;",
+      "Id": "4cf62f17bded4ac6b8d79eae91bc3452",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4cf62f17bded4ac6b8d79eae91bc3453",
+          "Name": "",
+          "Description": "Result of the expression.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Evaluate a DesignScript expression."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "NodeType": "ExtensionNode",
+      "Id": "4cf62f17bded4ac6b8d79eae91bc3454",
+      "Inputs": [
+        {
+          "Id": "4cf62f17bded4ac6b8d79eae91bc3455",
+          "Name": "",
+          "Description": "Node to evaluate.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4cf62f17bded4ac6b8d79eae91bc3456",
+          "Name": "",
+          "Description": "Watch contents.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualize the output of a node."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "4cf62f17bded4ac6b8d79eae91bc3453",
+      "End": "4cf62f17bded4ac6b8d79eae91bc3455",
+      "Id": "4cf62f17bded4ac6b8d79eae91bc3457",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.19.3.6394",
+      "RunType": "Automatic",
+      "RunPeriod": 1000
+    },
+    "NodeViews": [
+      {
+        "Id": "4cf62f17bded4ac6b8d79eae91bc3452",
+        "Name": "Code Block",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 120,
+        "Y": 160
+      },
+      {
+        "Id": "4cf62f17bded4ac6b8d79eae91bc3454",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 390,
+        "Y": 160
+      }
+    ],
+    "Annotations": [],
+    "X": 0,
+    "Y": 0,
+    "Zoom": 1
+  }
+}

@@ -1,0 +1,10 @@
+# title sets the ribbon label. The folder stem is the default label.
+# Example title: Sheet Actions
+title: Name
+
+# layout orders child commands by their exact stems, without bundle suffixes.
+# Replace the examples below with your commands. Use --- between entries
+# when the menu needs a separator.
+layout:
+  - First Action
+  - Second Action

@@ -77,7 +77,7 @@ The review UI even says “Catalog requirements declared · checked again before
 
 **Confidence:** confirmed call-path analysis; not invoked live because discovery itself can show a blocking dialog.
 
-[audit_all_check.py](../../../../checks/audit_all_check.py#L35), lines 35–44, reads configuration at module import and calls `alert(..., exitscript=True)` on any exception. The installed pyRevit 6.5.3 `preflight.get_all_preflight_checks()` imports every extension check with `imp.load_source` before presenting the available cases (installed module lines 83–98). A fresh/unconfigured user can encounter the Audit All configuration message and exit while merely discovering checks, affecting unrelated preflight tools.
+[audit_all_check.py](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/1562e96a5f6e23b7368c80e317868a0c059dc165/checks/audit_all_check.py#L35), lines 35–44, reads configuration at module import and calls `alert(..., exitscript=True)` on any exception. The installed pyRevit 6.5.3 `preflight.get_all_preflight_checks()` imports every extension check with `imp.load_source` before presenting the available cases (installed module lines 83–98). A fresh/unconfigured user can encounter the Audit All configuration message and exit while merely discovering checks, affecting unrelated preflight tools.
 
 **Recommendation:** move configuration validation into the selected check's execution/setup and return an explicit configuration-required result. Importing a check should only define it.
 
@@ -87,7 +87,7 @@ The review UI even says “Catalog requirements declared · checked again before
 
 **Confidence:** confirmed source/target-language mismatch.
 
-[walltypes_naming_convention_check.py](../../../../checks/walltypes_naming_convention_check.py#L29), lines 29–33, raises `FileNotFoundError` when the JSON picker is cancelled. The active pyRevit engine is IronPython 2.7.12, where that Python 3 built-in is absent. Cancelling therefore raises `NameError` instead of being handled as cancellation.
+[walltypes_naming_convention_check.py](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/1562e96a5f6e23b7368c80e317868a0c059dc165/checks/walltypes_naming_convention_check.py#L29), lines 29–33, raises `FileNotFoundError` when the JSON picker is cancelled. The active pyRevit engine is IronPython 2.7.12, where that Python 3 built-in is absent. Cancelling therefore raises `NameError` instead of being handled as cancellation.
 
 **Recommendation:** return a cancellation outcome before accessing the JSON, using the supported engine's control-flow conventions. A cancelled picker is not a missing-file error.
 
@@ -97,7 +97,7 @@ The review UI even says “Catalog requirements declared · checked again before
 
 **Confidence:** confirmed source behavior; impact depends on host discovery and invocation lifecycle.
 
-[grids_check.py](../../../../checks/grids_check.py#L15) and [levels_check.py](../../../../checks/levels_check.py#L15) capture `DOCS.doc` at import and their report functions call collectors without passing the `doc` supplied by `startTest`. [schedules_not_on_sheet_check.py](../../../../checks/schedules_not_on_sheet_check.py#L28) directly collects `revit.doc`. CAD audit similarly caches document and active view. If a check is reused for another document or the active document changes after discovery, results can come from the wrong model.
+[grids_check.py](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/1562e96a5f6e23b7368c80e317868a0c059dc165/checks/grids_check.py#L15) and [levels_check.py](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/1562e96a5f6e23b7368c80e317868a0c059dc165/checks/levels_check.py#L15) capture `DOCS.doc` at import and their report functions call collectors without passing the `doc` supplied by `startTest`. [schedules_not_on_sheet_check.py](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/1562e96a5f6e23b7368c80e317868a0c059dc165/checks/schedules_not_on_sheet_check.py#L28) directly collects `revit.doc`. CAD audit similarly caches document and active view. If a check is reused for another document or the active document changes after discovery, results can come from the wrong model.
 
 **Recommendation:** thread the explicit `doc` and selected active view through every collector and report helper; do not bind host state in default arguments.
 
@@ -135,7 +135,7 @@ The Excel COM Smoke Test bundle contains only `bundle.yaml`, `script.py`, and `S
 
 The simple named-token check flags 82 reusable assets: 80 button diagrams and two KL&A cube logos. The representative button and cube were visually inspected; their second colors are intentional content, so this is not a list of 82 design violations. The CSV exposes the measurement rather than hiding these exceptions. Individual silhouette recognizability and aliasing still need actual ribbon review.
 
-All 53 tracked XAML files parsed as XML: 20 Windows, 30 ResourceDictionaries, two Pages and one UserControl. XML parsing does not load WPF resources or exercise event bindings. The [GUI review](design-system-and-gui.md) provides the surface assessment. The [preview exporter](../../../../scripts/export_ui_gallery_window_pngs.py#L68) draws illustrative Pillow profiles; it is not a WPF renderer and must not be used as screenshot acceptance evidence. No `docs/ui-gallery` output folder existed in this checkout at review time.
+All 53 tracked XAML files parsed as XML: 20 Windows, 30 ResourceDictionaries, two Pages and one UserControl. XML parsing does not load WPF resources or exercise event bindings. The [GUI review](design-system-and-gui.md) provides the surface assessment. The [preview exporter](https://github.com/KLAA-Eng/Pyrevit_Dev/blob/1562e96a5f6e23b7368c80e317868a0c059dc165/scripts/export_ui_gallery_window_pngs.py#L68) draws illustrative Pillow profiles; it is not a WPF renderer and must not be used as screenshot acceptance evidence. No `docs/ui-gallery` output folder existed in this checkout at review time.
 
 ### Startup Importer backend
 

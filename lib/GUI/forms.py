@@ -1,6 +1,4 @@
 from WPF_Base import my_WPF
-from FindReplace import FindReplace
-from SelectFromDict import select_from_dict
 
 
 class ListItem:
@@ -9,3 +7,6 @@ class ListItem:
         self.Name       = Name
         self.IsChecked  = checked
         self.element    = element
+
+
+from GUI.selection_compat import select_from_dict  # noqa: E402

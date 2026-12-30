@@ -1,0 +1,34 @@
+# Title shown on the Revit ribbon.
+title: "Run a Bundled Command"
+
+# Author attribution for the ribbon tooltip.
+author: KL&A
+
+# Tooltip version and date match the current SPEC history entry.
+tooltip: |
+  Version: v0.0
+  Date: 12.22.2026
+  Status: Unreleased
+  _____________________________________________________________________
+  Description:
+
+  Run the bundled external command and show its confirmation dialog.
+  _____________________________________________________________________
+  How-to:
+
+  1. Load the bundle in Revit 2024.
+  2. Click the ribbon button to run the bundled command.
+  3. Close the Invoke Button Example confirmation dialog.
+  _____________________________________________________________________
+  Last Updates:
+  - [12.22.2026] v0.0 - Bundled a compiled Revit 2024 command and its source.
+
+# DLL filename in the bundle's search paths, or an explicit assembly path.
+assembly: "TrainingCommands.dll"
+
+# Fully qualified IExternalCommand class. Set it explicitly for this starter.
+command_class: "Example.TrainingReport"
+
+# The bundled DLL was built against the Revit 2024 API.
+min_revit_version: 2024
+max_revit_version: 2024

@@ -23,14 +23,16 @@
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
     <Compile Remove="ThemeBootstrapper.cs" />
+    <Compile Remove="WindowChrome.cs" />
     <Compile Remove="Views/**/*.cs" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' != 'net8.0'">
-    <Page Include="../../lib/GUI/Resources/KLCode_palette.xaml"
-          Link="Resources/KLCodePalette.xaml" />
-    <Resource Include="../../lib/_logos/_font/Audiowide-Regular.ttf"
-              Link="Assets/Fonts/Audiowide-Regular.ttf" />
+    <!-- Preserve relative resource paths in both loose XAML and assembly pack URIs. -->
+    <Page Include="../../lib/GUI/Resources/KLCodeTokens.xaml" Link="GUI/Resources/KLCodeTokens.xaml" />
+    <Page Include="../../lib/GUI/Resources/KLCodeFoundation.xaml" Link="GUI/Resources/KLCodeFoundation.xaml" />
+    <Page Include="../../lib/GUI/Resources/KLCodeComponents.xaml" Link="GUI/Resources/KLCodeComponents.xaml" />
+    <Page Include="../../lib/GUI/Resources/klIcons.xaml" Link="GUI/Resources/klIcons.xaml" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">

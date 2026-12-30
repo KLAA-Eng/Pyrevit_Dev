@@ -2,6 +2,7 @@
 __title__ = 'Show View Range'
 __version__ = 'v1.1'
 
+from GUI import tool_dialogs
 from pyrevit import script, forms, revit, HOST_APP, DB, UI
 from pyrevit.revit import events
 from pyrevit.framework import Convert, List, Color, SolidColorBrush
@@ -10,10 +11,7 @@ import traceback
 import os
 from Autodesk.Revit.Exceptions import InvalidOperationException
 from collections import OrderedDict
-from System import Uri
-from System.Windows import ResourceDictionary
-from System.Windows.Input import MouseButtonState
-from System.Diagnostics.Process import Start
+from GUI.window_chrome import load_window
 
 
 doc = HOST_APP.doc
@@ -60,6 +58,7 @@ class UpdateViewRangeEventHandler(UI.IExternalEventHandler):
                 )
         except Exception as e:
             if hasattr(self.context, "view_model"):
+                self.context.view_model.status_kind = "error"
                 self.context.view_model.warning_message = (
                     "Error executing view range update: {}".format(str(e))
                 )
@@ -116,9 +115,11 @@ class Context(object):
 
     def update_view_range(self, new_values, new_levels=None):
         if not self.source_view or not isinstance(self.source_view, DB.ViewPlan):
+            self.view_model.status_kind = "warning"
             self.view_model.warning_message = "No valid plan view selected"
             return False
         if self.source_view.IsTemplate:
+            self.view_model.status_kind = "warning"
             self.view_model.warning_message = (
                 "Cannot modify view range - this is a view template"
             )
@@ -191,10 +192,12 @@ class Context(object):
                 # Apply the view range back to the view
                 self.source_view.SetViewRange(view_range)
                 self.context_changed()
+                self.view_model.status_kind = "success"
                 self.view_model.warning_message = "View range updated successfully"
                 return True
 
         except Exception as e:
+            self.view_model.status_kind = "error"
             self.view_model.warning_message = "Error updating view range: {}".format(
                 str(e)
             )
@@ -236,7 +239,7 @@ class Context(object):
                             )
                             elevations[plane] = level_elevation + offset_value
                     except ValueError:
-                        forms.alert(
+                        tool_dialogs.alert(
                             "Invalid Input Format!\n\nThe value '{}' for {} is not a valid number.\n\n"
                             "Please enter a numeric value (e.g., 4.5, -2.0, 0)".format(
                                 offset_str, PLANES[plane][1]
@@ -244,6 +247,7 @@ class Context(object):
                             title="Invalid Number Format",
                             warn_icon=True,
                         )
+                        self.view_model.status_kind = "warning"
                         self.view_model.warning_message = (
                             "Invalid number format: {}".format(offset_str)
                         )
@@ -284,7 +288,7 @@ class Context(object):
                     and lower_elev is not None
                     and higher_elev < lower_elev
                 ):
-                    forms.alert(
+                    tool_dialogs.alert(
                         "View Range Order Error!\n\n{} (offset: {:.2f}') must be greater than or equal to {} "
                         "(offset: {:.2f}').\n\nNote: These are offset values from the associated level.\n\n"
                         "Correct order (top to bottom):\n1. Top Clip Plane (highest offset)\n2. Cut Plane\n"
@@ -297,6 +301,7 @@ class Context(object):
                         title="Invalid View Range",
                         warn_icon=True,
                     )
+                    self.view_model.status_kind = "warning"
                     self.view_model.warning_message = "{} must be >= {}".format(
                         higher_name, lower_name
                     )
@@ -305,6 +310,7 @@ class Context(object):
             return True
 
         except Exception as e:
+            self.view_model.status_kind = "error"
             self.view_model.warning_message = "Error validating view range: {}".format(
                 str(e)
             )
@@ -348,6 +354,7 @@ class Context(object):
             self._levels_populated = True
 
         except Exception as e:
+            self.view_model.status_kind = "error"
             self.view_model.warning_message = "Error loading levels: {}".format(str(e))
 
     def _set_current_level_selections(self, view_range):
@@ -399,6 +406,7 @@ class Context(object):
             self.view_model.viewdepth_level_id = stored_selections.get("viewdepth", INVALID_ID_VALUE)
 
         except Exception as e:
+            self.view_model.status_kind = "error"
             self.view_model.warning_message = (
                 "Error setting level selections: {}".format(str(e))
             )
@@ -588,6 +596,7 @@ class MainViewModel(forms.Reactive):
     def __init__(self):
         self._message = None
         self._warning_message = ""
+        self._status_kind = "warning"
         self._can_modify_view = False
 
         # Initialize level-related properties - use INTEGER values for WPF binding
@@ -624,6 +633,15 @@ class MainViewModel(forms.Reactive):
     @warning_message.setter
     def warning_message(self, value):
         self._warning_message = value
+
+    @forms.reactive
+    def status_kind(self):
+        # success, warning or error; the window colours the status line by it
+        return self._status_kind
+
+    @status_kind.setter
+    def status_kind(self, value):
+        self._status_kind = value
 
     @forms.reactive
     def can_modify_view(self):
@@ -743,32 +761,11 @@ class MainViewModel(forms.Reactive):
 
 class MainWindow(forms.WPFWindow):
     def __init__(self):
-        forms.WPFWindow.__init__(self, "MainWindow.xaml")
-        self.wordmark_host.ContentTemplate = self._shared_wordmark_template()
+        load_window(self, os.path.join(os.path.dirname(__file__), 'MainWindow.xaml'),
+                    __title__, __version__)
         self.Closed += self.window_closed
         # Events are now handled via @events.handle decorators
         server.add_server()
-
-    @staticmethod
-    def _shared_wordmark_template():
-        """Load the exact outlined wordmark used by the main window template."""
-        extension_root = os.path.abspath(os.path.join(
-            os.path.dirname(__file__), '..', '..', '..'))
-        styles_path = os.path.join(
-            extension_root, 'lib', 'GUI', 'Resources', 'WPF_styles.xaml')
-        styles = ResourceDictionary()
-        styles.Source = Uri(styles_path)
-        return styles['KLCodeWordmark']
-
-    def button_close(self, sender, e):
-        self.Close()
-
-    def header_drag(self, sender, e):
-        if e.LeftButton == MouseButtonState.Pressed:
-            self.DragMove()
-
-    def Hyperlink_RequestNavigate(self, sender, e):
-        Start(e.Uri.AbsoluteUri)
 
     def window_closed(self, sender, args):
         server.remove_server()
@@ -821,6 +818,7 @@ class MainWindow(forms.WPFWindow):
 
             context.update_view_range(new_values, new_levels)
         except Exception as ex:
+            self.DataContext.status_kind = "error"
             self.DataContext.warning_message = "Error applying changes: {}".format(
                 str(ex)
             )
@@ -900,6 +898,7 @@ class MainWindow(forms.WPFWindow):
 
             self.DataContext.warning_message = ""
         except Exception as ex:
+            self.DataContext.status_kind = "error"
             self.DataContext.warning_message = "Error resetting values: {}".format(
                 str(ex)
             )
