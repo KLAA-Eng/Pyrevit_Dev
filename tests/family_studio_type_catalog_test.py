@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 
 from family_studio.type_catalog import (  # noqa: E402
     CatalogColumn, catalog_path_for, decode_catalog_bytes, family_name_for_file,
-    find_loaded_family, parse_catalog, partition_new_types, read_catalog,
+    find_loaded_family, find_types_in_other_families, parse_catalog,
+    partition_new_types, read_catalog,
     split_csv_line)
 
 SAMPLE = (
@@ -119,6 +120,27 @@ class FindLoadedFamilyTest(unittest.TestCase):
 
     def test_family_name_for_file(self):
         self.assertEqual(family_name_for_file(r'C:\a\W Shapes.rfa'), 'W Shapes')
+
+
+class FindTypesInOtherFamiliesTest(unittest.TestCase):
+
+    TYPES = [(1, 'W6x16', 10, 'W Shapes - Copy', 'framing'),
+             (2, 'W6X16', 11, 'W Shapes', 'framing'),
+             (3, 'W6x16', 12, 'W Columns', 'columns'),
+             (4, 'W8x10', 11, 'W Shapes', 'framing')]
+
+    def test_finds_same_type_in_other_family_of_same_category(self):
+        found = find_types_in_other_families(['W6x16', 'W4x13'], 'framing',
+                                             self.TYPES, own_family_id=11)
+        self.assertEqual(found, {'W6x16': [(1, 'W Shapes - Copy')]})
+
+    def test_no_own_family_lists_every_match_sorted(self):
+        found = find_types_in_other_families(['w6x16'], 'framing', self.TYPES)
+        self.assertEqual(found, {'w6x16': [(2, 'W Shapes'), (1, 'W Shapes - Copy')]})
+
+    def test_other_categories_are_ignored(self):
+        self.assertEqual(find_types_in_other_families(
+            ['W6x16'], 'walls', self.TYPES), {})
 
 
 class DecodeTest(unittest.TestCase):

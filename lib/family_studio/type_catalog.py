@@ -260,6 +260,36 @@ def find_loaded_family(family_path, category_key, project_families):
     return matches[0] if len(matches) == 1 else None
 
 
+def find_types_in_other_families(type_names, category_key, project_types,
+                                 own_family_id=None):
+    """Find picked type names that already exist in OTHER families.
+
+    Catches duplicate content that Revit itself allows, such as ``W6x16``
+    in both ``W Shapes`` and ``W Shapes - Copy`` (a copied file is a
+    different family to Revit). Matching is case-insensitive and limited to
+    the same category; types of ``own_family_id`` are ignored because those
+    are handled by ``partition_new_types``.
+
+    ``project_types`` is an iterable of
+    ``(type_id, type_name, family_id, family_name, category_key)``.
+    Returns ``{picked_name: [(type_id, family_name), ...]}`` for names with
+    at least one match, each list sorted by family name.
+    """
+    wanted = {}
+    for name in type_names:
+        wanted.setdefault(name.strip().lower(), name)
+    found = {}
+    for type_id, type_name, family_id, family_name, category in project_types:
+        if category != category_key or family_id == own_family_id:
+            continue
+        picked = wanted.get(type_name.strip().lower())
+        if picked is not None:
+            found.setdefault(picked, []).append((type_id, family_name))
+    for matches in found.values():
+        matches.sort(key=lambda match: match[1].lower())
+    return found
+
+
 def read_catalog(path):
     """Read and parse the catalog file at ``path``."""
     with io.open(path, 'rb') as handle:
